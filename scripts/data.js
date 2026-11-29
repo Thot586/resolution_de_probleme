@@ -200,7 +200,7 @@
       };
       const glossary = {
         ipt: [
-          "IPT — programme intégratif de thérapies psychologiques",
+          "IPT : programme intégratif de thérapies psychologiques",
           "IPT désigne ici le programme intégratif de thérapies psychologiques développé par Brenner et ses collaborateurs pour des personnes vivant avec une schizophrénie. Il comprend un travail sur la résolution de problèmes interpersonnels. Ce site cite l’IPT parmi ses points de départ, sans publier ses supports ni proposer le protocole clinique.",
         ],
         meta: [

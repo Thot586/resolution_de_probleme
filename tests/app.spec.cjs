@@ -216,7 +216,7 @@ const choose = async (target, selector, value) => {
   assert.equal(await brief.evaluate((node) => node.open), false);
   await brief.locator("summary").click();
   await visible("#accueil svg[aria-labelledby='method-title method-desc']");
-  assert.match(await page.locator("#accueil svg").textContent(), /Faire le point/);
+  assert.match(await page.locator("#accueil svg[aria-labelledby='method-title method-desc']").textContent(), /Faire le point/);
   await axe("method-diagram");
   await brief.locator("summary").click();
   await visit("comprendre");
@@ -241,7 +241,7 @@ const choose = async (target, selector, value) => {
   await visit("accueil");
   await page.locator("#accueil .welcome-explain summary").click();
   await visible("#accueil svg[aria-labelledby='method-title method-desc']");
-  assert.match(await page.locator("#accueil svg").textContent(), /Faire le point/);
+  assert.match(await page.locator("#accueil svg[aria-labelledby='method-title method-desc']").textContent(), /Faire le point/);
   await axe("method-diagram");
   await page.locator("#accueil .welcome-explain summary").click();
   assert.equal(await page.locator("#accueil [data-start-scale]").count(), 4);
@@ -1137,6 +1137,8 @@ const choose = async (target, selector, value) => {
   assert.equal(await originPage.evaluate(() => document.activeElement?.dataset.meter), "2", "the focus stays on the example button");
   // Changing the level of the problem reorders the list.
   await originPage.goto(url + "#outil-public");
+  // Attendre que la page ait traité ce changement d'adresse avant le suivant (l'événement hashchange arrive après goto).
+  await originPage.locator("#outil").waitFor({ state: "visible" });
   await originPage.goto(url + "#violences");
   assert.equal((await legendsOf())[0], "Droits et signalement", "from the collective level, rights and reporting come first");
   assert.match(await originPage.locator("#violence-origin-note").innerText(), /Collectif ou politique/);

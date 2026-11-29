@@ -12,8 +12,9 @@
    - Impression : toujours claire (les blocs sombres sont limités à `screen`).
    - Contraste renforcé demandé par le système (prefers-contrast: more) : les rails, cadres et bords de boutons de sécurité
      passent à 3:1 au moins sur les fonds clairs ; rien ne change par défaut (voir le bloc après les valeurs claires).
-   - Schémas SVG (couleurs écrites en dur dans pages/*.html et scripts/decision-diagram.js) : îlot clair,
-     c'est-à-dire que .teaching-figure (ou .on-light) reprend les jetons clairs, dans les deux thèmes.
+   - Schémas SVG (couleurs écrites en dur dans pages/*.html et scripts/decision-diagram.js) : paths.css remplace chaque
+     couleur du dessin par un jeton --fig-* (valeur claire = couleur du dessin) ; en sombre, le schéma passe en sombre.
+     L'export en image garde les couleurs du dessin, donc claires. .on-light reste disponible pour un îlot toujours clair.
    - Transparences : jetons à alpha intégré (#rrggbbaa), valables dans tous les navigateurs ; ni color-mix()
      ni light-dark(), qui feraient perdre la déclaration entière sur un navigateur plus ancien.
    - Un jeton absent du bloc sombre garde sa valeur claire (constantes : --on-fill*).
@@ -26,12 +27,12 @@
 
 :root,
 :root[data-theme="light"],
-.on-light,
-.teaching-figure {
+.on-light {
   /* Surfaces */
   --paper: #f2f5fa;  /* fond de page : un ton sous les cartes blanches, pour qu'elles s'en détachent (#f7f9fd à l'origine) */
   --surface: #ffffff;  /* cartes, champs, boutons, boîtes de dialogue */
   --surface-raised: #ffffff;  /* pièce posée sur un encart teinté : cartes de niveau, options, boutons (en sombre : plus claire que l'encart) */
+  --sheet: #fffefb;  /* feuille de la fiche : blanc à peine chaud, comme un papier (en sombre : une feuille plus claire que la page) */
   --surface-soft: #f8faff;  /* survol léger, encarts, exemples, bas des dégradés (7 teintes, ΔE <= 1,3) */
   --mint: #edf3fb;  /* teinte bleue : sélection, étiquette, notice, survol (5 teintes, ΔE <= 1,5) */
   --header-bg: #f9fbffd9;  /* en-tête collant : translucide, le contenu passe dessous flouté (opaque si la transparence réduite est demandée) */
@@ -99,6 +100,22 @@
   --shade-pop: #00000033;  /* ombre des info-bulles, boîtes de dialogue, pouce de l'interrupteur */
   --shade-drawer: #00000022;  /* ombre du volet du glossaire */
   --focus-glow: #285b9d26;  /* halo de focus des champs de saisie */
+  /* Schémas SVG : leurs couleurs sont écrites dans le dessin (et l'export en image les garde) ; paths.css les remplace par
+     ces jetons. En clair, ils valent exactement les couleurs du dessin ; en sombre, le schéma passe en sombre. */
+  --fig-ground: #edf3fb;  /* fond du cadre du schéma */
+  --fig-box: #ffffff;  /* cases */
+  --fig-box-line: #b9cbe5;  /* bord des cases */
+  --fig-ink: #202b50;  /* intitulés */
+  --fig-muted: #596680;  /* petites légendes */
+  --fig-brand: #285b9d;  /* flèches, contours des losanges, « Oui » */
+  --fig-brand-fill: #285b9d;  /* pastilles numérotées (chiffres blancs) */
+  --fig-tint: #edf3fb;  /* losanges */
+  --fig-yes: #edf6ee;  /* cases « oui » */
+  --fig-yes-line: #39705c;  /* bord des cases « oui » */
+  --fig-pause: #fff4dc;  /* cases « pause » */
+  --fig-pause-line: #a56b23;  /* bord des cases « pause » */
+  --fig-pause-ink: #51370f;  /* texte des cases « pause » */
+  --fig-no-ink: #75490f;  /* « Non ou doute » */
   /* Profondeur : chaque pièce posée a deux ombres, une ombre de contact nette juste dessous et une ombre d'ambiance
      large et diffuse, plus un liseré de lumière sur son arête haute. Trois hauteurs : posé, soulevé, flottant. */
   --shade-contact: #161f6e14;  /* ombre de contact, juste sous la pièce */
@@ -118,11 +135,11 @@
 @media (prefers-contrast: more) {
   :root,
   :root[data-theme="light"],
-  .on-light,
-  .teaching-figure {
+  .on-light {
     --line-strong: #6a82a8;  /* 3,9:1 sur --surface, 3,2:1 sur --line-soft (2,1:1 et 1,7:1 par défaut) */
     --red-line: #b86d66;  /* bord du bouton de danger : 3,9:1 sur --surface, 3,5:1 sur --rose (2,0:1 et 1,8:1 par défaut) */
     --line-warm: #978870;  /* bord de « Besoin d'aide ? » : 3,3:1 sur --paper (1,6:1 par défaut) */
+    --fig-box-line: #6a82a8;  /* bord des cases des schémas : 3:1 au moins sur le fond du cadre (1,5:1 par défaut) */
   }
 }
 
@@ -137,8 +154,7 @@
   color-scheme: light dark;
 }
 :root[data-theme="light"],
-.on-light,
-.teaching-figure {
+.on-light {
   color-scheme: light;
 }
 
@@ -211,6 +227,21 @@
     --shade-drawer: #0000006b;
     --focus-glow: #8db4ee33;
     --surface-raised: #222c48;
+    --sheet: #1b233c;
+    --fig-ground: #111829;
+    --fig-box: #1d2640;
+    --fig-box-line: #5a72a6;
+    --fig-ink: #e6ebf7;
+    --fig-muted: #a9b4cc;
+    --fig-brand: #8db4ee;
+    --fig-brand-fill: #3b76c3;
+    --fig-tint: #1e2a49;
+    --fig-yes: #15301f;
+    --fig-yes-line: #3fae7a;
+    --fig-pause: #382d12;
+    --fig-pause-line: #e0a936;
+    --fig-pause-ink: #f2d997;
+    --fig-no-ink: #f2d997;
     --shade-contact: #00000059;
     --shade-ambient: #00000066;
     --rim: #ffffff12;
@@ -294,6 +325,21 @@
     --shade-drawer: #0000006b;
     --focus-glow: #8db4ee33;
     --surface-raised: #222c48;
+    --sheet: #1b233c;
+    --fig-ground: #111829;
+    --fig-box: #1d2640;
+    --fig-box-line: #5a72a6;
+    --fig-ink: #e6ebf7;
+    --fig-muted: #a9b4cc;
+    --fig-brand: #8db4ee;
+    --fig-brand-fill: #3b76c3;
+    --fig-tint: #1e2a49;
+    --fig-yes: #15301f;
+    --fig-yes-line: #3fae7a;
+    --fig-pause: #382d12;
+    --fig-pause-line: #e0a936;
+    --fig-pause-ink: #f2d997;
+    --fig-no-ink: #f2d997;
     --shade-contact: #00000059;
     --shade-ambient: #00000066;
     --rim: #ffffff12;

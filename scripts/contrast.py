@@ -88,7 +88,7 @@ class Theme:
 # ------------------------------------------------------------------ paires utilisées (d'après les règles CSS ; à compléter à chaque nouveau couple texte/fond)
 # (groupe, premier plan, fond(s), type, où)   fond = jeton, « a/b » (a posé sur b) ou liste de jetons (dégradé : pire cas)
 T, U = "text", "ui"
-ISLAND = "Schémas : îlot clair (mêmes valeurs dans les deux thèmes)"
+FIG = "Schémas (jetons --fig-*, suivent le thème)"
 GRAD = ["--mint", "--surface-soft"]
 HERO = ["--hero-from", "--hero-to", "--hero-glow"]
 PAIRS = [
@@ -169,19 +169,21 @@ PAIRS = [
     ("Composants (3:1)", "--m6-edge", "--m6-bg", U, "filet du niveau 6"),
     ("Composants (3:1)", "--m1-edge", "--paper", U, "filet du niveau 1 / page"),
     ("Composants (3:1)", "--m6-edge", "--paper", U, "filet du niveau 6 / page"),
-    # ---- îlot clair (schémas) : toujours évalué avec les valeurs CLAIRES, dans les deux thèmes
-    (ISLAND, "--muted", "--mint", T, "légende du schéma"),
-    (ISLAND, "--brand", "--surface", T, "bouton « Enregistrer l'image »"),
-    (ISLAND, "#202b50", "#ffffff", T, "SVG : intitulés des cases"),
-    (ISLAND, "#202b50", "#edf3fb", T, "SVG : intitulés des losanges"),
-    (ISLAND, "#202b50", "#edf6ee", T, "SVG : cases « oui »"),
-    (ISLAND, "#596680", "#ffffff", T, "SVG : petites légendes"),
-    (ISLAND, "#596680", "#edf6ee", T, "SVG : légendes des cases « oui »"),
-    (ISLAND, "#285b9d", "#edf3fb", T, "SVG : « Oui »"),
-    (ISLAND, "#75490f", "#edf3fb", T, "SVG : « Non ou doute »"),
-    (ISLAND, "#51370f", "#fff4dc", T, "SVG : cases « pause »"),
-    (ISLAND, "#ffffff", "#285b9d", T, "SVG : chiffres des pastilles"),
-    (ISLAND, "#285b9d", "#edf3fb", U, "SVG : flèches et contours des losanges"),
+    # ---- schémas : jetons --fig-* (valeur claire = couleur écrite dans le dessin), évalués dans chaque thème
+    (FIG, "--muted", "--fig-ground", T, "légende du schéma"),
+    (FIG, "--brand", "--surface", T, "bouton « Enregistrer l'image »"),
+    (FIG, "--fig-ink", "--fig-box", T, "SVG : intitulés des cases"),
+    (FIG, "--fig-ink", "--fig-tint", T, "SVG : intitulés des losanges"),
+    (FIG, "--fig-ink", "--fig-yes", T, "SVG : cases « oui »"),
+    (FIG, "--fig-muted", "--fig-box", T, "SVG : petites légendes"),
+    (FIG, "--fig-muted", "--fig-yes", T, "SVG : légendes des cases « oui »"),
+    (FIG, "--fig-brand", "--fig-tint", T, "SVG : « Oui »"),
+    (FIG, "--fig-no-ink", "--fig-tint", T, "SVG : « Non ou doute »"),
+    (FIG, "--fig-pause-ink", "--fig-pause", T, "SVG : cases « pause »"),
+    (FIG, "#ffffff", "--fig-brand-fill", T, "SVG : chiffres des pastilles"),
+    (FIG, "--fig-brand", "--fig-tint", U, "SVG : flèches et contours des losanges"),
+    (FIG, "--fig-brand", "--fig-ground", U, "SVG : flèches sur le fond du cadre"),
+    (FIG, "--fig-box-line", "--fig-ground", U, "SVG : bord des cases sur le fond du cadre"),
 ]
 
 # Paires d'interface sous 3:1 en clair depuis l'origine du CSS et laissées telles quelles : les rails des segments, dont
@@ -192,6 +194,8 @@ KNOWN_LIGHT_UI = {
     ("--red-line", "--surface"),
     ("--red-line", "--rose"),
     ("--line-warm", "--header-bg/--paper"),
+    # Bord des cases des schémas : couleur d'origine du dessin ; le fond blanc des cases et leur texte les délimitent déjà.
+    ("--fig-box-line", "--fig-ground"),
 }
 
 
@@ -224,8 +228,7 @@ def build_matrix(tokens: dict, themes=("light", "dark")):
         need = AA_TEXT if kind == T else AA_UI
         res = {}
         for n in themes:
-            # l'îlot clair garde les valeurs claires quel que soit le thème de la page
-            r, which = eval_pair(th["light"] if group == ISLAND and "light" in th and n == "dark" else th[n], fg, bg)
+            r, which = eval_pair(th[n], fg, bg)
             res[n] = (r, which)
         rows.append((group, fg, bg, kind, need, usage, res))
     return rows

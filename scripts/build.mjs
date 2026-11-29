@@ -24,6 +24,7 @@ const dataUri = async (path, type) => `data:${type};base64,${(await readFile(joi
 const fontUri = await dataUri("assets/fonts/BarlowCondensed-Bold.subset.woff2", "font/woff2");
 const bodyFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext.subset.woff2", "font/woff2");
 const bodyItalicFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext-Italic.subset.woff2", "font/woff2");
+const grainUri = await dataUri("assets/grain.png", "image/png");
 const logoUri = await dataUri("assets/trimobe-logo-176.jpeg", "image/jpeg");
 const faviconUri = await dataUri("assets/trimobe-logo-64.jpeg", "image/jpeg");
 // Scripts : un seul <script> classique, dans cet ordre (chacun peut lire les noms définis avant lui).
@@ -44,7 +45,8 @@ const stripCssComments = (css) => css.replace(/\/\*(?!!)[\s\S]*?\*\//g, "").repl
 const allCss = stripCssComments(`${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`)
   .replace("__BARLOW_BOLD_WOFF2__", fontUri)
   .replace("__ATKINSON_WOFF2__", bodyFontUri)
-  .replace("__ATKINSON_ITALIC_WOFF2__", bodyItalicFontUri);
+  .replace("__ATKINSON_ITALIC_WOFF2__", bodyItalicFontUri)
+  .replace("__GRAIN_PNG__", grainUri);
 html = html.replace(
   "<!-- STYLES -->",
   () => `<style>\n${allCss}    </style>`,

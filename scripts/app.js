@@ -306,6 +306,21 @@
           .join("");
         $("#steps").innerHTML = links;
       }
+      // Pictogrammes des quatre niveaux : le cercle de ce qui est concerné s'élargit, d'une personne à un collectif.
+      // Décoratifs (le libellé dit tout) ; mêmes dessins sur l'accueil et dans l'exercice.
+      const scalePictogram = (key) => {
+        const shapes = {
+          personal: '<circle class="pict-ring" cx="22" cy="22" r="9"/><circle cx="22" cy="22" r="4"/>',
+          shared: '<circle class="pict-ring" cx="22" cy="22" r="13"/><circle cx="16.5" cy="22" r="3.6"/><circle cx="27.5" cy="22" r="3.6"/>',
+          organization: '<circle class="pict-ring" cx="22" cy="22" r="16.5"/><circle cx="16.5" cy="16.5" r="3"/><circle cx="27.5" cy="16.5" r="3"/><circle cx="16.5" cy="27.5" r="3"/><circle cx="27.5" cy="27.5" r="3"/>',
+          public: '<circle class="pict-ring" cx="22" cy="22" r="20"/><circle cx="33.5" cy="22.0" r="2.4"/> <circle cx="30.1" cy="30.1" r="2.4"/> <circle cx="22.0" cy="33.5" r="2.4"/> <circle cx="13.9" cy="30.1" r="2.4"/> <circle cx="10.5" cy="22.0" r="2.4"/> <circle cx="13.9" cy="13.9" r="2.4"/> <circle cx="22.0" cy="10.5" r="2.4"/> <circle cx="30.1" cy="13.9" r="2.4"/><circle cx="22" cy="22" r="2.4"/>',
+        };
+        return `<svg class="scale-pict" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="pict-ground" cx="22" cy="22" r="21"/>${shapes[key] || ""}</svg>`;
+      };
+      // Position de la dernière étape affichée (étape et partie) : donne le sens d'un passage, en avant ou en arrière.
+      let lastStepPosition = null;
+      // Marque la pièce qu'on vient de choisir, redessinée par renderStep : elle s'anime une fois (components.css).
+      const markChosen = (node) => node?.classList.add("just-chosen");
       function renderStep(focus = false, focusQuestion = false) {
         hideTooltip();
         renderSteps();
@@ -317,7 +332,7 @@
         let body = "";
         const startScreen = i === 0 ? startParts()[Math.min(ui.startPart, startParts().length - 1)] : "";
         if (i === 0) {
-          const scaleButtons = Object.entries(scales).map(([key, [label, description]]) => `<button class="scale-option" type="button" data-scale="${key}" aria-pressed="${state.scaleChosen && state.scale === key}"><strong>${label}</strong><span>${description}</span></button>`).join("");
+          const scaleButtons = Object.entries(scales).map(([key, [label, description]]) => `<button class="scale-option" type="button" data-scale="${key}" aria-pressed="${state.scaleChosen && state.scale === key}">${scalePictogram(key)}<strong>${label}</strong><span>${description}</span></button>`).join("");
           if (startScreen === "level") {
             body = `<fieldset><legend>Je choisis le niveau de mon problème</legend><div class="scale-options">${scaleButtons}</div></fieldset>`;
           } else if (startScreen === "context") {
@@ -405,6 +420,12 @@
         $("#step-container").innerHTML =
           `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><div class="step-bar" aria-hidden="true">${stepNames.map((_, k) => `<span class="${k === i ? "is-current" : stepDone(k) ? "is-done" : ""}${k === 5 ? " is-later" : ""}"></span>`).join("")}</div></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
         $("#step-container").classList.toggle("question-transition", focusQuestion && i === 1);
+        // Sens du passage, seulement quand on change d'étape ou de partie : le contenu arrive de la droite en avançant,
+        // de la gauche en revenant, et la barre remplit le segment atteint. Un simple rafraîchissement ne bouge pas.
+        const position = i * 10 + (i === 0 ? ui.startPart : i === 1 ? state.clarifyPart : 0);
+        const moved = focus && lastStepPosition !== null && position !== lastStepPosition;
+        $("#step-container").dataset.motion = moved ? (position > lastStepPosition ? "forward" : "back") : "";
+        lastStepPosition = position;
         $("#step-container").classList.toggle("is-question-screen", i === 0 || i === 1);
         if (!$("#outil").hidden) document.title = stepDocumentTitle() + " - Pas à pas";
         if (focus) {
@@ -1139,6 +1160,7 @@
         persist();
         renderStep();
         $("#context-select").focus();
+        markChosen($("#context-select input:checked")?.nextElementSibling);
       });
       document.addEventListener("click", (e) => {
         const b = e.target.closest("button");
@@ -1156,6 +1178,7 @@
           persist();
           renderStep();
           $(`[data-safety="${state.safety}"]`).focus();
+          markChosen($(`[data-safety="${state.safety}"]`));
           return;
         }
         if (b.dataset.trial) {
@@ -1163,6 +1186,7 @@
           persist();
           renderStep();
           $(`[data-trial="${state.fields.trial}"]`).focus();
+          markChosen($(`[data-trial="${state.fields.trial}"]`));
           return;
         }
         if (b.dataset.choose) {
@@ -1171,6 +1195,7 @@
           persist();
           renderStep();
           $(`[data-choose="${state.chosen}"]`).focus();
+          markChosen($(`[data-choose="${state.chosen}"]`)?.closest(".option-card"));
           if (!(wasKept && !ui.remember)) {
             toast(
               "Option choisie. Vous pouvez maintenant préparer votre action.",
@@ -1562,7 +1587,7 @@
         { passive: true },
       );
       $("#glossary-list").innerHTML = `<div class="glossary-index">${Object.entries(glossary)
-        .map(([key, [label]]) => `<p><button type="button" class="glossary-button" data-term="${key}" aria-haspopup="dialog" aria-controls="term-dialog">${esc(label)}</button> — ${esc(glossaryHelp[key][0])}</p>`)
+        .map(([key, [label]]) => `<p><button type="button" class="glossary-button" data-term="${key}" aria-haspopup="dialog" aria-controls="term-dialog">${esc(label)}</button> : ${esc(glossaryHelp[key][0])}</p>`)
         .join("")}</div>`;
       $$(".glossary-button").forEach((b) => {
         b.setAttribute("aria-haspopup", "dialog");
@@ -1584,4 +1609,27 @@
       effect(renderMeter);
       effect(renderMeterDetail);
       initGroup();
+      $$("[data-start-scale]").forEach((card) => card.insertAdjacentHTML("afterbegin", scalePictogram(card.dataset.startScale)));
+      // Thème : « Automatique » suit le réglage du système ; « Clair » ou « Sombre » l'imposent pour cette visite.
+      // Rien n'est enregistré dans le navigateur : le choix ne laisse aucune trace. La couleur de la barre du navigateur suit.
+      const themeMetas = $$('meta[name="theme-color"]').map((meta) => [meta, meta.content]);
+      const lightBar = $('meta[name="theme-color"]:not([media])').content;
+      const darkBar = $('meta[name="theme-color"][media]').content;
+      $$(".theme-choice input").forEach((input) =>
+        input.addEventListener("change", () => {
+          const root = document.documentElement;
+          const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (smooth) root.classList.add("theme-switching");
+          if (input.value === "auto") root.removeAttribute("data-theme");
+          else root.dataset.theme = input.value;
+          themeMetas.forEach(([meta, original]) => {
+            meta.content = input.value === "light" ? lightBar : input.value === "dark" ? darkBar : original;
+          });
+          if (smooth) setTimeout(() => root.classList.remove("theme-switching"), 320);
+        }),
+      );
+      // Le chemin du bandeau ne se dessine qu'une fois par visite : en revenant à l'accueil, il est déjà là.
+      $(".hero-path")?.addEventListener("animationend", (event) => {
+        if (event.target.matches(".hero-stone.is-last")) event.currentTarget.classList.add("is-drawn");
+      });
       route();
