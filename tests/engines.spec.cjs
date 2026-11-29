@@ -52,7 +52,7 @@ async function exercise({ browser, name, label, width, height, url }) {
     await page.goto(`${url}#accueil`);
     await page.locator("#accueil").waitFor({ state: "visible" });
     const home = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, animation: getComputedStyle(document.querySelector("#accueil")).animationName }));
-    if (home.background !== (scheme === "dark" ? "rgb(14, 20, 36)" : "rgb(247, 249, 253)")) problems.push(`${label}: the ${scheme} theme is not applied (${home.background})`);
+    if (home.background !== (scheme === "dark" ? "rgb(14, 20, 36)" : "rgb(242, 245, 250)")) problems.push(`${label}: the ${scheme} theme is not applied (${home.background})`);
     if (home.animation !== "page-in") problems.push(`${label}: pages should fade in (${home.animation})`);
     await page.goto(`${url}#securite`);
     await page.locator("#securite").waitFor({ state: "visible" });

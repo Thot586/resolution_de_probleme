@@ -19,9 +19,11 @@ const pages = [
 ];
 
 let html = await read("index.template.html");
-// Police des titres, logo et icône : intégrés en data: URI (aucune requête, aucun changement brusque au chargement).
+// Polices (titres et texte courant), logo et icône : intégrés en data: URI (aucune requête, aucun changement brusque au chargement).
 const dataUri = async (path, type) => `data:${type};base64,${(await readFile(join(root, path))).toString("base64")}`;
 const fontUri = await dataUri("assets/fonts/BarlowCondensed-Bold.subset.woff2", "font/woff2");
+const bodyFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext.subset.woff2", "font/woff2");
+const bodyItalicFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext-Italic.subset.woff2", "font/woff2");
 const logoUri = await dataUri("assets/trimobe-logo-176.jpeg", "image/jpeg");
 const faviconUri = await dataUri("assets/trimobe-logo-64.jpeg", "image/jpeg");
 // Scripts : un seul <script> classique, dans cet ordre (chacun peut lire les noms définis avant lui).
@@ -39,7 +41,10 @@ const pageHtml = pageParts.join("");
 // Les commentaires des feuilles de style (≈ 29 Ko) restent dans les sources ; le fichier livré n'en garde que ceux qui commencent par « /*! »
 // (la mention de licence de la police). Aucune chaîne CSS du projet ne contient « /* ».
 const stripCssComments = (css) => css.replace(/\/\*(?!!)[\s\S]*?\*\//g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
-const allCss = stripCssComments(`${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`).replace("__BARLOW_BOLD_WOFF2__", fontUri);
+const allCss = stripCssComments(`${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`)
+  .replace("__BARLOW_BOLD_WOFF2__", fontUri)
+  .replace("__ATKINSON_WOFF2__", bodyFontUri)
+  .replace("__ATKINSON_ITALIC_WOFF2__", bodyItalicFontUri);
 html = html.replace(
   "<!-- STYLES -->",
   () => `<style>\n${allCss}    </style>`,

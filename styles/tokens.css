@@ -29,11 +29,12 @@
 .on-light,
 .teaching-figure {
   /* Surfaces */
-  --paper: #f7f9fd;  /* fond de page */
+  --paper: #f2f5fa;  /* fond de page : un ton sous les cartes blanches, pour qu'elles s'en détachent (#f7f9fd à l'origine) */
   --surface: #ffffff;  /* cartes, champs, boutons, boîtes de dialogue */
+  --surface-raised: #ffffff;  /* pièce posée sur un encart teinté : cartes de niveau, options, boutons (en sombre : plus claire que l'encart) */
   --surface-soft: #f8faff;  /* survol léger, encarts, exemples, bas des dégradés (7 teintes, ΔE <= 1,3) */
   --mint: #edf3fb;  /* teinte bleue : sélection, étiquette, notice, survol (5 teintes, ΔE <= 1,5) */
-  --header-bg: #f9fbfff5;  /* en-tête collant (légère transparence) */
+  --header-bg: #f9fbffd9;  /* en-tête collant : translucide, le contenu passe dessous flouté (opaque si la transparence réduite est demandée) */
   /* Texte */
   --ink: #202b50;  /* texte principal */
   --muted: #596680;  /* texte secondaire */
@@ -98,8 +99,16 @@
   --shade-pop: #00000033;  /* ombre des info-bulles, boîtes de dialogue, pouce de l'interrupteur */
   --shade-drawer: #00000022;  /* ombre du volet du glossaire */
   --focus-glow: #285b9d26;  /* halo de focus des champs de saisie */
+  /* Profondeur : chaque pièce posée a deux ombres, une ombre de contact nette juste dessous et une ombre d'ambiance
+     large et diffuse, plus un liseré de lumière sur son arête haute. Trois hauteurs : posé, soulevé, flottant. */
+  --shade-contact: #161f6e14;  /* ombre de contact, juste sous la pièce */
+  --shade-ambient: #161f6e1c;  /* ombre d'ambiance, large et diffuse */
+  --rim: #ffffffcc;  /* liseré de lumière sur l'arête haute d'une surface (en sombre : reflet discret) */
   /* Composé */
-  --shadow: 0 10px 35px var(--shade-soft);  /* ombre standard des cartes et du message */
+  --shadow: 0 10px 35px var(--shade-soft);  /* ombre standard du message */
+  --elev-1: 0 1px 2px var(--shade-contact), 0 6px 16px -6px var(--shade-ambient);  /* posé : cartes, volets, options, boutons */
+  --elev-2: 0 2px 4px var(--shade-contact), 0 16px 34px -10px var(--shade-hover);  /* soulevé : survol, bloc principal de l'écran */
+  --elev-3: 0 4px 10px var(--shade-contact), 0 30px 70px -18px var(--shade-pop);  /* flottant : boîtes de dialogue, info-bulles */
 }
 
 /* ---- Contraste renforcé demandé par le système (macOS « Augmenter le contraste », Windows…) : les rails et cadres
@@ -142,7 +151,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424f5;
+    --header-bg: #0e1424d9;
     /* Texte */
     --ink: #e6ebf7;
     --muted: #a9b4cc;
@@ -201,6 +210,10 @@
     --shade-pop: #00000080;
     --shade-drawer: #0000006b;
     --focus-glow: #8db4ee33;
+    --surface-raised: #222c48;
+    --shade-contact: #00000059;
+    --shade-ambient: #00000066;
+    --rim: #ffffff12;
   }
   /* ::backdrop n'hérite des propriétés personnalisées que dans les navigateurs récents (Chrome 122, Firefox 120, Safari 17.4) : en
      dessous, le repli de base.css serait le voile clair. Ce repli-ci, plus spécifique, donne le voile sombre. */
@@ -221,7 +234,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424f5;
+    --header-bg: #0e1424d9;
     /* Texte */
     --ink: #e6ebf7;
     --muted: #a9b4cc;
@@ -280,6 +293,10 @@
     --shade-pop: #00000080;
     --shade-drawer: #0000006b;
     --focus-glow: #8db4ee33;
+    --surface-raised: #222c48;
+    --shade-contact: #00000059;
+    --shade-ambient: #00000066;
+    --rim: #ffffff12;
   }
 }
 

@@ -8,9 +8,28 @@
         font-weight: 700;
         font-display: block;
       }
+      /*! Atkinson Hyperlegible Next (SIL OFL 1.1, voir assets/fonts/OFL-AtkinsonHyperlegibleNext.txt), romain et italique,
+         graisses 400 à 800, sous-ensembles WOFF2 intégrés au document par le build. Police du texte courant, dessinée par le
+         Braille Institute pour la lisibilité (y compris en basse vision) : même rendu sur tous les appareils.
+         Régénération : python scripts/subset-font.py */
+      @font-face {
+        font-family: "Atkinson Hyperlegible Next";
+        src: url("__ATKINSON_WOFF2__") format("woff2");
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Atkinson Hyperlegible Next";
+        src: url("__ATKINSON_ITALIC_WOFF2__") format("woff2");
+        font-style: italic;
+        font-weight: 400 800;
+        font-display: block;
+      }
       :root {
         /* Trimobe: bleu du globe et bleu du mot-symbole. */
         --font-display: "Barlow Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+        --font-body: "Atkinson Hyperlegible Next", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --radius: 20px;
         font-size: 100%;
       }
@@ -28,12 +47,7 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family:
-          ui-sans-serif,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
+        font-family: var(--font-body);
         line-height: 1.65;
       }
       button,
@@ -132,6 +146,16 @@
         z-index: 30;
         background: var(--header-bg);
         border-bottom: 1px solid var(--line);
+        /* Verre dépoli : le contenu qui passe sous l'en-tête reste deviné, flouté. */
+        -webkit-backdrop-filter: saturate(1.6) blur(14px);
+        backdrop-filter: saturate(1.6) blur(14px);
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        header {
+          background: var(--paper);
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
       }
       .navbar {
         max-width: 1320px;
@@ -296,11 +320,12 @@
       .step-link[aria-current="step"] small {
         color: var(--on-fill-soft);
       }
+      /* Carte posée sur la page : deux ombres (contact et ambiance) et un liseré de lumière sur l'arête haute. */
       .card {
         background: var(--surface);
-        border: 1px solid var(--line);
+        border: 1px solid var(--line-soft);
         border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
       }
       .step-card {
         padding: 42px 46px 38px;
@@ -599,9 +624,10 @@
         gap: 9px;
         min-height: 46px;
         border: 1px solid var(--line);
-        background: var(--surface);
+        background: var(--surface-raised);
         color: var(--brand);
         border-radius: 9px;
+        box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
         padding: 10px 17px;
         font-weight: 650;
         font-size: 0.87rem;
@@ -616,6 +642,7 @@
         background: var(--brand-fill);
         border-color: var(--brand-fill);
         color: var(--on-fill);
+        box-shadow: inset 0 1px 0 var(--on-fill-wash), var(--elev-1);
       }
       .btn.primary:hover {
         background: var(--brand-fill-hover);
@@ -674,9 +701,16 @@
         accent-color: var(--brand); /* seule la forme native (contraste forcé) s'en sert : components.css dessine l'interrupteur */
       }
       details {
-        border: 1px solid var(--line);
+        border: 1px solid var(--line-soft);
         border-radius: 11px;
         background: var(--surface);
+        box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
+      }
+      /* Un volet rangé dans une carte ou un autre volet est à plat : une seule hauteur par empilement. */
+      .card details,
+      details details,
+      dialog details {
+        box-shadow: none;
       }
       details + details {
         margin-top: 12px;
@@ -830,7 +864,7 @@
         white-space: nowrap;
         vertical-align: super;
         text-decoration: none;
-        font-family: ui-sans-serif, sans-serif;
+        font-family: var(--font-body);
         letter-spacing: 0;
       }
       .procon {
@@ -1072,7 +1106,7 @@
         line-height: 1.55;
         border-radius: 10px;
         padding: 14px 17px;
-        box-shadow: 0 5px 20px var(--shade-pop);
+        box-shadow: var(--elev-3);
       }
       .tooltip[hidden] {
         display: none;
@@ -1124,7 +1158,7 @@
         max-width: 500px;
         width: calc(100% - 32px);
         color: var(--ink);
-        box-shadow: 0 20px 80px var(--shade-pop);
+        box-shadow: inset 0 1px 0 var(--rim), var(--elev-3);
       }
       dialog::backdrop {
         background: var(--scrim, #0c1648a6);

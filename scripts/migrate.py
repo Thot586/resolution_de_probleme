@@ -48,7 +48,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MAX_DE = 2.0  # écart maximal toléré pour un regroupement de teintes (ΔE2000)
-PAPER = (247, 249, 253)  # fond sur lequel on compose les couleurs transparentes pour les comparer
+PAPER = (242, 245, 250)  # fond (--paper) sur lequel on compose les couleurs transparentes pour les comparer
 
 
 def default_tokens() -> Path:
@@ -450,7 +450,7 @@ LEGACY_VARS = {
 REMOVED_TOKENS = {"--white", "--ochre"}
 
 # Jetons volontairement identiques en clair et en sombre (pas de valeur dans le bloc sombre).
-CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--page-ring", "--shadow"}
+CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3"}
 
 # Portées d'impression : valeurs fixes (toujours claires), exemptées de la migration.
 EXEMPT_AT = re.compile(r"@media[^{]*\bprint\b")

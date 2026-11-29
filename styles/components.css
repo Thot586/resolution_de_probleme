@@ -53,7 +53,8 @@
         padding: 12px 16px;
         border: 1.5px solid var(--line);
         border-radius: 14px;
-        background: var(--surface);
+        background: var(--surface-raised);
+        box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);  /* une option est une pièce posée : on la prend */
         color: var(--ink);
         font-size: 1rem;
         font-weight: 560;
@@ -101,10 +102,11 @@
           background: var(--mint);
         }
       }
+      /* Choisie, l'option est enfoncée : plus d'ombre portée, une ombre intérieure en haut. */
       .choice > input:checked + .choice-body {
         border-color: var(--brand);
         background: var(--mint);
-        box-shadow: inset 0 0 0 1px var(--brand);
+        box-shadow: inset 0 0 0 1px var(--brand), inset 0 2px 5px var(--shade-contact);
         color: var(--deep);
       }
       .choice > input:checked + .choice-body .choice-mark {
@@ -406,7 +408,7 @@
           .btn:hover:not(:disabled),
           .pill:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px var(--shade-hover);
+            box-shadow: var(--elev-2);
           }
           /* Les pastilles de niveau et de volet gardent leur fond ; le fond survolé suit l'arrondi du volet. */
           details:not(.change-level):not(.mobile-step-picker):not(.choice-fold) > summary:hover {
@@ -531,7 +533,7 @@
               box-shadow: 0 0 0 transparent;
             }
             to {
-              box-shadow: 0 8px 28px var(--shade-soft);
+              box-shadow: var(--elev-2);
             }
           }
         }
