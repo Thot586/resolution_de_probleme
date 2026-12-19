@@ -750,7 +750,7 @@ const choose = async (target, selector, value) => {
     };
   });
   assert.deepEqual(hierarchy, { inPanel: true, optionalAfterPanel: true, questionBeforeAnswer: true, questionLargerThanStepTitle: true, answerVisibleInFirstScreen: true });
-  // Orientation: a readable counter, fully visible after the step change, describing the title; the bar is decorative.
+  // Orientation: a readable counter, fully visible after the step change, describing the title; the map is a list of buttons.
   const orientation = await page.evaluate(() => {
     const counter = document.querySelector("#progress-label");
     const box = counter.getBoundingClientRect();
@@ -759,13 +759,13 @@ const choose = async (target, selector, value) => {
       text: counter.textContent.replace(/\s+/g, " ").trim(),
       visible: box.top >= header.bottom && box.bottom <= innerHeight,
       describesTitle: document.querySelector("#step-title").getAttribute("aria-describedby") === "progress-label",
-      barDecorative: document.querySelector(".step-bar").getAttribute("aria-hidden") === "true",
-      segments: document.querySelectorAll(".step-bar span").length,
-      current: document.querySelectorAll(".step-bar .is-current").length,
-      laterSegment: document.querySelector(".step-bar span:last-child").classList.contains("is-later"),
+      mapIsList: document.querySelector(".steps-map").tagName === "OL",
+      segments: document.querySelectorAll(".steps-map .step-b").length,
+      current: document.querySelectorAll(".steps-map .is-here").length,
+      laterSegment: document.querySelector(".steps-map .step:last-child").classList.contains("is-later"),
     };
   });
-  assert.deepEqual(orientation, { text: "Étape 2 sur 6 · Clarifier", visible: true, describesTitle: true, barDecorative: true, segments: 6, current: 1, laterSegment: true });
+  assert.deepEqual(orientation, { text: "Étape 2 sur 6 · Clarifier", visible: true, describesTitle: true, mapIsList: true, segments: 6, current: 1, laterSegment: true });
   assert(await page.locator(".example-visible").isVisible());
   assert.match(
     await page.locator(".example-visible").innerText(),
@@ -832,7 +832,7 @@ const choose = async (target, selector, value) => {
   );
   assert.equal(await page.locator("#steps .is-done").count(), 2, "Commencer and Clarifier are filled, nothing is marked in advance");
   assert.deepEqual(await page.locator("#steps .is-done").evaluateAll((nodes) => nodes.map((node) => node.dataset.step)), ["0", "1"]);
-  assert.equal(await page.locator(".step-bar .is-done").count(), 2);
+  assert.equal(await page.locator(".steps-map .is-done").count(), 2);
   assert.match(await page.locator("#fiche-line").innerText(), /Dans ma fiche : ma situation\. Voir ma fiche/);
   await page.locator("#idea-1").fill("Demander un arbitrage écrit.");
   await page.locator("#idea-2").fill("Proposer un nouveau délai.");

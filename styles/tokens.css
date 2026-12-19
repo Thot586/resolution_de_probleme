@@ -35,7 +35,7 @@
   --sheet: #fffefb;  /* feuille de la fiche : blanc à peine chaud, comme un papier (en sombre : une feuille plus claire que la page) */
   --surface-soft: #f8faff;  /* survol léger, encarts, exemples, bas des dégradés (7 teintes, ΔE <= 1,3) */
   --mint: #edf3fb;  /* teinte bleue : sélection, étiquette, notice, survol (5 teintes, ΔE <= 1,5) */
-  --header-bg: #f9fbffd9;  /* en-tête collant : translucide, le contenu passe dessous flouté (opaque si la transparence réduite est demandée) */
+  --header-bg: #f9fbff;  /* en-tête collant : opaque, sans flou ; il se retire quand on descend */
   /* Texte */
   --ink: #202b50;  /* texte principal */
   --muted: #596680;  /* texte secondaire */
@@ -167,7 +167,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424d9;
+    --header-bg: #0e1424;
     /* Texte */
     --ink: #e6ebf7;
     --muted: #a9b4cc;
@@ -265,7 +265,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424d9;
+    --header-bg: #0e1424;
     /* Texte */
     --ink: #e6ebf7;
     --muted: #a9b4cc;

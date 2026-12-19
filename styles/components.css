@@ -530,9 +530,8 @@
         #step-container[data-motion="back"]:not(.question-transition) > :is(h2, .step-lead, .step-content) {
           animation: step-in-back 0.26s ease-out both;
         }
-        #step-container[data-motion="forward"] .step-bar .is-current {
-          transform-origin: left center;
-          animation: segment-fill 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        #step-container[data-motion="forward"] .steps-map .step:has(+ .is-here)::after {
+          animation: segment-fill 0.3s ease-out both;
         }
         @keyframes step-in-forward {
           from {
@@ -548,7 +547,7 @@
         }
         @keyframes segment-fill {
           from {
-            transform: scaleX(0.12);
+            transform: scaleX(0);
           }
         }
         /* La pièce qu'on vient de choisir (marquée just-chosen après le choix) : la coche ou le bouton s'enfonce et revient

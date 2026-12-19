@@ -418,7 +418,7 @@
           body += `<details class="section-gap"><summary>Outil utile ici : ${esc(name)}</summary><div class="details-body"><p>${linkGlossary(description)}</p><p class="source-note">Pourquoi ce repère ? <a href="${esc(source)}">Voir la source et ses limites</a>.</p></div></details>`;
         }
         $("#step-container").innerHTML =
-          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><div class="step-bar" aria-hidden="true">${stepNames.map((_, k) => `<span class="${k === i ? "is-current" : stepDone(k) ? "is-done" : ""}${k === 5 ? " is-later" : ""}"></span>`).join("")}</div></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
+          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
         $("#step-container").classList.toggle("question-transition", focusQuestion && i === 1);
         // Sens du passage, seulement quand on change d'étape ou de partie : le contenu arrive de la droite en avançant,
         // de la gauche en revenant, et la barre remplit le segment atteint. Un simple rafraîchissement ne bouge pas.
@@ -1065,7 +1065,7 @@
         const title = {
           accueil: "Choisir un parcours",
           outil: stepDocumentTitle(),
-          soutenir: "Soutenir quelqu’un",
+          soutenir: "Aider une personne",
           groupe: "Aider un groupe",
           proche: "Comment aider un proche ?",
           violences: "Repérer les violences",
@@ -1597,6 +1597,28 @@
       const syncHeaderHeight = () => document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
       syncHeaderHeight();
       if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+      // En-tête rétractable : il se retire quand on descend (au-delà de 120 px, geste de plus de 6 px) et revient dès qu'on remonte.
+      // Il reste visible en haut de page, quand le focus est dedans et quand le menu est ouvert. L'état vit sur <html data-entete>.
+      (() => {
+        const root = document.documentElement;
+        let lastY = window.scrollY;
+        let ticking = false;
+        const mustStay = () => window.scrollY <= 120 || siteHeader.contains(document.activeElement) || $("#navigation").classList.contains("open");
+        const set = (hidden) => { root.dataset.entete = hidden ? "cachee" : "visible"; };
+        const update = () => {
+          ticking = false;
+          const y = window.scrollY;
+          if (mustStay()) set(false);
+          else if (y - lastY > 6) set(true);
+          else if (lastY - y > 6) set(false);
+          if (Math.abs(y - lastY) > 6 || mustStay()) lastY = y;
+        };
+        set(false);
+        window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        siteHeader.addEventListener("focusin", () => set(false));
+        $(".menu-toggle").addEventListener("click", () => set(false));
+        window.addEventListener("hashchange", () => set(false));
+      })();
       // La ligne de confidentialité, les notes « garder » et la ligne « Dans ma fiche » se déduisent de l'état : plus d'appel à la main.
       effect(updatePrivacy);
       effect(updateFicheLine);

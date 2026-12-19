@@ -26,7 +26,7 @@
   --sheet: #fffefb;  
   --surface-soft: #f8faff;  
   --mint: #edf3fb;  
-  --header-bg: #f9fbffd9;  
+  --header-bg: #f9fbff;  
   
   --ink: #202b50;  
   --muted: #596680;  
@@ -147,7 +147,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424d9;
+    --header-bg: #0e1424;
     
     --ink: #e6ebf7;
     --muted: #a9b4cc;
@@ -243,7 +243,7 @@
     --surface: #151c30;
     --surface-soft: #19213a;
     --mint: #1e2a49;
-    --header-bg: #0e1424d9;
+    --header-bg: #0e1424;
     
     --ink: #e6ebf7;
     --muted: #a9b4cc;
@@ -485,21 +485,16 @@ dialog {
         z-index: 30;
         background: var(--header-bg);
         border-bottom: 1px solid var(--line);
-        
-        -webkit-backdrop-filter: saturate(1.6) blur(14px);
-        backdrop-filter: saturate(1.6) blur(14px);
       }
+      
+      @media (prefers-reduced-motion: no-preference) {
+        header { transition: transform 0.2s ease-out; }
+      }
+      html[data-entete="cachee"] header { transform: translateY(-100%); }
       @media (prefers-contrast: more), (forced-colors: active) {
         body,
         .welcome-hero {
           background-image: none;
-        }
-      }
-      @media (prefers-reduced-transparency: reduce) {
-        header {
-          background: var(--paper);
-          -webkit-backdrop-filter: none;
-          backdrop-filter: none;
         }
       }
       .navbar {
@@ -2157,13 +2152,41 @@ dialog {
       .keep-actions { display: contents; }
       .step-counter { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.3; }
       .step-counter strong { color: var(--deep); font-weight: 700; }
-      .step-bar { display: flex; gap: 5px; }
-      .step-bar span { flex: 1; height: 6px; border-radius: 99px; background: var(--line-soft); }
-      .step-bar .is-done { background: var(--brand); }
-      .step-bar .is-current { height: 8px; margin-block: -1px; background: var(--deep); }
-      .step-bar .is-later { margin-left: 8px; box-sizing: border-box; border: 1.5px dashed var(--line-strong); background: transparent; }
-      .step-bar .is-later.is-done { border: 0; background: var(--brand); }
-      .step-bar .is-later.is-current { border: 0; background: var(--deep); }
+      
+      #step-container .step-topline { container-type: inline-size; }
+      .steps-map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .steps-map .step { position: relative; margin: 0; display: flex; justify-content: center; }
+      .steps-map .step:not(:last-child)::before, .steps-map .step:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: 50%; width: 100%; height: 4px; border-radius: 2px; background: var(--line-soft); }
+      .steps-map .step:not(:last-child)::after { background: var(--brand-fill); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+      .step-b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .step-b .step-n { display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); color: var(--muted); font-size: .88rem; font-weight: 750; line-height: 1; font-variant-numeric: lining-nums tabular-nums; transition: transform .15s ease-out; }
+      .step.is-later .step-n { border-style: dashed; }
+      .step.is-done .step-n { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--on-fill); }
+      .step.is-here .step-n { background: var(--deep-fill); border-color: var(--deep-fill); color: var(--on-fill); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 22%, transparent); }
+      .step-n .tick { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .step-b:active .step-n { transform: scale(.92); }
+      .step-b:focus-visible { outline: none; }
+      .step-b:focus-visible .step-n { outline: 3px solid var(--brand); outline-offset: 3px; }
+      @media (hover: hover) { .step-b:hover .step-n { border-color: var(--brand); transform: translateY(-2px); } }
+      
+      @container (max-width: 300px) {
+        .steps-map { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
+        .steps-map .step:nth-child(3)::before, .steps-map .step:nth-child(3)::after { display: none; }
+      }
+      
+      .intro h1::after, .page-heading h1::after {
+        content: ""; display: block; height: .8rem; width: 7rem; margin-top: 4px;
+        background: var(--brand);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14'%3E %3Cpath d='M4 8.5C22 5 38 10.5 58 7.5S96 4.6 116 7.4' fill='none' stroke='%23fff' stroke-width='4.6' stroke-linecap='round'/%3E %3Cpath d='M10 10.2C30 8.2 52 11 74 9.4S104 8.4 112 9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='0.55'/%3E %3C/svg%3E") left center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14'%3E %3Cpath d='M4 8.5C22 5 38 10.5 58 7.5S96 4.6 116 7.4' fill='none' stroke='%23fff' stroke-width='4.6' stroke-linecap='round'/%3E %3Cpath d='M10 10.2C30 8.2 52 11 74 9.4S104 8.4 112 9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='0.55'/%3E %3C/svg%3E") left center / 100% 100% no-repeat;
+        transform-origin: left;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .intro h1::after, .page-heading h1::after { animation: trace 0.3s ease-out 0.1s both; }
+        @keyframes trace { from { transform: scaleX(0); } }
+      }
+      @media (prefers-contrast: more), (forced-colors: active), print {
+        .intro h1::after, .page-heading h1::after { display: none; }
+      }
       .recap-banner { display: flex; align-items: flex-start; gap: 14px; margin: 4px 0 22px; padding: 18px 20px; border: 1.5px solid var(--line-strong); border-radius: 18px; background: linear-gradient(180deg, var(--mint), var(--surface-soft)); }
       .recap-banner:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
       .recap-banner h2 { margin: 0 0 4px; color: var(--deep); font-size: 1.45rem; line-height: 1.15; }
@@ -2180,8 +2203,8 @@ dialog {
         .privacy-line .text-button { min-height: 44px; }
       }
       @media (forced-colors: active) {
-        .step-bar span { border: 1px solid ButtonText; }
-        .step-bar .is-done, .step-bar .is-current { background: Highlight; forced-color-adjust: none; }
+        .step-b .step-n { border-color: ButtonText; }
+        .step.is-done .step-n, .step.is-here .step-n { background: Highlight; color: HighlightText; forced-color-adjust: none; }
         .step-link[aria-current="step"] { outline: 2px solid Highlight; outline-offset: -2px; }
       }
       .fiche-line { margin: 28px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
@@ -2860,9 +2883,8 @@ dialog {
         #step-container[data-motion="back"]:not(.question-transition) > :is(h2, .step-lead, .step-content) {
           animation: step-in-back 0.26s ease-out both;
         }
-        #step-container[data-motion="forward"] .step-bar .is-current {
-          transform-origin: left center;
-          animation: segment-fill 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        #step-container[data-motion="forward"] .steps-map .step:has(+ .is-here)::after {
+          animation: segment-fill 0.3s ease-out both;
         }
         @keyframes step-in-forward {
           from {
@@ -2878,7 +2900,7 @@ dialog {
         }
         @keyframes segment-fill {
           from {
-            transform: scaleX(0.12);
+            transform: scaleX(0);
           }
         }
         
@@ -3238,7 +3260,7 @@ dialog {
       <section id="soutenir" class="view" hidden>
         <div class="page-narrow support-journey">
           <div class="page-heading">
-            <h1>Soutenir quelqu’un, sans prendre sa place</h1>
+            <h1>Aider une personne</h1>
             <p>Je propose mon aide sans présumer ce dont la personne a besoin. Je l’écoute si elle veut parler, puis nous choisissons une aide qui lui convient. Elle peut refuser ou changer d’avis.</p>
           </div>
           <div class="notice amber support-safety"><strong>Avant de commencer</strong>Si la personne est en danger ou a un besoin urgent, je l’aide d’abord à trouver un appui sûr. <a href="#securite">Voir les repères de sécurité</a>. Sinon, je lui demande si elle souhaite parler ; je ne la pousse pas à raconter.</div>
@@ -7878,7 +7900,7 @@ dialog {
           body += `<details class="section-gap"><summary>Outil utile ici : ${esc(name)}</summary><div class="details-body"><p>${linkGlossary(description)}</p><p class="source-note">Pourquoi ce repère ? <a href="${esc(source)}">Voir la source et ses limites</a>.</p></div></details>`;
         }
         $("#step-container").innerHTML =
-          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><div class="step-bar" aria-hidden="true">${stepNames.map((_, k) => `<span class="${k === i ? "is-current" : stepDone(k) ? "is-done" : ""}${k === 5 ? " is-later" : ""}"></span>`).join("")}</div></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
+          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
         $("#step-container").classList.toggle("question-transition", focusQuestion && i === 1);
         // Sens du passage, seulement quand on change d'étape ou de partie : le contenu arrive de la droite en avançant,
         // de la gauche en revenant, et la barre remplit le segment atteint. Un simple rafraîchissement ne bouge pas.
@@ -8525,7 +8547,7 @@ dialog {
         const title = {
           accueil: "Choisir un parcours",
           outil: stepDocumentTitle(),
-          soutenir: "Soutenir quelqu’un",
+          soutenir: "Aider une personne",
           groupe: "Aider un groupe",
           proche: "Comment aider un proche ?",
           violences: "Repérer les violences",
@@ -9057,6 +9079,28 @@ dialog {
       const syncHeaderHeight = () => document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
       syncHeaderHeight();
       if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+      // En-tête rétractable : il se retire quand on descend (au-delà de 120 px, geste de plus de 6 px) et revient dès qu'on remonte.
+      // Il reste visible en haut de page, quand le focus est dedans et quand le menu est ouvert. L'état vit sur <html data-entete>.
+      (() => {
+        const root = document.documentElement;
+        let lastY = window.scrollY;
+        let ticking = false;
+        const mustStay = () => window.scrollY <= 120 || siteHeader.contains(document.activeElement) || $("#navigation").classList.contains("open");
+        const set = (hidden) => { root.dataset.entete = hidden ? "cachee" : "visible"; };
+        const update = () => {
+          ticking = false;
+          const y = window.scrollY;
+          if (mustStay()) set(false);
+          else if (y - lastY > 6) set(true);
+          else if (lastY - y > 6) set(false);
+          if (Math.abs(y - lastY) > 6 || mustStay()) lastY = y;
+        };
+        set(false);
+        window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        siteHeader.addEventListener("focusin", () => set(false));
+        $(".menu-toggle").addEventListener("click", () => set(false));
+        window.addEventListener("hashchange", () => set(false));
+      })();
       // La ligne de confidentialité, les notes « garder » et la ligne « Dans ma fiche » se déduisent de l'état : plus d'appel à la main.
       effect(updatePrivacy);
       effect(updateFicheLine);
