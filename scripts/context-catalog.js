@@ -85,7 +85,7 @@
             label: "Accéder à un soin ou à une aide",
             description: "Un obstacle pour obtenir un rendez-vous ou une information.",
             focus: "Qu'est-ce qui m'empêche d'accéder au soin ou à l'aide souhaitée ?",
-            caution: "Cet exercice aide à préparer une demande ; il ne choisit pas un traitement et ne remplace pas un professionnel.",
+            caution: "Cet exercice aide à préparer une demande ; il ne choisit pas un traitement et ne remplace pas un professionnel. En cas de danger ou d'idées de suicide, je demande de l'aide sans attendre.",
             prompts: [
               "Quel rendez-vous, soin ou soutien est difficile d'accès ?",
               "Quelle information ou possibilité concrète voudrais-je obtenir ?",
