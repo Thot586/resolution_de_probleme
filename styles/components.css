@@ -20,7 +20,7 @@
         margin: 0 0 9px;
         padding: 0;
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         font-weight: 700;
         letter-spacing: 0.02em;
       }
@@ -56,7 +56,7 @@
         background: var(--surface-raised);
         box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);  /* une option est une pièce posée : on la prend */
         color: var(--ink);
-        font-size: 1rem;
+        font-size: var(--text-read);
         font-weight: 560;
         line-height: 1.3;
         transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
@@ -93,7 +93,7 @@
         display: block;
         margin-top: 2px;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: var(--text-read);
         font-weight: 450;
       }
       @media (hover: hover) {
@@ -124,7 +124,7 @@
         margin: 0 0 9px;
         color: var(--muted);
         font-family: inherit;
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         font-weight: 700;
         line-height: 1.4;
         letter-spacing: 0.02em;
@@ -144,7 +144,7 @@
         border: 1.5px solid var(--line-strong); /* un rappel discret : le contenu qui suit reste la chose principale de l'écran */
         border-radius: 14px;
         background: var(--surface);
-        font-size: 1rem;
+        font-size: var(--text-read);
         font-weight: 560;
       }
       .choice-fold > summary:after,
@@ -161,7 +161,7 @@
       .choice-summary-label {
         grid-column: 1 / -1;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: var(--text-min);
         font-weight: 560;
       }
       .choice-summary-value {
@@ -180,7 +180,7 @@
         border-radius: 999px;
         background: var(--mint);
         color: var(--brand);
-        font-size: 0.84rem;
+        font-size: var(--text-min);
         font-weight: 650;
       }
       .choice-fold.is-empty .choice-summary-action,
@@ -196,6 +196,17 @@
       .choice-fold.is-empty .choice-summary-value {
         color: var(--muted);
         font-weight: 560;
+      }
+      /* Très peu de place : « Changer » passe sous le choix, pour ne couper aucun mot. */
+      @container (max-width: 17rem) {
+        .choice-fold > summary {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .choice-summary-action {
+          grid-column: 1;
+          grid-row: auto;
+          justify-self: start;
+        }
       }
       /* Assez de place : l'étiquette, le choix et « Changer » tiennent sur une seule ligne. */
       @container (min-width: 28rem) {
@@ -223,7 +234,7 @@
         padding: 10px 20px;
         border-color: var(--field-line); /* sans cercle, le contour est le seul repère du choix : 3:1 */
         border-radius: 12px;
-        font-size: 0.95rem;
+        font-size: var(--text-ui);
       }
       .is-segmented .choice-mark {
         display: none;
@@ -380,7 +391,7 @@
           place-items: center;
           background-image: none;
           color: CanvasText;
-          font-size: 0.66rem;
+          font-size: var(--text-min);
           font-weight: 800;
         }
       }

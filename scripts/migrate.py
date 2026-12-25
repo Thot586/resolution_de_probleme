@@ -450,7 +450,7 @@ LEGACY_VARS = {
 REMOVED_TOKENS = {"--white", "--ochre"}
 
 # Jetons volontairement identiques en clair et en sombre (pas de valeur dans le bloc sombre).
-CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3"}
+CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3", "--text-min", "--text-ui", "--text-read", "--text-sub", "--text-title"}
 
 # Portées d'impression : valeurs fixes (toujours claires), exemptées de la migration.
 EXEMPT_AT = re.compile(r"@media[^{]*\bprint\b")

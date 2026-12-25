@@ -128,6 +128,14 @@
 }
 
 :root {
+  --text-min: 1rem;  
+  --text-ui: 1.0625rem;  
+  --text-read: 1.1875rem;  
+  --text-sub: 1.3125rem;  
+  --text-title: 1.5rem;  
+}
+
+:root {
   --page-ring: var(--brand);
 }
 
@@ -387,6 +395,7 @@ dialog {
         background-image: var(--grain);
         color: var(--ink);
         font-family: var(--font-body);
+        font-size: var(--text-read);
         line-height: 1.65;
       }
       button,
@@ -439,7 +448,7 @@ dialog {
         font-size: clamp(1.7rem, 3vw, 2.25rem);
       }
       h3 {
-        font-size: 1.04rem;
+        font-size: var(--text-sub);
         line-height: 1.4;
       }
       p + p {
@@ -454,6 +463,9 @@ dialog {
       }
       strong {
         font-weight: 650;
+      }
+      small {
+        font-size: max(var(--text-min), 0.85em);
       }
       :focus-visible {
         outline: 3px solid var(--focus-ring);
@@ -513,7 +525,7 @@ dialog {
         color: var(--deep);
         white-space: nowrap;
         font-weight: 750;
-        font-size: 1.14rem;
+        font-size: 1.3rem;
         letter-spacing: 0.015em;
         font-family: var(--font-display);
       }
@@ -537,7 +549,7 @@ dialog {
         margin-left: auto;
       }
       #navigation a {
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         text-decoration: none;
         color: var(--muted);
         padding: 10px 13px;
@@ -556,7 +568,7 @@ dialog {
         background: transparent;
         border-radius: 8px;
         padding: 8px 12px;
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         white-space: nowrap;
       }
       .menu-toggle {
@@ -641,20 +653,20 @@ dialog {
         border-radius: 50%;
         min-width: 29px;
         height: 29px;
-        font-size: 0.76rem;
+        font-size: var(--text-min);
       }
       .step-link[aria-current="step"] .step-num {
         border-color: var(--on-fill-line);
         background: var(--on-fill-wash);
       }
       .step-text b {
-        font-size: 0.88rem;
+        font-size: var(--text-read);
         display: block;
         font-weight: 600;
         line-height: 1.35;
       }
       .step-text small {
-        font-size: 0.73rem;
+        font-size: var(--text-read);
         color: var(--muted);
       }
       .step-link[aria-current="step"] small {
@@ -683,12 +695,12 @@ dialog {
         border-radius: 6px;
         background: var(--mint);
         color: var(--brand);
-        font-size: 0.71rem;
+        font-size: var(--text-min);
         font-weight: 650;
         letter-spacing: 0.025em;
       }
       .step-meta {
-        font-size: 0.75rem;
+        font-size: var(--text-min);
         color: var(--muted);
       }
       .progress {
@@ -707,7 +719,7 @@ dialog {
       .step-lead {
         margin-top: 10px;
         color: var(--muted);
-        font-size: 0.96rem;
+        font-size: var(--text-read);
         max-width: 600px;
       }
       .step-content {
@@ -724,12 +736,12 @@ dialog {
       legend {
         display: block;
         font-weight: 650;
-        font-size: 1rem;
+        font-size: var(--text-read);
         margin-bottom: 12px;
       }
       .step-content legend,
       .context-pick .label {
-        font-size: 1.15rem;
+        font-size: var(--text-sub);
         line-height: 1.35;
         margin-bottom: 16px;
       }
@@ -752,7 +764,7 @@ dialog {
         border-radius: 10px;
         background: var(--surface);
         padding: 13px 20px;
-        font-size: 0.95rem;
+        font-size: var(--text-ui);
       }
       .pill[aria-pressed="true"] {
         background: var(--mint);
@@ -765,7 +777,7 @@ dialog {
       .notice {
         padding: 16px 19px;
         border-radius: 12px;
-        font-size: 0.88rem;
+        font-size: var(--text-read);
         line-height: 1.65;
         background: var(--mint);
         border: 1px solid var(--line);
@@ -794,13 +806,13 @@ dialog {
         background: var(--surface-soft);
         border-left: 3px solid var(--line-mid);
         border-radius: 0 9px 9px 0;
-        font-size: 0.85rem;
+        font-size: var(--text-read);
         color: var(--example-ink);
       }
       .example small {
-        font-size: 0.67rem;
+        font-size: var(--text-min);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.04em;
         display: block;
         color: var(--example-ink);
         margin-bottom: 4px;
@@ -815,7 +827,7 @@ dialog {
       .question-progress {
         display: block;
         color: var(--brand);
-        font-size: 0.82rem;
+        font-size: var(--text-min);
         font-weight: 700;
         margin-bottom: 6px;
       }
@@ -824,7 +836,7 @@ dialog {
       }
       #question-title {
         margin: 0 0 14px;
-        font-size: 1.3rem;
+        font-size: var(--text-title);
         line-height: 1.3;
         font-weight: 660;
         letter-spacing: -0.012em;
@@ -848,7 +860,7 @@ dialog {
       }
       .question-skip {
         margin: 10px 0 0;
-        font-size: 0.8rem;
+        font-size: var(--text-read);
       }
       @media (prefers-reduced-motion: no-preference) {
         .question-transition .question-orientation {
@@ -864,7 +876,7 @@ dialog {
       }
       .context-check summary {
         padding: 10px 14px;
-        font-size: 0.83rem;
+        font-size: var(--text-read);
       }
       .context-pick {
         max-width: 520px;
@@ -885,7 +897,7 @@ dialog {
         border-radius: 0 8px 8px 0;
         background: var(--surface-soft);
         color: var(--ink);
-        font-size: 0.86rem;
+        font-size: var(--text-read);
         line-height: 1.55;
       }
       #context-focus strong {
@@ -894,7 +906,7 @@ dialog {
       .context-caution {
         margin-top: 12px;
         padding: 12px 15px;
-        font-size: 0.84rem;
+        font-size: var(--text-read);
       }
       .context-caution a {
         display: inline-block;
@@ -902,7 +914,7 @@ dialog {
       }
       .step-content .field-hint {
         margin: 4px 0 0;
-        font-size: 0.97rem;
+        font-size: var(--text-read);
         line-height: 1.55;
         color: var(--ink);
       }
@@ -921,7 +933,7 @@ dialog {
         background: var(--surface);
         color: var(--ink);
         padding: 12px 14px;
-        font-size: 0.93rem;
+        font-size: var(--text-read);
         min-height: 47px;
       }
       textarea {
@@ -937,7 +949,7 @@ dialog {
       }
       .hint {
         color: var(--muted);
-        font-size: 0.79rem;
+        font-size: var(--text-read);
         margin: 6px 0 0;
       }
       .field-row {
@@ -970,7 +982,7 @@ dialog {
         box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
         padding: 10px 17px;
         font-weight: 650;
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         text-decoration: none;
         text-align: center;
         line-height: 1.4;
@@ -993,9 +1005,9 @@ dialog {
         background: var(--surface);
       }
       .btn.small {
-        min-height: 38px;
+        min-height: 44px;
         padding: 7px 12px;
-        font-size: 0.79rem;
+        font-size: var(--text-ui);
       }
       .text-button {
         border: 0;
@@ -1004,7 +1016,7 @@ dialog {
         text-decoration: underline;
         text-underline-offset: 4px;
         padding: 7px 0;
-        font-size: 0.84rem;
+        font-size: var(--text-ui);
       }
       .button-row {
         display: flex;
@@ -1019,7 +1031,7 @@ dialog {
         align-items: center;
         gap: 2px 12px;
         color: var(--muted);
-        font-size: 0.84rem;
+        font-size: var(--text-read);
         line-height: 1.5;
       }
       .privacy-line .text-button {
@@ -1030,11 +1042,11 @@ dialog {
         margin-top: 20px;
       }
       .file-options summary {
-        font-size: 0.83rem;
+        font-size: var(--text-ui);
       }
       .checkbox {
         display: flex;
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         font-weight: 500;
       }
       .checkbox input {
@@ -1057,8 +1069,9 @@ dialog {
       }
       summary {
         cursor: pointer;
+        min-height: 44px;
         padding: 14px 17px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
         font-weight: 600;
         list-style: none;
         display: flex;
@@ -1089,7 +1102,7 @@ dialog {
       }
       .details-body {
         padding: 16px 19px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
         line-height: 1.75;
       }
       .details-body p + p {
@@ -1108,7 +1121,7 @@ dialog {
         gap: 10px;
         min-height: 44px;
         padding: 6px 0;
-        font-size: 0.8rem;
+        font-size: var(--text-ui);
         color: var(--brand);
       }
       .example-help[open] > summary {
@@ -1140,7 +1153,7 @@ dialog {
       .remove {
         border: 0;
         background: transparent;
-        font-size: 0.8rem;
+        font-size: var(--text-ui);
         color: var(--red);
         padding: 8px;
       }
@@ -1165,7 +1178,7 @@ dialog {
         place-items: center;
         background: var(--mint);
         border-radius: 50%;
-        font-size: 0.8rem;
+        font-size: var(--text-min);
         flex-shrink: 0;
       }
       .page-heading {
@@ -1192,15 +1205,15 @@ dialog {
         margin-bottom: 10px;
       }
       .padded p {
-        font-size: 0.92rem;
+        font-size: var(--text-read);
         color: var(--muted);
       }
       .block-heading {
         margin: 35px 0 15px;
-        font-size: 1.4rem;
+        font-size: 1.75rem;
       }
       .citation {
-        font-size: 0.75em;
+        font-size: max(var(--text-min), 0.85em);
         white-space: nowrap;
         vertical-align: super;
         text-decoration: none;
@@ -1224,7 +1237,7 @@ dialog {
         color: var(--red);
       }
       .procon ul {
-        font-size: 0.89rem;
+        font-size: var(--text-read);
         margin-bottom: 0;
       }
       .support-tabs {
@@ -1250,7 +1263,7 @@ dialog {
         padding: 18px 21px;
         margin: 18px 0;
         border: 1px solid var(--line-tint);
-        font-size: 1.05rem;
+        font-size: 1.25rem;
         font-family: inherit;
         line-height: 1.6;
       }
@@ -1262,7 +1275,7 @@ dialog {
       .mini-step {
         display: flex;
         gap: 13px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
       }
       .mini-step strong {
         display: block;
@@ -1305,7 +1318,7 @@ dialog {
         border-left: 5px solid var(--m1-edge);
         background: var(--m1-bg);
         color: var(--m1-ink);
-        font-size: 0.89rem;
+        font-size: var(--text-read);
         min-height: 58px;
       }
       .meter button:nth-child(2) {
@@ -1338,7 +1351,7 @@ dialog {
       }
       .meter button small {
         display: block;
-        font-size: 0.68rem;
+        font-size: var(--text-min);
         font-weight: 700;
         letter-spacing: 0.035em;
         text-transform: uppercase;
@@ -1356,16 +1369,16 @@ dialog {
         margin: 12px 0;
       }
       .meter-detail p {
-        font-size: 0.9rem;
+        font-size: var(--text-read);
       }
       .meter-detail .label {
         margin-top: 20px;
       }
       .meter-detail ul {
-        font-size: 0.87rem;
+        font-size: var(--text-read);
       }
       .source-note {
-        font-size: 0.77rem;
+        font-size: var(--text-read);
         color: var(--muted);
         margin-top: 18px;
       }
@@ -1381,7 +1394,7 @@ dialog {
         display: grid;
         grid-template-columns: 35px 1fr;
         gap: 12px;
-        font-size: 0.87rem;
+        font-size: var(--text-read);
       }
       .reference:before {
         content: attr(data-ref);
@@ -1392,7 +1405,7 @@ dialog {
         height: 29px;
         border-radius: 7px;
         color: var(--brand);
-        font-size: 0.73rem;
+        font-size: var(--text-min);
       }
       .reference p {
         margin: 0;
@@ -1403,7 +1416,7 @@ dialog {
       .reference small {
         display: block;
         color: var(--muted);
-        font-size: 0.78rem;
+        font-size: var(--text-read);
         margin-top: 6px;
       }
       .reference:target {
@@ -1415,7 +1428,7 @@ dialog {
       .ref-label {
         display: inline-block;
         color: var(--brand);
-        font-size: 0.66rem;
+        font-size: var(--text-min);
         letter-spacing: 0.07em;
         text-transform: uppercase;
         font-weight: 750;
@@ -1442,7 +1455,7 @@ dialog {
         max-width: 310px;
         background: var(--deep-fill);
         color: var(--on-fill);
-        font-size: 0.84rem;
+        font-size: var(--text-read);
         line-height: 1.55;
         border-radius: 10px;
         padding: 14px 17px;
@@ -1510,14 +1523,14 @@ dialog {
       }
       .recap-section dt {
         color: var(--muted);
-        font-size: 0.75rem;
+        font-size: var(--text-min);
         margin-top: 12px;
       }
       .recap-section dd {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
         margin: 3px 0 0;
-        font-size: 0.92rem;
+        font-size: var(--text-read);
       }
       .recap-section dl {
         margin: 0;
@@ -1540,7 +1553,7 @@ dialog {
         margin-bottom: 15px;
       }
       dialog p {
-        font-size: 0.91rem;
+        font-size: var(--text-read);
         margin-bottom: 20px;
       }
       .toast {
@@ -1554,7 +1567,7 @@ dialog {
         padding: 12px 20px;
         box-shadow: var(--shadow);
         border-radius: 12px;
-        font-size: 0.85rem;
+        font-size: var(--text-ui);
         max-width: calc(100% - 32px);
         width: max-content;
       }
@@ -1568,7 +1581,7 @@ dialog {
         justify-content: space-between;
         align-items: center;
         gap: 20px 28px;
-        font-size: 0.82rem;
+        font-size: var(--text-min);
         color: var(--muted);
       }
       .footer-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -1600,7 +1613,7 @@ dialog {
         flex-basis: 100%;
         padding-top: 14px;
         border-top: 1px solid var(--line);
-        font-size: 0.8rem;
+        font-size: var(--text-min);
         line-height: 1.5;
       }
       .footer-credit strong { color: var(--ink); }
@@ -1622,13 +1635,13 @@ dialog {
         }
         #navigation a {
           padding: 9px 9px;
-          font-size: 0.79rem;
+          font-size: var(--text-ui);
         }
         .brand {
-          font-size: 1rem;
+          font-size: 1.2rem;
         }
         .help-button {
-          font-size: 0.75rem;
+          font-size: var(--text-ui);
         }
         main {
           padding: 30px 24px 60px;
@@ -1681,10 +1694,10 @@ dialog {
         #navigation a {
           display: block;
           padding: 13px 15px;
-          font-size: 1rem;
+          font-size: var(--text-read);
         }
         .help-button {
-          font-size: 0.77rem;
+          font-size: var(--text-ui);
         }
         .intro {
           align-items: flex-start;
@@ -1721,13 +1734,13 @@ dialog {
           height: 32px;
         }
         .brand {
-          font-size: 1rem;
+          font-size: 1.15rem;
         }
         .help-button {
           padding: 8px 9px;
         }
         .menu-toggle {
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
           padding: 8px 10px;
         }
         main {
@@ -1738,12 +1751,12 @@ dialog {
           margin-bottom: 23px;
         }
         .intro p {
-          font-size: 0.9rem;
+          font-size: var(--text-read);
           margin-top: 10px;
         }
         .intro h1,
         .page-heading h1 {
-          font-size: 2.1rem;
+          font-size: 2.2rem;
         }
         .step-card {
           padding: 28px 20px 24px;
@@ -1753,7 +1766,7 @@ dialog {
           margin-bottom: 20px;
         }
         .step-meta {
-          font-size: 0.7rem;
+          font-size: var(--text-min);
         }
         .step-content {
           margin-top: 23px;
@@ -1762,7 +1775,7 @@ dialog {
           font-size: 1.8rem;
         }
         .step-lead {
-          font-size: 0.9rem;
+          font-size: var(--text-read);
         }
         .field-row,
         .two-col,
@@ -1780,10 +1793,10 @@ dialog {
         .footer-actions .btn {
           flex: 1 1 min-content;
           padding: 10px 13px;
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
         }
         .choice-stack .pill {
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
           flex: 1 1 auto;
         }
         .option-card {
@@ -1803,10 +1816,10 @@ dialog {
           margin-bottom: 23px;
         }
         .page-heading p {
-          font-size: 0.92rem;
+          font-size: var(--text-read);
         }
         .support-question {
-          font-size: 1.35rem;
+          font-size: 1.5rem;
         }
         .procon {
           padding: 20px;
@@ -1834,7 +1847,7 @@ dialog {
           margin-top: 28px;
         }
         .meter button {
-          font-size: 0.87rem;
+          font-size: var(--text-read);
         }
         .notice {
           padding: 14px 16px;
@@ -2091,19 +2104,19 @@ dialog {
       .hero-stone:first-of-type { opacity: .5; }
       @media (min-width: 861px) { .welcome-hero > h1, .welcome-hero > .welcome-lead { position: relative; max-width: 56%; } }
       @media (max-width: 860px) { .hero-path { display: none; } }
-      .welcome-lead { max-width: 700px; margin-top: 14px; color: var(--on-fill-soft); font-size: clamp(.98rem, 1.6vw, 1.08rem); line-height: 1.55; }
+      .welcome-lead { max-width: 700px; margin-top: 14px; color: var(--on-fill-soft); font-size: clamp(var(--text-read), 1.6vw, 1.25rem); line-height: 1.55; }
       .early-help { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 15px; padding: 14px 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface-soft); }
-      .early-help a { font-size: .87rem; line-height: 1.45; }
+      .early-help a { font-size: var(--text-read); line-height: 1.45; }
       .scale-entry { margin-top: 26px; padding: clamp(20px, 3.2vw, 34px); border: 1px solid var(--line-tint); border-radius: 26px; background: linear-gradient(180deg, var(--mint), var(--surface-soft) 70%); box-shadow: inset 0 1px 0 var(--rim), var(--elev-2); }
-      .entry-kicker { margin: 0 0 6px; color: var(--brand); font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+      .entry-kicker { margin: 0 0 6px; color: var(--brand); font-size: var(--text-min); font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
       .scale-entry h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); color: var(--deep); }
-      .scale-intro { margin-top: 10px; max-width: 640px; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+      .scale-intro { margin-top: 10px; max-width: 640px; color: var(--muted); font-size: var(--text-read); line-height: 1.55; }
       .scale-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
       .scale-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 22px 22px 56px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-raised); box-shadow: inset 0 1px 0 var(--rim), var(--elev-1); text-decoration: none; color: var(--ink); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
       .scale-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: inset 0 1px 0 var(--rim), var(--elev-2); }
       .scale-card:focus-visible, .support-entry:focus-visible { outline-offset: 4px; }
-      .scale-card strong { font-size: 1.1rem; line-height: 1.35; }
-      .scale-card span:not(.scale-arrow) { color: var(--muted); font-size: .87rem; line-height: 1.45; }
+      .scale-card strong { font-size: var(--text-sub); line-height: 1.35; }
+      .scale-card span:not(.scale-arrow) { color: var(--muted); font-size: var(--text-read); line-height: 1.45; }
       .scale-arrow { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-fill); color: var(--on-fill); font-weight: 750; transition: transform .18s ease; }
       .scale-card:hover .scale-arrow { transform: translateX(3px); }
       
@@ -2119,10 +2132,10 @@ dialog {
       .support-entry { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 112px; padding: 20px 24px; border: 1px solid var(--line-tint); border-radius: 17px; background: var(--mint); color: var(--ink); text-decoration: none; }
       .support-entry:hover { border-color: var(--brand); }
       .support-entry > span:first-child { display: grid; gap: 2px; }
-      .support-entry strong { font-size: 1.12rem; }
-      .support-entry small { color: var(--muted); font-size: .88rem; }
+      .support-entry strong { font-size: var(--text-sub); }
+      .support-entry small { color: var(--muted); font-size: var(--text-read); }
       .support-entry > span:last-child { color: var(--brand); font-weight: 750; }
-      .help-related { margin: 12px 2px 0; color: var(--muted); font-size: .88rem; }
+      .help-related { margin: 12px 2px 0; color: var(--muted); font-size: var(--text-read); }
       .welcome-explain { margin: 18px 0 0; }
       .welcome-explain > summary { font-weight: 650; color: var(--deep); }
       .scale-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -2131,16 +2144,16 @@ dialog {
       
       .scale-option[aria-pressed="true"] { border: 2px solid var(--brand); padding: 12px 15px; background: var(--mint); box-shadow: inset 0 2px 5px var(--shade-contact); }
       .scale-option .scale-pict { width: 34px; height: 34px; margin-bottom: 4px; }
-      .scale-option strong { font-size: .93rem; }
-      .scale-option span { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+      .scale-option strong { font-size: var(--text-read); }
+      .scale-option span { color: var(--muted); font-size: var(--text-read); line-height: 1.4; }
       .change-level { display: block; margin: 0 0 4px; border: 0; background: transparent; }
-      .change-level > summary { display: inline-flex; justify-content: flex-start; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-mid); border-radius: 999px; background: var(--mint); color: var(--muted); font-size: .84rem; font-weight: 500; }
+      .change-level > summary { display: inline-flex; justify-content: flex-start; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-mid); border-radius: 999px; background: var(--mint); color: var(--muted); font-size: var(--text-ui); font-weight: 500; }
       .change-level > summary strong { color: var(--deep); font-weight: 650; }
       .change-level[open] > summary { border-bottom: 1px solid var(--line-mid); }
       .change-level > .details-body { padding: 12px 0 12px; }
       .side { justify-items: start; }
       .mobile-step-picker { display: inline-block; max-width: 100%; border: 0; background: transparent; }
-      .mobile-step-picker > summary { display: inline-flex; justify-content: flex-start; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .84rem; font-weight: 560; }
+      .mobile-step-picker > summary { display: inline-flex; justify-content: flex-start; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: var(--text-ui); font-weight: 560; }
       .mobile-step-picker[open] { display: block; justify-self: stretch; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
       .mobile-step-picker[open] > summary { display: flex; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 14px 14px 0 0; background: transparent; }
       .step-link.is-done .step-num { position: relative; border-color: var(--brand); color: var(--brand); }
@@ -2148,9 +2161,9 @@ dialog {
       .step-link[aria-current="step"].is-done .step-num { border-color: var(--on-fill-edge); color: var(--on-fill); }
       #step-container .step-topline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-bottom: 18px; }
       .step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
-      .fiche-link { margin-block: -10px; padding-block: 10px; font-size: .9rem; font-weight: 650; }
+      .fiche-link { margin-block: -10px; padding-block: 10px; font-size: var(--text-ui); font-weight: 650; }
       .keep-actions { display: contents; }
-      .step-counter { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.3; }
+      .step-counter { margin: 0; color: var(--muted); font-size: var(--text-ui); line-height: 1.3; }
       .step-counter strong { color: var(--deep); font-weight: 700; }
       
       #step-container .step-topline { container-type: inline-size; }
@@ -2159,7 +2172,7 @@ dialog {
       .steps-map .step:not(:last-child)::before, .steps-map .step:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: 50%; width: 100%; height: 4px; border-radius: 2px; background: var(--line-soft); }
       .steps-map .step:not(:last-child)::after { background: var(--brand-fill); transform: scaleX(var(--fill, 0)); transform-origin: left; }
       .step-b { position: relative; z-index: 1; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-      .step-b .step-n { display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); color: var(--muted); font-size: .88rem; font-weight: 750; line-height: 1; font-variant-numeric: lining-nums tabular-nums; transition: transform .15s ease-out; }
+      .step-b .step-n { display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); color: var(--muted); font-size: var(--text-min); font-weight: 750; line-height: 1; font-variant-numeric: lining-nums tabular-nums; transition: transform .15s ease-out; }
       .step.is-later .step-n { border-style: dashed; }
       .step.is-done .step-n { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--on-fill); }
       .step.is-here .step-n { background: var(--deep-fill); border-color: var(--deep-fill); color: var(--on-fill); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 22%, transparent); }
@@ -2189,14 +2202,14 @@ dialog {
       }
       .recap-banner { display: flex; align-items: flex-start; gap: 14px; margin: 4px 0 22px; padding: 18px 20px; border: 1.5px solid var(--line-strong); border-radius: 18px; background: linear-gradient(180deg, var(--mint), var(--surface-soft)); }
       .recap-banner:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
-      .recap-banner h2 { margin: 0 0 4px; color: var(--deep); font-size: 1.45rem; line-height: 1.15; }
-      .recap-banner p { margin: 0; color: var(--ink); font-size: .98rem; line-height: 1.55; }
+      .recap-banner h2 { margin: 0 0 4px; color: var(--deep); font-size: 1.625rem; line-height: 1.15; }
+      .recap-banner p { margin: 0; color: var(--ink); font-size: var(--text-read); line-height: 1.55; }
       .recap-check { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 2px; border-radius: 50%; background: var(--brand-fill); color: var(--on-fill); font-weight: 800; }
       .recap-later { margin-top: 30px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-      .recap-later h2 { margin: 0 0 8px; color: var(--deep); font-size: 1.25rem; }
-      .recap-later p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
-      .save-state { min-height: 1.5em; margin: 6px 2px 0; color: var(--brand); font-size: .85rem; font-weight: 600; line-height: 1.5; }
-      .scale-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+      .recap-later h2 { margin: 0 0 8px; color: var(--deep); font-size: var(--text-title); }
+      .recap-later p { margin: 0 0 12px; color: var(--muted); font-size: var(--text-read); line-height: 1.55; }
+      .save-state { min-height: 1.5em; margin: 6px 2px 0; color: var(--brand); font-size: var(--text-read); font-weight: 600; line-height: 1.5; }
+      .scale-note { margin: 18px 0 0; color: var(--muted); font-size: var(--text-read); line-height: 1.5; }
       .recap-banner .btn { margin-top: 10px; }
       @media (pointer: coarse) {
         .mobile-step-picker > summary, .change-level > summary { min-height: 44px; }
@@ -2207,66 +2220,66 @@ dialog {
         .step.is-done .step-n, .step.is-here .step-n { background: Highlight; color: HighlightText; forced-color-adjust: none; }
         .step-link[aria-current="step"] { outline: 2px solid Highlight; outline-offset: -2px; }
       }
-      .fiche-line { margin: 28px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+      .fiche-line { margin: 28px 0 0; color: var(--muted); font-size: var(--text-read); line-height: 1.5; }
       .fiche-line a { color: var(--brand); font-weight: 600; }
       .primary-ask { margin-top: 18px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line-tint); border-radius: 18px; background: linear-gradient(180deg, var(--mint), var(--surface-soft)); }
       .primary-ask > .label, .primary-ask legend { margin: 0 0 16px; color: var(--deep); font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 700; line-height: 1.2; }
       .context-pick.primary-ask { max-width: none; }
       .answer-tag { display: none; }
-      .primary-ask .answer-tag { display: block; margin: 0 0 6px; color: var(--brand); font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
-      .primary-ask .safety-hint { margin: -8px 0 16px; font-size: .95rem; }
-      .notice-note { margin: 10px 0 0; font-size: .85rem; }
+      .primary-ask .answer-tag { display: block; margin: 0 0 6px; color: var(--brand); font-size: var(--text-min); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+      .primary-ask .safety-hint { margin: -8px 0 16px; font-size: var(--text-read); }
+      .notice-note { margin: 10px 0 0; font-size: var(--text-read); }
       .violence-list { padding: clamp(18px, 3vw, 28px); }
       .violence-list h2 { margin: 0 0 12px; color: var(--deep); font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 700; line-height: 1.2; }
-      .violence-list h3 { margin: 28px 0 4px; color: var(--deep); font-size: 1.08rem; }
-      .violence-list p { font-size: .95rem; line-height: 1.6; }
-      .violence-list .hint { margin: 2px 0 0; font-size: .85rem; }
-      .violence-list ul { margin: 10px 0 0; padding-left: 1.25em; font-size: .93rem; line-height: 1.6; }
+      .violence-list h3 { margin: 28px 0 4px; color: var(--deep); font-size: var(--text-sub); }
+      .violence-list p { font-size: var(--text-read); line-height: 1.6; }
+      .violence-list .hint { margin: 2px 0 0; font-size: var(--text-read); }
+      .violence-list ul { margin: 10px 0 0; padding-left: 1.25em; font-size: var(--text-read); line-height: 1.6; }
       .violence-list li + li { margin-top: 8px; }
       .violence-list .violence-facts { margin-top: 12px; }
       .violence-list .violence-facts details + details { margin-top: 8px; }
       .violence-list .fact-text { display: flex; flex-direction: column; gap: 3px; }
-      .violence-list .fact-gist { color: var(--muted); font-size: .88rem; font-weight: 450; line-height: 1.45; }
+      .violence-list .fact-gist { color: var(--muted); font-size: var(--text-read); font-weight: 450; line-height: 1.45; }
       .violence-list .violence-volets { margin-top: 26px; }
-      .violence-list .details-body { font-size: .92rem; line-height: 1.65; }
-      .violence-list .violence-callout { margin: 16px 0 0; border-left: 4px solid var(--brand); border-radius: 0 12px 12px 0; font-size: .95rem; line-height: 1.6; }
+      .violence-list .details-body { font-size: var(--text-read); line-height: 1.65; }
+      .violence-list .violence-callout { margin: 16px 0 0; border-left: 4px solid var(--brand); border-radius: 0 12px 12px 0; font-size: var(--text-read); line-height: 1.6; }
       .primary-ask .field { margin-bottom: 26px; }
       .primary-ask .field:last-child { margin-bottom: 0; }
-      .primary-ask .field > .label:not(.sr-only) { margin-bottom: 6px; color: var(--deep); font-size: 1.12rem; }
-      .primary-ask .field-hint { margin: 0 0 10px; font-size: 1.02rem; }
-      .primary-ask .example, .primary-ask .example-visible { margin: 8px 0 16px; padding: 4px 0 4px 14px; border-left: 3px solid var(--line-strong); border-radius: 0; background: transparent; font-size: .92rem; }
+      .primary-ask .field > .label:not(.sr-only) { margin-bottom: 6px; color: var(--deep); font-size: var(--text-sub); }
+      .primary-ask .field-hint { margin: 0 0 10px; font-size: var(--text-read); }
+      .primary-ask .example, .primary-ask .example-visible { margin: 8px 0 16px; padding: 4px 0 4px 14px; border-left: 3px solid var(--line-strong); border-radius: 0; background: transparent; font-size: var(--text-read); }
       .primary-ask .example small { margin-bottom: 2px; }
-      .primary-ask textarea, .primary-ask input[type="text"], .primary-ask input[type="date"] { border: 2px solid var(--brand); background: var(--surface); font-size: 1.02rem; }
+      .primary-ask textarea, .primary-ask input[type="text"], .primary-ask input[type="date"] { border: 2px solid var(--brand); background: var(--surface); font-size: var(--text-read); }
       .primary-ask textarea { min-height: 150px; }
-      .primary-ask .option-head .label { font-size: 1.12rem; color: var(--deep); }
+      .primary-ask .option-head .label { font-size: var(--text-sub); color: var(--deep); }
       .primary-ask .add-idea { margin-top: 12px; }
       .step-content > .primary-ask + * { margin-top: 18px; }
       .option-card .choose-option { border: 2px solid var(--brand); font-weight: 650; }
       .option-card .choose-option.primary { border-color: transparent; }
       .primary-ask .example-help > summary { color: var(--brand); }
-      .is-question-screen #step-title { margin: 0; color: var(--muted); font-family: inherit; font-size: 1rem; font-weight: 650; }
-      .is-question-screen .step-lead { margin-top: 6px; font-size: .92rem; }
+      .is-question-screen #step-title { margin: 0; color: var(--muted); font-family: inherit; font-size: var(--text-ui); font-weight: 650; }
+      .is-question-screen .step-lead { margin-top: 6px; font-size: var(--text-read); }
       .is-question-screen .step-content { margin-top: 20px; }
       .question-panel .question-orientation { margin-bottom: 18px; }
       .question-panel #question-title { margin: 0 0 12px; color: var(--deep); font-family: var(--font-display); font-size: clamp(1.9rem, 4.5vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: 0; }
-      .question-panel .question-progress { margin-bottom: 8px; font-size: .9rem; }
+      .question-panel .question-progress { margin-bottom: 8px; font-size: var(--text-min); }
       .question-panel .question-skip { margin-top: 10px; }
-      .idea-help { margin-top: 18px; font-size: .9rem; }
-      .option-card h3 { margin: 0 0 12px; font-size: 1.2rem; line-height: 1.3; }
+      .idea-help { margin-top: 18px; font-size: var(--text-read); }
+      .option-card h3 { margin: 0 0 12px; font-size: var(--text-sub); line-height: 1.3; }
       .option-card .choose-option { margin-bottom: 14px; }
       .option-card .compare-details { margin-top: 2px; }
       .step-content > details { border-color: var(--line-soft); }
       .step-content > details > summary { color: var(--muted); font-weight: 560; }
       .primary-ask .choice-stack { gap: 12px; }
-      .primary-ask .pill { flex: 1 1 200px; padding: 16px 20px; background: var(--surface); font-size: 1.02rem; }
+      .primary-ask .pill { flex: 1 1 200px; padding: 16px 20px; background: var(--surface); font-size: var(--text-read); }
       #outil .intro { max-width: 780px; margin: 0 auto 18px; }
       #outil .intro h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
       .change-level .scale-options { margin-top: 0; }
       .group-principle { margin-bottom: 22px; }
       .group-overview { margin-bottom: 22px; }
       .group-overview .teaching-figure { margin-bottom: 0; }
-      .group-layout { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); align-items: start; gap: 20px; }
-      .group-rail { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-soft); }
+      .group-layout { display: grid; grid-template-columns: minmax(230px, 270px) minmax(0, 1fr); align-items: start; gap: 20px; }
+      .group-rail { padding: 22px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-soft); }
       .group-rail .hint { margin: 16px 0; }
       .group-step-card { min-width: 0; padding: clamp(20px, 3vw, 32px); }
       .group-step-card h2 { margin: 20px 0 10px; font-size: clamp(1.5rem, 2.5vw, 2rem); }
@@ -2278,7 +2291,7 @@ dialog {
       .group-plan-list { display: grid; gap: 16px; padding-left: 22px; }
       .group-plan-list p { white-space: pre-wrap; overflow-wrap: anywhere; }
       #group-progress { flex: 1; max-width: 210px; }
-      .teaching-figure { max-width: 420px; margin: 22px auto; padding: 14px; border-radius: 20px; background: var(--fig-ground); }
+      .teaching-figure { max-width: 380px; margin: 22px auto; padding: 14px; border-radius: 20px; background: var(--fig-ground); }
       .teaching-figure svg { display: block; width: 100%; height: auto; }
       
       .teaching-figure svg [fill="#ffffff"][stroke], .teaching-figure svg [fill="#fff"][stroke] { fill: var(--fig-box); }
@@ -2295,7 +2308,7 @@ dialog {
       .teaching-figure svg [stroke="#a56b23"] { stroke: var(--fig-pause-line); }
       .teaching-figure svg [fill="#51370f"] { fill: var(--fig-pause-ink); }
       .teaching-figure svg [fill="#75490f"] { fill: var(--fig-no-ink); }
-      .teaching-figure figcaption { margin: 12px 5px 2px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+      .teaching-figure figcaption { margin: 12px 5px 2px; color: var(--muted); font-size: var(--text-read); line-height: 1.5; }
       .decision-guide .teaching-figure { margin-top: 4px; }
       .diagram-scroll-hint { display: none; }
       .figure-save { display: flex; margin: 14px auto 2px; }
@@ -2311,13 +2324,13 @@ dialog {
       .support-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
       .support-safety { margin: 0 0 16px; }
       .support-start li { display: grid; gap: 4px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-soft); }
-      .support-start strong { color: var(--brand); font-size: .9rem; }
+      .support-start strong { color: var(--brand); font-size: var(--text-ui); }
       .support-start span { line-height: 1.45; }
       .support-foundations .details-body { padding: 16px; }
       .support-options ol { display: grid; gap: 8px; margin: 0 0 12px; padding-left: 22px; }
       .support-options li { padding-left: 3px; }
       .support-foundations .stage-card { padding: 20px; box-shadow: none; }
-      .support-foundations .stage-card h2 { font-size: clamp(1.22rem, 1.8vw, 1.5rem); }
+      .support-foundations .stage-card h2 { font-size: clamp(1.375rem, 1.8vw, 1.5rem); }
       .support-illustration { margin-top: 16px; }
       .support-illustration .teaching-figure { margin: 0 auto; }
       .stage-card, .need-lab { padding: 28px; }
@@ -2325,12 +2338,12 @@ dialog {
       .stage-card p + p { margin-top: 14px; }
       .need-lab { margin-top: 18px; }
       .need-heading { display: flex; justify-content: space-between; gap: 18px; align-items: start; }
-      .need-start-hint { margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+      .need-start-hint { margin: 0 0 16px; color: var(--muted); font-size: var(--text-read); }
       .need-guidance { padding: 22px; margin-top: 20px; border-left: 4px solid var(--brand); border-radius: 0 14px 14px 0; background: var(--mint); }
       .need-guidance .say { margin: 14px 0; }
       .need-guidance .hint { margin-top: 12px; }
       .need-guidance .text-button { display: inline-block; margin-top: 12px; }
-      .support-related { margin-top: 15px; font-size: .88rem; color: var(--muted); }
+      .support-related { margin-top: 15px; font-size: var(--text-read); color: var(--muted); }
 
       @media (max-width: 850px) {
         .scale-grid, .support-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2348,7 +2361,7 @@ dialog {
         .scale-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 13px; align-content: start; min-height: 0; padding: 16px 60px 16px 16px; gap: 3px 13px; }
         .scale-card .scale-pict { grid-row: 1 / span 2; width: 36px; height: 36px; margin-top: 2px; }
         .scale-arrow { bottom: auto; top: 50%; margin-top: -16px; }
-        .scale-card strong { font-size: 1rem; }
+        .scale-card strong { font-size: 1.25rem; }
         .support-entry { min-height: 0; padding: 17px 18px; }
         .support-start, .support-stage-grid { grid-template-columns: 1fr; }
         .support-start li { padding: 14px 16px; }
@@ -2356,14 +2369,72 @@ dialog {
         .need-lab { padding: 21px; }
         .support-foundations .details-body { padding: 12px; }
         .group-method-box { margin-inline: -20px; padding: 10px; }
+        
+        .teaching-figure { padding: 4px; }
+        .welcome-explain > .details-body, .group-overview > .details-body, .support-illustration > .details-body, .visual-guides .details-body { padding-inline: 0; }
         #group-method-diagram .details-body, .decision-guide .details-body { padding: 8px 6px; }
         #group-method-diagram .teaching-figure, .decision-guide .teaching-figure { max-width: none; padding: 4px; overflow-x: auto; }
         .decision-guide { margin-inline: -20px; }
       }
-      @media (max-width: 360px) {
-        #group-method-diagram svg, .decision-guide svg { min-width: 300px; }
+      @media (max-width: 340px) {
+        #group-method-diagram svg, .decision-guide svg { min-width: 272px; }
         .diagram-scroll-hint { display: block; }
       }
+
+      .brand, #navigation a, .help-button, .menu-toggle, .text-button, .remove, .fiche-link, .early-help a, .foot-links a, .change-level > summary, .mobile-step-picker > summary { min-height: 44px; }
+      .help-button, #navigation a, .text-button, .early-help a, .foot-links a { display: inline-flex; align-items: center; }
+      .theme-options span { display: grid; place-items: center; min-height: 44px; }
+      .theme-choice legend { margin-top: 12px; }
+      .context-caution a, #proche a[href="#soutenir"] { display: inline-flex; align-items: center; min-height: 44px; }
+
+      @media (max-width: 600px) {
+        .navbar { padding: 8px 12px; gap: 6px; }
+        .help-button { padding-inline: 8px; }
+        .step-card { padding: 18px 12px 18px; }
+        #step-container .step-topline { gap: 6px; margin-bottom: 8px; }
+        .step-content { margin-top: 12px; }
+        .step-content > .hint { margin-top: 8px !important; }
+        .primary-ask { padding: 14px 12px; }
+        .primary-ask > .label, .primary-ask legend { margin-bottom: 10px; }
+        .primary-ask .safety-hint { margin: -4px 0 10px; line-height: 1.45; }
+        .primary-ask .choice-stack { gap: 8px; }
+        .primary-ask .pill { padding: 9px 14px; flex-basis: 100%; }
+        .fiche-line { margin-top: 12px; min-height: 0; }
+        .footer-actions { margin-top: 12px; padding-top: 12px; }
+      }
+      
+      @media (max-width: 600px) {
+        #accueil .welcome-hero { padding: 16px; }
+        #accueil .welcome-lead { margin-top: 6px; line-height: 1.45; }
+        #accueil .early-help { gap: 0; margin-top: 8px; padding: 2px 12px; }
+        #accueil .early-help a { line-height: 1.35; }
+        #accueil .scale-entry { margin-top: 10px; padding: 14px 10px; }
+        #accueil .entry-kicker { margin-bottom: 2px; letter-spacing: 0.03em; }
+        #accueil .scale-intro { margin-top: 4px; line-height: 1.45; }
+        #accueil .scale-grid { margin-top: 10px; }
+        #accueil .scale-card { padding-block: 12px; }
+      }
+      @media (max-width: 600px) {
+        main:has(> #accueil:not([hidden])) { padding-top: 12px; }
+      }
+      
+      @media (max-width: 430px) {
+        .brandmark { display: none; }
+      }
+      .urgence-numeros a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-title); }
+      @media (min-width: 851px) and (max-width: 1000px) {
+        .navbar { gap: 8px; padding-inline: 14px; }
+        #navigation { gap: 0; }
+        #navigation a { padding-inline: 6px; }
+        .help-button { padding-inline: 8px; }
+      }
+      @media (max-width: 343px) {
+        .navbar { padding-inline: 6px; gap: 3px; }
+        .menu-toggle { padding-inline: 5px; gap: 4px; }
+        .help-button { padding-inline: 5px; }
+      }
+      .violence-urgent small { font-size: var(--text-read); }
+      .help-related a { display: inline-flex; align-items: center; min-height: 44px; }
 
       choice-group {
         display: block;
@@ -2384,7 +2455,7 @@ dialog {
         margin: 0 0 9px;
         padding: 0;
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         font-weight: 700;
         letter-spacing: 0.02em;
       }
@@ -2420,7 +2491,7 @@ dialog {
         background: var(--surface-raised);
         box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);  
         color: var(--ink);
-        font-size: 1rem;
+        font-size: var(--text-read);
         font-weight: 560;
         line-height: 1.3;
         transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
@@ -2457,7 +2528,7 @@ dialog {
         display: block;
         margin-top: 2px;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: var(--text-read);
         font-weight: 450;
       }
       @media (hover: hover) {
@@ -2488,7 +2559,7 @@ dialog {
         margin: 0 0 9px;
         color: var(--muted);
         font-family: inherit;
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         font-weight: 700;
         line-height: 1.4;
         letter-spacing: 0.02em;
@@ -2508,7 +2579,7 @@ dialog {
         border: 1.5px solid var(--line-strong); 
         border-radius: 14px;
         background: var(--surface);
-        font-size: 1rem;
+        font-size: var(--text-read);
         font-weight: 560;
       }
       .choice-fold > summary:after,
@@ -2525,7 +2596,7 @@ dialog {
       .choice-summary-label {
         grid-column: 1 / -1;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: var(--text-min);
         font-weight: 560;
       }
       .choice-summary-value {
@@ -2544,7 +2615,7 @@ dialog {
         border-radius: 999px;
         background: var(--mint);
         color: var(--brand);
-        font-size: 0.84rem;
+        font-size: var(--text-min);
         font-weight: 650;
       }
       .choice-fold.is-empty .choice-summary-action,
@@ -2560,6 +2631,17 @@ dialog {
       .choice-fold.is-empty .choice-summary-value {
         color: var(--muted);
         font-weight: 560;
+      }
+      
+      @container (max-width: 17rem) {
+        .choice-fold > summary {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .choice-summary-action {
+          grid-column: 1;
+          grid-row: auto;
+          justify-self: start;
+        }
       }
       
       @container (min-width: 28rem) {
@@ -2587,7 +2669,7 @@ dialog {
         padding: 10px 20px;
         border-color: var(--field-line); 
         border-radius: 12px;
-        font-size: 0.95rem;
+        font-size: var(--text-ui);
       }
       .is-segmented .choice-mark {
         display: none;
@@ -2741,7 +2823,7 @@ dialog {
           place-items: center;
           background-image: none;
           color: CanvasText;
-          font-size: 0.66rem;
+          font-size: var(--text-min);
           font-weight: 800;
         }
       }
@@ -3159,26 +3241,40 @@ dialog {
           <summary>Comment ça marche : les six étapes</summary>
           <div class="details-body">
             <figure class="teaching-figure">
-              <svg viewBox="0 0 360 676" role="img" aria-labelledby="method-title method-desc" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 320 981" role="img" aria-labelledby="method-title method-desc" xmlns="http://www.w3.org/2000/svg">
                 <title id="method-title">Six étapes pour résoudre un problème</title>
                 <desc id="method-desc">Six étapes, avec une flèche de retour possible vers les étapes précédentes. 1, Commencer : je choisis ma situation et je vérifie ma sécurité. 2, Clarifier : quels sont les faits, ce que je voudrais changer et ce qui bloque. 3, Imaginer : quelles solutions possibles, même imparfaites, en demandant au besoin d’autres idées. 4, Choisir : quels avantages, limites et risques pour chaque solution, puis choisir. 5, Agir : quel premier pas précis, quoi, quand et comment voir si cela avance. 6, Faire le point : qu’est-ce qui a changé, je continue, j’adapte ou je change de piste.</desc>
                 <!-- Les flèches donnent le sens de lecture ; la flèche en pointillés rappelle qu’on peut revenir en arrière. -->
                 <g fill="#ffffff" stroke="#b9cbe5" stroke-width="2">
-                  <rect x="12" y="12" width="308" height="92" rx="15"/>
-                  <rect x="12" y="124" width="308" height="92" rx="15"/>
-                  <rect x="12" y="236" width="308" height="92" rx="15"/>
-                  <rect x="12" y="348" width="308" height="92" rx="15"/>
-                  <rect x="12" y="460" width="308" height="92" rx="15"/>
-                  <rect x="12" y="572" width="308" height="92" rx="15"/>
+                  <rect x="6" y="8" width="272" height="125" rx="15"/>
+                  <rect x="6" y="161" width="272" height="150" rx="15"/>
+                  <rect x="6" y="339" width="272" height="125" rx="15"/>
+                  <rect x="6" y="492" width="272" height="125" rx="15"/>
+                  <rect x="6" y="645" width="272" height="150" rx="15"/>
+                  <rect x="6" y="823" width="272" height="150" rx="15"/>
                 </g>
-                <g fill="#285b9d"><circle cx="44" cy="58" r="19"/><circle cx="44" cy="170" r="19"/><circle cx="44" cy="282" r="19"/><circle cx="44" cy="394" r="19"/><circle cx="44" cy="506" r="19"/><circle cx="44" cy="618" r="19"/></g>
-                <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700"><text x="44" y="64">1</text><text x="44" y="176">2</text><text x="44" y="288">3</text><text x="44" y="400">4</text><text x="44" y="512">5</text><text x="44" y="624">6</text></g>
-                <g fill="#202b50" font-family="system-ui, sans-serif" font-size="17" font-weight="700"><text x="76" y="46">Commencer</text><text x="76" y="158">Clarifier</text><text x="76" y="270">Imaginer</text><text x="76" y="382">Choisir</text><text x="76" y="494">Agir</text><text x="76" y="606">Faire le point</text></g>
-                <g fill="#596680" font-family="system-ui, sans-serif" font-size="13"><text x="76" y="69">Je choisis ma situation et je</text><text x="76" y="87">vérifie ma sécurité.</text><text x="76" y="181">Quels sont les faits, ce que je</text><text x="76" y="199">voudrais changer, ce qui bloque ?</text><text x="76" y="293">Quelles solutions possibles,</text><text x="76" y="311">même imparfaites ?</text><text x="76" y="405">Avantages, limites et risques de</text><text x="76" y="423">chaque solution. Je choisis.</text><text x="76" y="517">Quel premier pas précis : quoi,</text><text x="76" y="535">quand, comment voir si ça avance ?</text><text x="76" y="629">Qu’est-ce qui a changé ? Je</text><text x="76" y="647">continue, j’adapte ou change de piste.</text></g>
-                <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M166 104v15m-5-5 5 5 5-5"/><path d="M166 216v15m-5-5 5 5 5-5"/><path d="M166 328v15m-5-5 5 5 5-5"/><path d="M166 440v15m-5-5 5 5 5-5"/><path d="M166 552v15m-5-5 5 5 5-5"/></g>
-                <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="6 6"><path d="M320 618h16V170h-14"/></g>
-                <path d="M328 164l-6 6 6 6" fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-                <text transform="translate(353 394) rotate(-90)" text-anchor="middle" fill="#596680" font-family="system-ui, sans-serif" font-size="12">Je peux revenir en arrière</text>
+                <g fill="#285b9d"><circle cx="32" cy="33" r="17"/><circle cx="32" cy="186" r="17"/><circle cx="32" cy="364" r="17"/><circle cx="32" cy="517" r="17"/><circle cx="32" cy="670" r="17"/><circle cx="32" cy="848" r="17"/></g>
+                <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700"><text x="32" y="40">1</text><text x="32" y="193">2</text><text x="32" y="371">3</text><text x="32" y="524">4</text><text x="32" y="677">5</text><text x="32" y="855">6</text></g>
+                <g fill="#202b50" font-family="system-ui, sans-serif" font-size="22" font-weight="700">
+                  <text x="58" y="40">Commencer</text>
+                  <text x="58" y="193">Clarifier</text>
+                  <text x="58" y="371">Imaginer</text>
+                  <text x="58" y="524">Choisir</text>
+                  <text x="58" y="677">Agir</text>
+                  <text x="58" y="855">Faire le point</text>
+                </g>
+                <g fill="#596680" font-family="system-ui, sans-serif" font-size="20">
+                  <text x="58" y="67">Je choisis ma</text> <text x="58" y="92">situation et je vérifie</text> <text x="58" y="117">ma sécurité.</text>
+                  <text x="58" y="220">Quels sont les faits,</text> <text x="58" y="245">ce que je voudrais</text> <text x="58" y="270">changer, ce qui</text> <text x="58" y="295">bloque ?</text>
+                  <text x="58" y="398">Quelles solutions</text> <text x="58" y="423">possibles, même</text> <text x="58" y="448">imparfaites ?</text>
+                  <text x="58" y="551">Avantages, limites et</text> <text x="58" y="576">risques de chaque</text> <text x="58" y="601">solution. Je choisis.</text>
+                  <text x="58" y="704">Quel premier pas</text> <text x="58" y="729">précis : quoi, quand,</text> <text x="58" y="754">comment voir si ça</text> <text x="58" y="779">avance ?</text>
+                  <text x="58" y="882">Qu’est-ce qui a</text> <text x="58" y="907">changé ? Je</text> <text x="58" y="932">continue, j’adapte ou</text> <text x="58" y="957">change de piste.</text>
+                </g>
+                <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M160 137v19m-5-5 5 5 5-5"/><path d="M160 315v19m-5-5 5 5 5-5"/><path d="M160 468v19m-5-5 5 5 5-5"/><path d="M160 621v19m-5-5 5 5 5-5"/><path d="M160 799v19m-5-5 5 5 5-5"/></g>
+                <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="6 6"><path d="M278 898h18V236h-14"/></g>
+                <path d="M288 230l-6 6 6 6" fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                <text transform="translate(314 567) rotate(-90)" text-anchor="middle" fill="#596680" font-family="system-ui, sans-serif" font-size="20">Je peux revenir en arrière</text>
               </svg>
               <figcaption>Chaque étape propose un exemple fictif adapté à la situation choisie. Pour enrichir ma liste, je peux demander d’autres idées ou chercher des informations fiables. Je peux faire une pause ou revenir à une étape précédente.</figcaption>
               <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -3328,21 +3424,31 @@ dialog {
             <summary>Voir les quatre étapes en schéma</summary>
             <div class="details-body">
           <figure class="teaching-figure">
-            <svg viewBox="0 0 360 394" role="img" aria-labelledby="journey-title journey-desc" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 320 500" role="img" aria-labelledby="journey-title journey-desc" xmlns="http://www.w3.org/2000/svg">
               <title id="journey-title">Quatre étapes pour soutenir une personne</title>
               <desc id="journey-desc">Après avoir vérifié qu’il n’y a pas de besoin urgent, demander si la personne souhaite parler, l’écouter, demander son besoin, proposer une aide avec son accord, puis vérifier si cette aide lui convient.</desc>
               <!-- L’accord est écrit dans la figure ; la légende ajoute les exceptions de sécurité. -->
               <g fill="#ffffff" stroke="#b9cbe5" stroke-width="2">
-                <rect x="16" y="12" width="328" height="76" rx="15"/>
-                <rect x="16" y="108" width="328" height="76" rx="15"/>
-                <rect x="16" y="204" width="328" height="76" rx="15"/>
-                <rect x="16" y="300" width="328" height="76" rx="15"/>
+                <rect x="6" y="8" width="308" height="100" rx="15"/>
+                <rect x="6" y="136" width="308" height="100" rx="15"/>
+                <rect x="6" y="264" width="308" height="100" rx="15"/>
+                <rect x="6" y="392" width="308" height="100" rx="15"/>
               </g>
-              <g fill="#285b9d"><circle cx="48" cy="50" r="19"/><circle cx="48" cy="146" r="19"/><circle cx="48" cy="242" r="19"/><circle cx="48" cy="338" r="19"/></g>
-              <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700"><text x="48" y="56">1</text><text x="48" y="152">2</text><text x="48" y="248">3</text><text x="48" y="344">4</text></g>
-              <g fill="#202b50" font-family="system-ui, sans-serif" font-size="18" font-weight="700"><text x="80" y="44">Écouter</text><text x="80" y="140">Demander</text><text x="80" y="236">Proposer</text><text x="80" y="332">Vérifier</text></g>
-              <g fill="#596680" font-family="system-ui, sans-serif" font-size="14"><text x="80" y="66">Si elle veut parler · sans forcer</text><text x="80" y="162">« De quoi as-tu besoin ? »</text><text x="80" y="258">Seulement avec son accord</text><text x="80" y="354">« Est-ce que cela t’aide ? »</text></g>
-              <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M180 88v15m-5-5 5 5 5-5"/><path d="M180 184v15m-5-5 5 5 5-5"/><path d="M180 280v15m-5-5 5 5 5-5"/></g>
+              <g fill="#285b9d"><circle cx="32" cy="33" r="17"/><circle cx="32" cy="161" r="17"/><circle cx="32" cy="289" r="17"/><circle cx="32" cy="417" r="17"/></g>
+              <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700"><text x="32" y="40">1</text><text x="32" y="168">2</text><text x="32" y="296">3</text><text x="32" y="424">4</text></g>
+              <g fill="#202b50" font-family="system-ui, sans-serif" font-size="22" font-weight="700">
+                <text x="58" y="40">Écouter</text>
+                <text x="58" y="168">Demander</text>
+                <text x="58" y="296">Proposer</text>
+                <text x="58" y="424">Vérifier</text>
+              </g>
+              <g fill="#596680" font-family="system-ui, sans-serif" font-size="20">
+                <text x="58" y="67">Si elle veut parler · sans</text> <text x="58" y="92">forcer</text>
+                <text x="58" y="195">« De quoi as-tu</text> <text x="58" y="220">besoin ? »</text>
+                <text x="58" y="323">Seulement avec son</text> <text x="58" y="348">accord</text>
+                <text x="58" y="451">« Est-ce que cela</text> <text x="58" y="476">t’aide ? »</text>
+              </g>
+              <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M160 112v19m-5-5 5 5 5-5"/><path d="M160 240v19m-5-5 5 5 5-5"/><path d="M160 368v19m-5-5 5 5 5-5"/></g>
             </svg>
             <figcaption>La personne aidée choisit la direction. Si son besoin change, on peut revenir à l’écoute. En cas de danger, on cherche d’abord une aide adaptée.</figcaption>
           <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -3377,27 +3483,20 @@ dialog {
             <summary>Voir les étapes collectives en schéma</summary>
             <div class="details-body">
               <figure class="teaching-figure">
-                <svg viewBox="0 0 360 335" role="img" aria-labelledby="group-map-title group-map-desc" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 320 324" role="img" aria-labelledby="group-map-title group-map-desc" xmlns="http://www.w3.org/2000/svg">
                   <title id="group-map-title">Comprendre, décider, essayer et revoir avec le groupe</title>
                   <desc id="group-map-desc">Trois blocs se suivent. Comprendre regroupe la préparation, l'écoute et l'analyse. Décider regroupe le retour au groupe et le choix. Essayer et revoir regroupe le test, le suivi et un retour possible à l'écoute.</desc>
                   <!-- Chaque bloc porte ses propres étapes ; les flèches montrent que la démarche peut être reprise. -->
-                  <g fill="#fff" stroke="#b9cbe5" stroke-width="2">
-                    <rect x="12" y="10" width="336" height="82" rx="15"/>
-                    <rect x="12" y="123" width="336" height="82" rx="15"/>
-                    <rect x="12" y="236" width="336" height="82" rx="15"/>
-                  </g>
+                  <g fill="#fff" stroke="#b9cbe5" stroke-width="2"><rect x="6" y="8" width="308" height="80" rx="15"/><rect x="6" y="122" width="308" height="80" rx="15"/><rect x="6" y="236" width="308" height="80" rx="15"/></g>
                   <g font-family="Arial, sans-serif" fill="#202b50" text-anchor="middle">
-                    <text x="180" y="40" font-size="18" font-weight="700">1. Comprendre</text>
-                    <text x="180" y="66" font-size="14">Préparer · écouter · analyser</text>
-                    <text x="180" y="153" font-size="18" font-weight="700">2. Décider ensemble</text>
-                    <text x="180" y="179" font-size="14">Rendre compte · choisir</text>
-                    <text x="180" y="266" font-size="18" font-weight="700">3. Essayer et revoir</text>
-                    <text x="180" y="292" font-size="14">Tester · suivre · ajuster</text>
+                    <text x="160" y="42" font-size="22" font-weight="700">1. Comprendre</text>
+                    <text x="160" y="72" font-size="20">Préparer · écouter · analyser</text>
+                    <text x="160" y="156" font-size="22" font-weight="700">2. Décider ensemble</text>
+                    <text x="160" y="186" font-size="20">Rendre compte · choisir</text>
+                    <text x="160" y="270" font-size="22" font-weight="700">3. Essayer et revoir</text>
+                    <text x="160" y="300" font-size="20">Tester · suivre · ajuster</text>
                   </g>
-                  <g stroke="#285b9d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M180 95v22m-6-7 6 7 6-7"/>
-                    <path d="M180 208v22m-6-7 6 7 6-7"/>
-                  </g>
+                  <g stroke="#285b9d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 92v24m-6-7 6 7 6-7"/><path d="M160 206v24m-6-7 6 7 6-7"/></g>
                 </svg>
                 <figcaption>Le groupe peut revenir à l’écoute si les constats ou l’essai montrent qu’il manque une information.</figcaption>
               <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -3430,56 +3529,64 @@ dialog {
                   <div class="details-body">
                     <p class="hint diagram-scroll-hint">Sur un écran étroit, je peux faire glisser le dessin horizontalement. Les choix sont aussi écrits dans « Lire en texte ».</p>
                     <figure class="teaching-figure scrollable-diagram" tabindex="0">
-                      <svg viewBox="0 0 360 778" role="img" aria-labelledby="group-listen-title group-listen-desc" xmlns="http://www.w3.org/2000/svg">
+                      <svg viewBox="0 0 320 1086" role="img" aria-labelledby="group-listen-title group-listen-desc" xmlns="http://www.w3.org/2000/svg">
                         <title id="group-listen-title">Choisir une manière d’écouter un groupe</title>
                         <desc id="group-listen-desc">Si aucune décision réelle ne peut être influencée, clarifier qui décide avant d'enquêter. Si une décision est ouverte, regarder d'abord les informations disponibles : les examiner et les vérifier avec les personnes peut suffire. Sinon, choisir une discussion ou des entretiens volontaires selon la liberté de parole et l'accès à la méthode proposée. Un sondage court peut compléter l'écoute si une même question concerne beaucoup de personnes. Les choix sont aussi décrits en texte après le dessin.</desc>
                         <!-- Les branches sans flèche sortante sont des issues possibles ; seule la branche qui appelle une autre question continue. -->
                         <g fill="#edf3fb" stroke="#285b9d" stroke-width="2">
-                          <rect x="12" y="12" width="336" height="60" rx="14"/>
-                          <rect x="12" y="190" width="336" height="60" rx="14"/>
-                          <rect x="12" y="370" width="336" height="60" rx="14"/>
-                          <rect x="12" y="550" width="336" height="60" rx="14"/>
+                          <rect x="6" y="8" width="308" height="80" rx="14"/>
+                          <rect x="6" y="248" width="308" height="80" rx="14"/>
+                          <rect x="6" y="538" width="308" height="80" rx="14"/>
+                          <rect x="6" y="778" width="308" height="80" rx="14"/>
                         </g>
                         <g fill="#ffffff" stroke="#285b9d" stroke-width="2">
-                          <rect x="12" y="102" width="160" height="58" rx="12"/>
-                          <rect x="188" y="102" width="160" height="58" rx="12"/>
-                          <rect x="12" y="280" width="160" height="60" rx="12"/>
-                          <rect x="188" y="280" width="160" height="60" rx="12"/>
-                          <rect x="12" y="460" width="160" height="60" rx="12"/>
-                          <rect x="188" y="460" width="160" height="60" rx="12"/>
-                          <rect x="12" y="640" width="160" height="60" rx="12"/>
-                          <rect x="188" y="640" width="160" height="60" rx="12"/>
+                          <rect x="6" y="116" width="150" height="98" rx="12"/>
+                          <rect x="164" y="116" width="150" height="98" rx="12"/>
+                          <rect x="6" y="356" width="150" height="148" rx="12"/>
+                          <rect x="164" y="356" width="150" height="148" rx="12"/>
+                          <rect x="6" y="646" width="150" height="98" rx="12"/>
+                          <rect x="164" y="646" width="150" height="98" rx="12"/>
+                          <rect x="6" y="886" width="150" height="123" rx="12"/>
+                          <rect x="164" y="886" width="150" height="123" rx="12"/>
                         </g>
                         <g fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M180 72v12H92v12m-5-5 5 5 5-5M180 84h88v12m-5-5 5 5 5-5"/>
-                          <path d="M268 160v18h-88v6m-5-5 5 5 5-5"/>
-                          <path d="M180 250v12H92v12m-5-5 5 5 5-5M180 262h88v12m-5-5 5 5 5-5"/>
-                          <path d="M268 340v18h-88v6m-5-5 5 5 5-5"/>
-                          <path d="M180 430v12H92v12m-5-5 5 5 5-5M180 442h88v12m-5-5 5 5 5-5"/>
-                          <path d="M92 520v18h88v6m-5-5 5 5 5-5M268 520v18h-88"/>
-                          <path d="M180 610v12H92v12m-5-5 5 5 5-5M180 622h88v12m-5-5 5 5 5-5"/>
+                          <path d="M160 88v12H82v12m-5-5 5 5 5-5M160 100h78v12m-5-5 5 5 5-5"/>
+                          <path d="M238 214v18h-78v12m-5-5 5 5 5-5"/>
+                          <path d="M160 328v12H82v12m-5-5 5 5 5-5M160 340h78v12m-5-5 5 5 5-5"/>
+                          <path d="M238 504v18h-78v12m-5-5 5 5 5-5"/>
+                          <path d="M160 618v12H82v12m-5-5 5 5 5-5M160 630h78v12m-5-5 5 5 5-5"/>
+                          <path d="M82 744v18h78v12m-5-5 5 5 5-5M238 744v18h-78"/>
+                          <path d="M160 858v12H82v12m-5-5 5 5 5-5M160 870h78v12m-5-5 5 5 5-5"/>
                         </g>
                         <g fill="#202b50" font-family="system-ui, sans-serif" text-anchor="middle">
-                          <g font-size="16" font-weight="700">
-                            <text x="180" y="38">Une décision réelle</text><text x="180" y="59">peut-elle être influencée ?</text>
-                            <text x="180" y="216">Des informations</text><text x="180" y="237">existent-elles déjà ?</text>
-                            <text x="180" y="396">La parole est-elle libre</text><text x="180" y="417">dans le groupe ?</text>
-                            <text x="180" y="576">Même question pour</text><text x="180" y="597">beaucoup de personnes ?</text>
+                          <g font-size="20" font-weight="700">
+                            <text x="160" y="39">Une décision réelle</text> <text x="160" y="64">peut-elle être influencée ?</text>
+                            <text x="160" y="279">Des informations</text> <text x="160" y="304">existent-elles déjà ?</text>
+                            <text x="160" y="569">La parole est-elle libre</text> <text x="160" y="594">dans le groupe ?</text>
+                            <text x="160" y="809">Même question pour</text> <text x="160" y="834">beaucoup de personnes ?</text>
                           </g>
-                          <g font-size="14" font-weight="700">
-                            <text x="92" y="124">Non</text><text x="268" y="124">Oui</text>
-                            <text x="92" y="302">Oui</text><text x="268" y="302">Non</text>
-                            <text x="92" y="482">Oui</text><text x="268" y="482">Non</text>
-                            <text x="92" y="662">Oui</text><text x="268" y="662">Non</text>
+                          <g font-size="20" font-weight="700">
+                            <text x="82" y="145">Non</text>
+                            <text x="238" y="145">Oui</text>
+                            <text x="82" y="385">Oui</text>
+                            <text x="238" y="385">Non</text>
+                            <text x="82" y="675">Oui</text>
+                            <text x="238" y="675">Non</text>
+                            <text x="82" y="915">Oui</text>
+                            <text x="238" y="915">Non</text>
                           </g>
-                          <g font-size="13">
-                            <text x="92" y="145">Clarifier qui décide</text><text x="268" y="145">Poursuivre</text>
-                            <text x="92" y="317">Examiner les infos</text><text x="92" y="334">et vérifier ensemble</text><text x="268" y="322">Choisir une écoute</text>
-                            <text x="92" y="502">Discussion volontaire</text><text x="268" y="502">Entretiens volontaires</text>
-                            <text x="92" y="682">Sondage en complément</text><text x="268" y="682">Pas de sondage requis</text>
+                          <g font-size="20">
+                            <text x="82" y="172">Clarifier qui</text> <text x="82" y="197">décide</text>
+                            <text x="238" y="172">Poursuivre</text>
+                            <text x="82" y="412">Examiner les</text> <text x="82" y="437">infos et</text> <text x="82" y="462">vérifier</text> <text x="82" y="487">ensemble</text>
+                            <text x="238" y="412">Choisir une</text> <text x="238" y="437">écoute</text>
+                            <text x="82" y="702">Discussion</text> <text x="82" y="727">volontaire</text>
+                            <text x="238" y="702">Entretiens</text> <text x="238" y="727">volontaires</text>
+                            <text x="82" y="942">Sondage en</text> <text x="82" y="967">complément</text>
+                            <text x="238" y="942">Pas de</text> <text x="238" y="967">sondage</text> <text x="238" y="992">requis</text>
                           </g>
                         </g>
-                        <text x="180" y="743" fill="#202b50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14">Puis restituer et suivre la décision.</text>
+                        <text x="160" y="1047" fill="#202b50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">Puis restituer et suivre la</text> <text x="160" y="1072" fill="#202b50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">décision.</text>
                       </svg>
                       <figcaption>Je reprends le choix si une décision devient possible ou si les informations existantes laissent des questions ouvertes. Je vérifie que la langue, l’horaire et le format permettent de participer. Un sondage ne garantit pas que les réponses reflètent tout le groupe. Si écouter le groupe risque d’exposer des personnes à des représailles, je cherche d’abord un soutien adapté. Je ne lance pas d’enquête qui les expose.</figcaption>
                     <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -3777,22 +3884,34 @@ dialog {
               <summary>Voir le schéma : agir dans une équipe ou une institution</summary>
               <div class="details-body">
                 <figure class="teaching-figure">
-                  <svg viewBox="0 0 360 490" role="img" aria-labelledby="organization-title organization-desc" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 320 528" role="img" aria-labelledby="organization-title organization-desc" xmlns="http://www.w3.org/2000/svg">
                     <title id="organization-title">Tester un changement dans une équipe ou une institution</title>
                     <desc id="organization-desc">Observer avec les personnes concernées, fixer un but, faire valider un petit test, mesurer ses effets, puis ajuster ou arrêter.</desc>
                     <!-- La validation et les effets indésirables sont dans le schéma ; la légende précise la limite du test. -->
                     <g fill="#ffffff" stroke="#b9cbe5" stroke-width="2">
-                      <rect x="16" y="12" width="328" height="76" rx="15"/>
-                      <rect x="16" y="108" width="328" height="76" rx="15"/>
-                      <rect x="16" y="204" width="328" height="76" rx="15"/>
-                      <rect x="16" y="300" width="328" height="76" rx="15"/>
-                      <rect x="16" y="396" width="328" height="76" rx="15"/>
+                      <rect x="6" y="8" width="308" height="75" rx="15"/>
+                      <rect x="6" y="111" width="308" height="75" rx="15"/>
+                      <rect x="6" y="214" width="308" height="75" rx="15"/>
+                      <rect x="6" y="317" width="308" height="100" rx="15"/>
+                      <rect x="6" y="445" width="308" height="75" rx="15"/>
                     </g>
-                    <g fill="#285b9d"><circle cx="48" cy="50" r="19"/><circle cx="48" cy="146" r="19"/><circle cx="48" cy="242" r="19"/><circle cx="48" cy="338" r="19"/><circle cx="48" cy="434" r="19"/></g>
-                    <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700"><text x="48" y="56">1</text><text x="48" y="152">2</text><text x="48" y="248">3</text><text x="48" y="344">4</text><text x="48" y="440">5</text></g>
-                    <g fill="#202b50" font-family="system-ui, sans-serif" font-size="18" font-weight="700"><text x="80" y="44">Observer le travail</text><text x="80" y="140">Fixer un but</text><text x="80" y="236">Faire valider un test</text><text x="80" y="332">Mesurer les effets</text><text x="80" y="428">Ajuster ou arrêter</text></g>
-                    <g fill="#596680" font-family="system-ui, sans-serif" font-size="14"><text x="80" y="66">Avec l’équipe concernée</text><text x="80" y="162">Et une mesure simple</text><text x="80" y="258">Petit et réversible</text><text x="80" y="354">Y compris les effets gênants</text><text x="80" y="450">Avec les décideurs</text></g>
-                    <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M180 88v15m-5-5 5 5 5-5"/><path d="M180 184v15m-5-5 5 5 5-5"/><path d="M180 280v15m-5-5 5 5 5-5"/><path d="M180 376v15m-5-5 5 5 5-5"/></g>
+                    <g fill="#285b9d"><circle cx="32" cy="33" r="17"/><circle cx="32" cy="136" r="17"/><circle cx="32" cy="239" r="17"/><circle cx="32" cy="342" r="17"/><circle cx="32" cy="470" r="17"/></g>
+                    <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700"><text x="32" y="40">1</text><text x="32" y="143">2</text><text x="32" y="246">3</text><text x="32" y="349">4</text><text x="32" y="477">5</text></g>
+                    <g fill="#202b50" font-family="system-ui, sans-serif" font-size="22" font-weight="700">
+                      <text x="58" y="40">Observer le travail</text>
+                      <text x="58" y="143">Fixer un but</text>
+                      <text x="58" y="246">Faire valider un test</text>
+                      <text x="58" y="349">Mesurer les effets</text>
+                      <text x="58" y="477">Ajuster ou arrêter</text>
+                    </g>
+                    <g fill="#596680" font-family="system-ui, sans-serif" font-size="20">
+                      <text x="58" y="67">Avec l’équipe concernée</text>
+                      <text x="58" y="170">Et une mesure simple</text>
+                      <text x="58" y="273">Petit et réversible</text>
+                      <text x="58" y="376">Y compris les effets</text> <text x="58" y="401">gênants</text>
+                      <text x="58" y="504">Avec les décideurs</text>
+                    </g>
+                    <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M160 87v19m-5-5 5 5 5-5"/><path d="M160 190v19m-5-5 5 5 5-5"/><path d="M160 293v19m-5-5 5 5 5-5"/><path d="M160 421v19m-5-5 5 5 5-5"/></g>
                   </svg>
                   <figcaption>Un test local aide à apprendre ; il ne suffit pas à généraliser un changement. Les règles, les ressources et la décision relèvent de l’organisation.</figcaption>
                 <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -3803,22 +3922,34 @@ dialog {
               <summary>Voir le schéma : agir sur un problème collectif ou politique</summary>
               <div class="details-body">
                 <figure class="teaching-figure">
-                  <svg viewBox="0 0 360 490" role="img" aria-labelledby="public-title public-desc" xmlns="http://www.w3.org/2000/svg">
+                  <svg viewBox="0 0 320 555" role="img" aria-labelledby="public-title public-desc" xmlns="http://www.w3.org/2000/svg">
                     <title id="public-title">Faire avancer une demande collective</title>
                     <desc id="public-desc">Écouter les personnes concernées, réunir des faits, définir une demande, l’adresser au décideur compétent, puis suivre la réponse avec les participants.</desc>
                     <!-- La figure distingue participation et décision ; la légende rappelle l’accord pour représenter un groupe. -->
                     <g fill="#ffffff" stroke="#b9cbe5" stroke-width="2">
-                      <rect x="16" y="12" width="328" height="76" rx="15"/>
-                      <rect x="16" y="108" width="328" height="76" rx="15"/>
-                      <rect x="16" y="204" width="328" height="76" rx="15"/>
-                      <rect x="16" y="300" width="328" height="76" rx="15"/>
-                      <rect x="16" y="396" width="328" height="76" rx="15"/>
+                      <rect x="6" y="8" width="308" height="102" rx="15"/>
+                      <rect x="6" y="138" width="308" height="75" rx="15"/>
+                      <rect x="6" y="241" width="308" height="100" rx="15"/>
+                      <rect x="6" y="369" width="308" height="75" rx="15"/>
+                      <rect x="6" y="472" width="308" height="75" rx="15"/>
                     </g>
-                    <g fill="#285b9d"><circle cx="48" cy="50" r="19"/><circle cx="48" cy="146" r="19"/><circle cx="48" cy="242" r="19"/><circle cx="48" cy="338" r="19"/><circle cx="48" cy="434" r="19"/></g>
-                    <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700"><text x="48" y="56">1</text><text x="48" y="152">2</text><text x="48" y="248">3</text><text x="48" y="344">4</text><text x="48" y="440">5</text></g>
-                    <g fill="#202b50" font-family="system-ui, sans-serif" font-size="18" font-weight="700"><text x="80" y="44">Écouter les personnes</text><text x="80" y="140">Réunir des faits</text><text x="80" y="236">Définir la demande</text><text x="80" y="332">Trouver qui décide</text><text x="80" y="428">Suivre la réponse</text></g>
-                    <g fill="#596680" font-family="system-ui, sans-serif" font-size="14"><text x="80" y="66">Qui souhaite participer ?</text><text x="80" y="162">Vérifiables et utiles</text><text x="80" y="258">Quelle décision est visée ?</text><text x="80" y="354">Adresser la demande</text><text x="80" y="450">Avec les participants</text></g>
-                    <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M180 88v15m-5-5 5 5 5-5"/><path d="M180 184v15m-5-5 5 5 5-5"/><path d="M180 280v15m-5-5 5 5 5-5"/><path d="M180 376v15m-5-5 5 5 5-5"/></g>
+                    <g fill="#285b9d"><circle cx="32" cy="33" r="17"/><circle cx="32" cy="163" r="17"/><circle cx="32" cy="266" r="17"/><circle cx="32" cy="394" r="17"/><circle cx="32" cy="497" r="17"/></g>
+                    <g fill="#ffffff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700"><text x="32" y="40">1</text><text x="32" y="170">2</text><text x="32" y="273">3</text><text x="32" y="401">4</text><text x="32" y="504">5</text></g>
+                    <g fill="#202b50" font-family="system-ui, sans-serif" font-size="22" font-weight="700">
+                      <text x="58" y="40">Écouter les</text> <text x="58" y="67">personnes</text>
+                      <text x="58" y="170">Réunir des faits</text>
+                      <text x="58" y="273">Définir la demande</text>
+                      <text x="58" y="401">Trouver qui décide</text>
+                      <text x="58" y="504">Suivre la réponse</text>
+                    </g>
+                    <g fill="#596680" font-family="system-ui, sans-serif" font-size="20">
+                      <text x="58" y="94">Qui souhaite participer ?</text>
+                      <text x="58" y="197">Vérifiables et utiles</text>
+                      <text x="58" y="300">Quelle décision est</text> <text x="58" y="325">visée ?</text>
+                      <text x="58" y="428">Adresser la demande</text>
+                      <text x="58" y="531">Avec les participants</text>
+                    </g>
+                    <g fill="none" stroke="#285b9d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M160 114v19m-5-5 5 5 5-5"/><path d="M160 217v19m-5-5 5 5 5-5"/><path d="M160 345v19m-5-5 5 5 5-5"/><path d="M160 448v19m-5-5 5 5 5-5"/></g>
                   </svg>
                   <figcaption>Je ne parle pas au nom d’un groupe sans son accord. Une réponse peut prendre du temps et ne garantit pas le changement demandé.</figcaption>
                 <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
@@ -4153,9 +4284,9 @@ dialog {
               </p>
             </div>
           </div>
-          <details class="section-gap">
-            <summary>Si je suis en France</summary>
-            <div class="details-body">
+          <!-- Numéros d’urgence : toujours visibles, jamais repliés. -->
+          <section class="card padded section-gap urgence-numeros" aria-labelledby="urgence-france">
+            <h3 id="urgence-france">Si je suis en France</h3>
               <p>Ces numéros s’adressent aux personnes qui se trouvent en France.</p>
               <ul>
                 <li>
@@ -4184,8 +4315,7 @@ dialog {
                 </li>
               </ul>
               <p class="hint">En cas de danger immédiat, contactez les secours locaux. Ces lignes d’écoute ne remplacent pas une intervention d’urgence.</p>
-            </div>
-          </details>
+          </section>
           <details class="section-gap" open>
             <summary>En cas de violences ou de contrôle</summary>
             <div class="details-body">
@@ -6865,19 +6995,19 @@ dialog {
       const firstStepDecisionDiagram = (scale) => {
         const decision = {
           personal: {
-            inFigure: "Moi ou une autre personne",
+            inFigure: ["Moi ou une", "autre personne"],
             inText: "Pour un pas personnel, je vérifie si quelqu’un d’autre est concerné et doit donner son accord.",
           },
           shared: {
-            inFigure: "L’autre personne",
+            inFigure: ["L’autre", "personne"],
             inText: "Entre personnes, l’autre doit pouvoir accepter ou refuser librement, sans pression ni peur.",
           },
           organization: {
-            inFigure: "Responsable du test",
+            inFigure: ["Responsable", "du test"],
             inText: "Dans une équipe, je vérifie qui peut autoriser le test et j’écoute les personnes qu’il touche.",
           },
           public: {
-            inFigure: "Personnes représentées",
+            inFigure: ["Personnes", "représentées"],
             inText: "Dans une démarche publique, je demande l’accord avant de parler au nom d’autres personnes ; l’autorité compétente décide de la mesure demandée.",
           },
         }[scale];
@@ -6886,39 +7016,39 @@ dialog {
           <div class="details-body">
             <p class="hint diagram-scroll-hint">Sur un écran étroit, je peux faire glisser le dessin horizontalement. Les choix sont aussi écrits dans « Lire en texte ».</p>
             <figure class="teaching-figure decision-figure scrollable-diagram" tabindex="0">
-              <svg viewBox="0 0 360 565" role="img" aria-labelledby="first-step-flow-title first-step-flow-desc" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 320 812" role="img" aria-labelledby="first-step-flow-title first-step-flow-desc" xmlns="http://www.w3.org/2000/svg">
                 <title id="first-step-flow-title">Vérifier la sécurité et l’accord avant mon premier pas</title>
                 <desc id="first-step-flow-desc">Si le pas n’est pas sûr ou si j’ai un doute, je fais une pause et cherche un soutien adapté. S’il est sûr, je vérifie l’accord nécessaire. Sans accord, je le demande ; avec l’accord ou s’il n’est pas requis, j’essaie un petit pas et j’observe un signe de progrès.</desc>
                 <!-- Les sorties de gauche arrêtent l'essai ; les sorties de droite permettent de poursuivre. Les mots indiquent le sens sans dépendre des couleurs. -->
                 <g font-family="system-ui, sans-serif" text-anchor="middle">
-                  <rect x="27" y="12" width="306" height="62" rx="13" fill="#ffffff" stroke="#9cb6d9" stroke-width="2"/>
-                  <text x="180" y="50" fill="#202b50" font-size="17" font-weight="700">Mon premier pas envisagé</text>
-                  <path d="M180 75v16m-5-6 5 6 5-6" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M180 94 337 148 180 202 23 148Z" fill="#edf3fb" stroke="#285b9d" stroke-width="2"/>
-                  <text x="180" y="142" fill="#202b50" font-size="17" font-weight="700">Ce pas est-il sûr</text>
-                  <text x="180" y="164" fill="#202b50" font-size="15">pour moi et les autres ?</text>
-                  <path d="M23 148H12v67m-5-5 5 5 5-5M337 148h11v67m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="90" y="221" fill="#75490f" font-size="13" font-weight="700">Non ou doute</text>
-                  <text x="270" y="221" fill="#285b9d" font-size="13" font-weight="700">Oui</text>
-                  <rect x="17" y="229" width="146" height="77" rx="12" fill="#fff4dc" stroke="#a56b23" stroke-width="2"/>
-                  <text x="90" y="259" fill="#51370f" font-size="14" font-weight="700">Je fais une pause</text>
-                  <text x="90" y="282" fill="#51370f" font-size="13">et cherche de l’aide</text>
-                  <rect x="197" y="229" width="146" height="77" rx="12" fill="#edf6ee" stroke="#39705c" stroke-width="2"/>
-                  <text x="270" y="256" fill="#202b50" font-size="14" font-weight="700">Je vérifie l’accord</text>
-                  <text x="270" y="280" fill="#596680" font-size="12" data-decision-actor>${decision.inFigure}</text>
-                  <path d="M270 307v18h-90v9m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M180 338 337 390 180 442 23 390Z" fill="#edf3fb" stroke="#285b9d" stroke-width="2"/>
-                  <text x="180" y="385" fill="#202b50" font-size="17" font-weight="700">Ai-je l’accord</text>
-                  <text x="180" y="407" fill="#202b50" font-size="15">requis pour ce pas ?</text>
-                  <path d="M23 390H12v72m-5-5 5 5 5-5M337 390h11v72m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="90" y="467" fill="#75490f" font-size="13" font-weight="700">Non</text>
-                  <text x="270" y="467" fill="#285b9d" font-size="12" font-weight="700">Oui ou pas requis</text>
-                  <rect x="17" y="475" width="146" height="77" rx="12" fill="#fff4dc" stroke="#a56b23" stroke-width="2"/>
-                  <text x="90" y="505" fill="#51370f" font-size="14" font-weight="700">Je demande l’accord</text>
-                  <text x="90" y="528" fill="#51370f" font-size="13">ou change de piste</text>
-                  <rect x="197" y="475" width="146" height="77" rx="12" fill="#edf6ee" stroke="#39705c" stroke-width="2"/>
-                  <text x="270" y="505" fill="#202b50" font-size="14" font-weight="700">J’essaie petit</text>
-                  <text x="270" y="528" fill="#202b50" font-size="13">et je fais le point</text>
+                  <rect x="6" y="8" width="308" height="76" rx="13" fill="#ffffff" stroke="#9cb6d9" stroke-width="2"/>
+                  <text x="160" y="40" fill="#202b50" font-size="22" font-weight="700">Mon premier pas</text> <text x="160" y="65" fill="#202b50" font-size="22" font-weight="700">envisagé</text>
+                  <path d="M160 85v16m-5-6 5 6 5-6" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M160 104 308 194 160 284 12 194Z" fill="#edf3fb" stroke="#285b9d" stroke-width="2"/>
+                  <text x="160" y="176" fill="#202b50" font-size="21" font-weight="700">Ce pas est-il sûr</text>
+                  <text x="160" y="204" fill="#202b50" font-size="20">pour moi et</text> <text x="160" y="229" fill="#202b50" font-size="20">les autres ?</text>
+                  <path d="M12 194H4v107m-5-5 5 5 5-5M308 194h8v107m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="80" y="290" fill="#75490f" font-size="20" font-weight="700">Non ou doute</text>
+                  <text x="240" y="290" fill="#285b9d" font-size="20" font-weight="700">Oui</text>
+                  <rect x="4" y="302" width="152" height="132" rx="12" fill="#fff4dc" stroke="#a56b23" stroke-width="2"/>
+                  <text x="80" y="333" fill="#51370f" font-size="20" font-weight="700">Je fais</text> <text x="80" y="358" fill="#51370f" font-size="20" font-weight="700">une pause</text>
+                  <text x="80" y="388" fill="#51370f" font-size="20">et cherche</text> <text x="80" y="413" fill="#51370f" font-size="20">de l’aide</text>
+                  <rect x="164" y="302" width="152" height="132" rx="12" fill="#edf6ee" stroke="#39705c" stroke-width="2"/>
+                  <text x="240" y="333" fill="#202b50" font-size="20" font-weight="700">Je vérifie</text> <text x="240" y="358" fill="#202b50" font-size="20" font-weight="700">l’accord</text>
+                  <text x="240" y="388" fill="#596680" font-size="20" data-decision-actor><tspan x="240" y="388">${decision.inFigure[0]}</tspan> <tspan x="240" y="413">${decision.inFigure[1]}</tspan></text>
+                  <path d="M240 435v14h-80v12m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M160 462 308 552 160 642 12 552Z" fill="#edf3fb" stroke="#285b9d" stroke-width="2"/>
+                  <text x="160" y="534" fill="#202b50" font-size="21" font-weight="700">Ai-je l’accord</text>
+                  <text x="160" y="562" fill="#202b50" font-size="20">requis pour ce</text> <text x="160" y="587" fill="#202b50" font-size="20">pas ?</text>
+                  <path d="M12 552H4v119m-5-5 5 5 5-5M308 552h8v119m-5-5 5 5 5-5" fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="80" y="658" fill="#75490f" font-size="20" font-weight="700">Non</text>
+                  <text x="240" y="637" fill="#285b9d" font-size="20" font-weight="700">Oui ou</text> <text x="240" y="660" fill="#285b9d" font-size="20" font-weight="700">pas requis</text>
+                  <rect x="4" y="672" width="152" height="132" rx="12" fill="#fff4dc" stroke="#a56b23" stroke-width="2"/>
+                  <text x="80" y="703" fill="#51370f" font-size="20" font-weight="700">Je demande</text> <text x="80" y="728" fill="#51370f" font-size="20" font-weight="700">l’accord</text>
+                  <text x="80" y="758" fill="#51370f" font-size="20">ou change</text> <text x="80" y="783" fill="#51370f" font-size="20">de piste</text>
+                  <rect x="164" y="672" width="152" height="132" rx="12" fill="#edf6ee" stroke="#39705c" stroke-width="2"/>
+                  <text x="240" y="703" fill="#202b50" font-size="20" font-weight="700">J’essaie</text> <text x="240" y="728" fill="#202b50" font-size="20" font-weight="700">petit</text>
+                  <text x="240" y="758" fill="#202b50" font-size="20">et je fais</text> <text x="240" y="783" fill="#202b50" font-size="20">le point</text>
                 </g>
               </svg>
               <figcaption>${decision.inText} Ce dessin aide à préparer une décision ; il ne détermine pas si une situation est sans danger.</figcaption>

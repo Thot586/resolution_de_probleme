@@ -53,6 +53,7 @@
         background-image: var(--grain);
         color: var(--ink);
         font-family: var(--font-body);
+        font-size: var(--text-read);
         line-height: 1.65;
       }
       button,
@@ -105,7 +106,7 @@
         font-size: clamp(1.7rem, 3vw, 2.25rem);
       }
       h3 {
-        font-size: 1.04rem;
+        font-size: var(--text-sub);
         line-height: 1.4;
       }
       p + p {
@@ -120,6 +121,9 @@
       }
       strong {
         font-weight: 650;
+      }
+      small {
+        font-size: max(var(--text-min), 0.85em);
       }
       :focus-visible {
         outline: 3px solid var(--focus-ring);
@@ -179,7 +183,7 @@
         color: var(--deep);
         white-space: nowrap;
         font-weight: 750;
-        font-size: 1.14rem;
+        font-size: 1.3rem;
         letter-spacing: 0.015em;
         font-family: var(--font-display);
       }
@@ -203,7 +207,7 @@
         margin-left: auto;
       }
       #navigation a {
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         text-decoration: none;
         color: var(--muted);
         padding: 10px 13px;
@@ -222,7 +226,7 @@
         background: transparent;
         border-radius: 8px;
         padding: 8px 12px;
-        font-size: 0.82rem;
+        font-size: var(--text-ui);
         white-space: nowrap;
       }
       .menu-toggle {
@@ -307,20 +311,20 @@
         border-radius: 50%;
         min-width: 29px;
         height: 29px;
-        font-size: 0.76rem;
+        font-size: var(--text-min);
       }
       .step-link[aria-current="step"] .step-num {
         border-color: var(--on-fill-line);
         background: var(--on-fill-wash);
       }
       .step-text b {
-        font-size: 0.88rem;
+        font-size: var(--text-read);
         display: block;
         font-weight: 600;
         line-height: 1.35;
       }
       .step-text small {
-        font-size: 0.73rem;
+        font-size: var(--text-read);
         color: var(--muted);
       }
       .step-link[aria-current="step"] small {
@@ -349,12 +353,12 @@
         border-radius: 6px;
         background: var(--mint);
         color: var(--brand);
-        font-size: 0.71rem;
+        font-size: var(--text-min);
         font-weight: 650;
         letter-spacing: 0.025em;
       }
       .step-meta {
-        font-size: 0.75rem;
+        font-size: var(--text-min);
         color: var(--muted);
       }
       .progress {
@@ -373,7 +377,7 @@
       .step-lead {
         margin-top: 10px;
         color: var(--muted);
-        font-size: 0.96rem;
+        font-size: var(--text-read);
         max-width: 600px;
       }
       .step-content {
@@ -390,12 +394,12 @@
       legend {
         display: block;
         font-weight: 650;
-        font-size: 1rem;
+        font-size: var(--text-read);
         margin-bottom: 12px;
       }
       .step-content legend,
       .context-pick .label {
-        font-size: 1.15rem;
+        font-size: var(--text-sub);
         line-height: 1.35;
         margin-bottom: 16px;
       }
@@ -418,7 +422,7 @@
         border-radius: 10px;
         background: var(--surface);
         padding: 13px 20px;
-        font-size: 0.95rem;
+        font-size: var(--text-ui);
       }
       .pill[aria-pressed="true"] {
         background: var(--mint);
@@ -431,7 +435,7 @@
       .notice {
         padding: 16px 19px;
         border-radius: 12px;
-        font-size: 0.88rem;
+        font-size: var(--text-read);
         line-height: 1.65;
         background: var(--mint);
         border: 1px solid var(--line);
@@ -460,13 +464,13 @@
         background: var(--surface-soft);
         border-left: 3px solid var(--line-mid);
         border-radius: 0 9px 9px 0;
-        font-size: 0.85rem;
+        font-size: var(--text-read);
         color: var(--example-ink);
       }
       .example small {
-        font-size: 0.67rem;
+        font-size: var(--text-min);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.04em;
         display: block;
         color: var(--example-ink);
         margin-bottom: 4px;
@@ -481,7 +485,7 @@
       .question-progress {
         display: block;
         color: var(--brand);
-        font-size: 0.82rem;
+        font-size: var(--text-min);
         font-weight: 700;
         margin-bottom: 6px;
       }
@@ -490,7 +494,7 @@
       }
       #question-title {
         margin: 0 0 14px;
-        font-size: 1.3rem;
+        font-size: var(--text-title);
         line-height: 1.3;
         font-weight: 660;
         letter-spacing: -0.012em;
@@ -514,7 +518,7 @@
       }
       .question-skip {
         margin: 10px 0 0;
-        font-size: 0.8rem;
+        font-size: var(--text-read);
       }
       @media (prefers-reduced-motion: no-preference) {
         .question-transition .question-orientation {
@@ -530,7 +534,7 @@
       }
       .context-check summary {
         padding: 10px 14px;
-        font-size: 0.83rem;
+        font-size: var(--text-read);
       }
       .context-pick {
         max-width: 520px;
@@ -551,7 +555,7 @@
         border-radius: 0 8px 8px 0;
         background: var(--surface-soft);
         color: var(--ink);
-        font-size: 0.86rem;
+        font-size: var(--text-read);
         line-height: 1.55;
       }
       #context-focus strong {
@@ -560,7 +564,7 @@
       .context-caution {
         margin-top: 12px;
         padding: 12px 15px;
-        font-size: 0.84rem;
+        font-size: var(--text-read);
       }
       .context-caution a {
         display: inline-block;
@@ -568,7 +572,7 @@
       }
       .step-content .field-hint {
         margin: 4px 0 0;
-        font-size: 0.97rem;
+        font-size: var(--text-read);
         line-height: 1.55;
         color: var(--ink);
       }
@@ -587,7 +591,7 @@
         background: var(--surface);
         color: var(--ink);
         padding: 12px 14px;
-        font-size: 0.93rem;
+        font-size: var(--text-read);
         min-height: 47px;
       }
       textarea {
@@ -603,7 +607,7 @@
       }
       .hint {
         color: var(--muted);
-        font-size: 0.79rem;
+        font-size: var(--text-read);
         margin: 6px 0 0;
       }
       .field-row {
@@ -636,7 +640,7 @@
         box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
         padding: 10px 17px;
         font-weight: 650;
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         text-decoration: none;
         text-align: center;
         line-height: 1.4;
@@ -659,9 +663,9 @@
         background: var(--surface);
       }
       .btn.small {
-        min-height: 38px;
+        min-height: 44px;
         padding: 7px 12px;
-        font-size: 0.79rem;
+        font-size: var(--text-ui);
       }
       .text-button {
         border: 0;
@@ -670,7 +674,7 @@
         text-decoration: underline;
         text-underline-offset: 4px;
         padding: 7px 0;
-        font-size: 0.84rem;
+        font-size: var(--text-ui);
       }
       .button-row {
         display: flex;
@@ -685,7 +689,7 @@
         align-items: center;
         gap: 2px 12px;
         color: var(--muted);
-        font-size: 0.84rem;
+        font-size: var(--text-read);
         line-height: 1.5;
       }
       .privacy-line .text-button {
@@ -696,11 +700,11 @@
         margin-top: 20px;
       }
       .file-options summary {
-        font-size: 0.83rem;
+        font-size: var(--text-ui);
       }
       .checkbox {
         display: flex;
-        font-size: 0.87rem;
+        font-size: var(--text-ui);
         font-weight: 500;
       }
       .checkbox input {
@@ -723,8 +727,9 @@
       }
       summary {
         cursor: pointer;
+        min-height: 44px;
         padding: 14px 17px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
         font-weight: 600;
         list-style: none;
         display: flex;
@@ -755,7 +760,7 @@
       }
       .details-body {
         padding: 16px 19px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
         line-height: 1.75;
       }
       .details-body p + p {
@@ -774,7 +779,7 @@
         gap: 10px;
         min-height: 44px;
         padding: 6px 0;
-        font-size: 0.8rem;
+        font-size: var(--text-ui);
         color: var(--brand);
       }
       .example-help[open] > summary {
@@ -806,7 +811,7 @@
       .remove {
         border: 0;
         background: transparent;
-        font-size: 0.8rem;
+        font-size: var(--text-ui);
         color: var(--red);
         padding: 8px;
       }
@@ -831,7 +836,7 @@
         place-items: center;
         background: var(--mint);
         border-radius: 50%;
-        font-size: 0.8rem;
+        font-size: var(--text-min);
         flex-shrink: 0;
       }
       .page-heading {
@@ -858,15 +863,15 @@
         margin-bottom: 10px;
       }
       .padded p {
-        font-size: 0.92rem;
+        font-size: var(--text-read);
         color: var(--muted);
       }
       .block-heading {
         margin: 35px 0 15px;
-        font-size: 1.4rem;
+        font-size: 1.75rem;
       }
       .citation {
-        font-size: 0.75em;
+        font-size: max(var(--text-min), 0.85em);
         white-space: nowrap;
         vertical-align: super;
         text-decoration: none;
@@ -890,7 +895,7 @@
         color: var(--red);
       }
       .procon ul {
-        font-size: 0.89rem;
+        font-size: var(--text-read);
         margin-bottom: 0;
       }
       .support-tabs {
@@ -916,7 +921,7 @@
         padding: 18px 21px;
         margin: 18px 0;
         border: 1px solid var(--line-tint);
-        font-size: 1.05rem;
+        font-size: 1.25rem;
         font-family: inherit;
         line-height: 1.6;
       }
@@ -928,7 +933,7 @@
       .mini-step {
         display: flex;
         gap: 13px;
-        font-size: 0.9rem;
+        font-size: var(--text-read);
       }
       .mini-step strong {
         display: block;
@@ -971,7 +976,7 @@
         border-left: 5px solid var(--m1-edge);
         background: var(--m1-bg);
         color: var(--m1-ink);
-        font-size: 0.89rem;
+        font-size: var(--text-read);
         min-height: 58px;
       }
       .meter button:nth-child(2) {
@@ -1004,7 +1009,7 @@
       }
       .meter button small {
         display: block;
-        font-size: 0.68rem;
+        font-size: var(--text-min);
         font-weight: 700;
         letter-spacing: 0.035em;
         text-transform: uppercase;
@@ -1022,16 +1027,16 @@
         margin: 12px 0;
       }
       .meter-detail p {
-        font-size: 0.9rem;
+        font-size: var(--text-read);
       }
       .meter-detail .label {
         margin-top: 20px;
       }
       .meter-detail ul {
-        font-size: 0.87rem;
+        font-size: var(--text-read);
       }
       .source-note {
-        font-size: 0.77rem;
+        font-size: var(--text-read);
         color: var(--muted);
         margin-top: 18px;
       }
@@ -1047,7 +1052,7 @@
         display: grid;
         grid-template-columns: 35px 1fr;
         gap: 12px;
-        font-size: 0.87rem;
+        font-size: var(--text-read);
       }
       .reference:before {
         content: attr(data-ref);
@@ -1058,7 +1063,7 @@
         height: 29px;
         border-radius: 7px;
         color: var(--brand);
-        font-size: 0.73rem;
+        font-size: var(--text-min);
       }
       .reference p {
         margin: 0;
@@ -1069,7 +1074,7 @@
       .reference small {
         display: block;
         color: var(--muted);
-        font-size: 0.78rem;
+        font-size: var(--text-read);
         margin-top: 6px;
       }
       .reference:target {
@@ -1081,7 +1086,7 @@
       .ref-label {
         display: inline-block;
         color: var(--brand);
-        font-size: 0.66rem;
+        font-size: var(--text-min);
         letter-spacing: 0.07em;
         text-transform: uppercase;
         font-weight: 750;
@@ -1108,7 +1113,7 @@
         max-width: 310px;
         background: var(--deep-fill);
         color: var(--on-fill);
-        font-size: 0.84rem;
+        font-size: var(--text-read);
         line-height: 1.55;
         border-radius: 10px;
         padding: 14px 17px;
@@ -1177,14 +1182,14 @@
       }
       .recap-section dt {
         color: var(--muted);
-        font-size: 0.75rem;
+        font-size: var(--text-min);
         margin-top: 12px;
       }
       .recap-section dd {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
         margin: 3px 0 0;
-        font-size: 0.92rem;
+        font-size: var(--text-read);
       }
       .recap-section dl {
         margin: 0;
@@ -1207,7 +1212,7 @@
         margin-bottom: 15px;
       }
       dialog p {
-        font-size: 0.91rem;
+        font-size: var(--text-read);
         margin-bottom: 20px;
       }
       .toast {
@@ -1221,7 +1226,7 @@
         padding: 12px 20px;
         box-shadow: var(--shadow);
         border-radius: 12px;
-        font-size: 0.85rem;
+        font-size: var(--text-ui);
         max-width: calc(100% - 32px);
         width: max-content;
       }
@@ -1235,7 +1240,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 20px 28px;
-        font-size: 0.82rem;
+        font-size: var(--text-min);
         color: var(--muted);
       }
       .footer-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -1267,7 +1272,7 @@
         flex-basis: 100%;
         padding-top: 14px;
         border-top: 1px solid var(--line);
-        font-size: 0.8rem;
+        font-size: var(--text-min);
         line-height: 1.5;
       }
       .footer-credit strong { color: var(--ink); }
@@ -1289,13 +1294,13 @@
         }
         #navigation a {
           padding: 9px 9px;
-          font-size: 0.79rem;
+          font-size: var(--text-ui);
         }
         .brand {
-          font-size: 1rem;
+          font-size: 1.2rem;
         }
         .help-button {
-          font-size: 0.75rem;
+          font-size: var(--text-ui);
         }
         main {
           padding: 30px 24px 60px;
@@ -1348,10 +1353,10 @@
         #navigation a {
           display: block;
           padding: 13px 15px;
-          font-size: 1rem;
+          font-size: var(--text-read);
         }
         .help-button {
-          font-size: 0.77rem;
+          font-size: var(--text-ui);
         }
         .intro {
           align-items: flex-start;
@@ -1388,13 +1393,13 @@
           height: 32px;
         }
         .brand {
-          font-size: 1rem;
+          font-size: 1.15rem;
         }
         .help-button {
           padding: 8px 9px;
         }
         .menu-toggle {
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
           padding: 8px 10px;
         }
         main {
@@ -1405,12 +1410,12 @@
           margin-bottom: 23px;
         }
         .intro p {
-          font-size: 0.9rem;
+          font-size: var(--text-read);
           margin-top: 10px;
         }
         .intro h1,
         .page-heading h1 {
-          font-size: 2.1rem;
+          font-size: 2.2rem;
         }
         .step-card {
           padding: 28px 20px 24px;
@@ -1420,7 +1425,7 @@
           margin-bottom: 20px;
         }
         .step-meta {
-          font-size: 0.7rem;
+          font-size: var(--text-min);
         }
         .step-content {
           margin-top: 23px;
@@ -1429,7 +1434,7 @@
           font-size: 1.8rem;
         }
         .step-lead {
-          font-size: 0.9rem;
+          font-size: var(--text-read);
         }
         .field-row,
         .two-col,
@@ -1447,10 +1452,10 @@
         .footer-actions .btn {
           flex: 1 1 min-content;
           padding: 10px 13px;
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
         }
         .choice-stack .pill {
-          font-size: 0.8rem;
+          font-size: var(--text-ui);
           flex: 1 1 auto;
         }
         .option-card {
@@ -1470,10 +1475,10 @@
           margin-bottom: 23px;
         }
         .page-heading p {
-          font-size: 0.92rem;
+          font-size: var(--text-read);
         }
         .support-question {
-          font-size: 1.35rem;
+          font-size: 1.5rem;
         }
         .procon {
           padding: 20px;
@@ -1501,7 +1506,7 @@
           margin-top: 28px;
         }
         .meter button {
-          font-size: 0.87rem;
+          font-size: var(--text-read);
         }
         .notice {
           padding: 14px 16px;

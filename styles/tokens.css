@@ -143,6 +143,15 @@
   }
 }
 
+/* ---- Tailles du texte à l'écran, lisibles au téléphone. L'impression garde ses tailles en points (base.css). */
+:root {
+  --text-min: 1rem;  /* 16 px : étiquettes, renvois, pied de page ; aucun texte plus petit */
+  --text-ui: 1.0625rem;  /* 17 px : boutons, navigation, commandes */
+  --text-read: 1.1875rem;  /* 19 px : tout ce qui se lit */
+  --text-sub: 1.3125rem;  /* 21 px : intertitres */
+  --text-title: 1.5rem;  /* 24 px : titres de partie */
+}
+
 /* Alias réservé à la page : non redéfini dans les îlots clairs, il garde la valeur du thème courant
    (contour de focus d'un schéma, dessiné sur le fond de la page). */
 :root {
