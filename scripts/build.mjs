@@ -21,8 +21,14 @@ const pages = [
 let html = await read("index.template.html");
 // Polices (titres et texte courant), logo et icône : intégrés en data: URI (aucune requête, aucun changement brusque au chargement).
 const dataUri = async (path, type) => `data:${type};base64,${(await readFile(join(root, path))).toString("base64")}`;
-const fontUri = await dataUri("assets/fonts/BarlowCondensed-Bold.subset.woff2", "font/woff2");
-const bodyFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext.subset.woff2", "font/woff2");
+// Socle commun (vendor/socle : copie vérifiée, jamais modifiée à la main). Ses polices sont intégrées elles aussi ;
+// « block » garde le chargement sans changement brusque de police. Le socle n'a pas d'italique : la nôtre complète.
+let socleFontsCss = await read("vendor/socle/polices/polices.css");
+for (const [reference, file] of socleFontsCss.matchAll(/url\(\.\/([\w.-]+\.woff2)\)/g)) {
+  const uri = await dataUri(`vendor/socle/polices/${file}`, "font/woff2");
+  socleFontsCss = socleFontsCss.replace(reference, () => `url("${uri}")`);
+}
+socleFontsCss = socleFontsCss.replaceAll("font-display: swap", "font-display: block");
 const bodyItalicFontUri = await dataUri("assets/fonts/AtkinsonHyperlegibleNext-Italic.subset.woff2", "font/woff2");
 const grainUri = await dataUri("assets/grain.png", "image/png");
 const logoUri = await dataUri("assets/trimobe-logo-176.jpeg", "image/jpeg");
@@ -30,7 +36,10 @@ const faviconUri = await dataUri("assets/trimobe-logo-64.jpeg", "image/jpeg");
 // Scripts : un seul <script> classique, dans cet ordre (chacun peut lire les noms définis avant lui).
 // tests/unit.spec.cjs charge les mêmes fichiers dans le même ordre.
 const scriptFiles = ["core", "data", "workflows", "context-catalog", "decision-diagram", "choice-group", "draft", "selectors", "group", "app"];
-const [tokensCss, baseCss, pathsCss, componentsCss, scriptParts, pageParts] = await Promise.all([
+// Ordre du socle : jetons, page, relief, relief de nuit ; la feuille du site ensuite.
+const socleFiles = ["jetons", "base", "luxe", "luxe-nuit"];
+const [socleParts, tokensCss, baseCss, pathsCss, componentsCss, scriptParts, pageParts] = await Promise.all([
+  Promise.all(socleFiles.map((name) => read(`vendor/socle/${name}.css`))),
   read("styles/tokens.css"),
   read("styles/base.css"),
   read("styles/paths.css"),
@@ -42,9 +51,7 @@ const pageHtml = pageParts.join("");
 // Les commentaires des feuilles de style (≈ 29 Ko) restent dans les sources ; le fichier livré n'en garde que ceux qui commencent par « /*! »
 // (la mention de licence de la police). Aucune chaîne CSS du projet ne contient « /* ».
 const stripCssComments = (css) => css.replace(/\/\*(?!!)[\s\S]*?\*\//g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
-const allCss = stripCssComments(`${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`)
-  .replace("__BARLOW_BOLD_WOFF2__", fontUri)
-  .replace("__ATKINSON_WOFF2__", bodyFontUri)
+const allCss = stripCssComments(`${socleFontsCss}\n${socleParts.join("\n")}\n${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`)
   .replace("__ATKINSON_ITALIC_WOFF2__", bodyItalicFontUri)
   .replace("__GRAIN_PNG__", grainUri);
 html = html.replace(
@@ -62,7 +69,7 @@ html = html.replace(
 html = html.replaceAll("__LOGO_DATA_URI__", logoUri).replaceAll("__FAVICON_DATA_URI__", faviconUri);
 // Typographie : une flèche ne reste jamais seule en début de ligne (espace insécable avant « → » et « ↗ », après « ← »).
 html = html.replace(/ ([→↗])/g, " $1").replace(/([←]) /g, "$1 ");
-if (/__BARLOW_BOLD_WOFF2__|__LOGO_DATA_URI__|__FAVICON_DATA_URI__/.test(html)) throw new Error("Une ressource intégrée n'a pas été insérée.");
+if (/url\(\.\/|__ATKINSON_ITALIC_WOFF2__|__LOGO_DATA_URI__|__FAVICON_DATA_URI__/.test(html)) throw new Error("Une ressource intégrée n'a pas été insérée.");
 if (html.includes("<!-- STYLES -->") || html.includes("<!-- PAGES -->") || html.includes("<!-- SCRIPT -->")) {
   throw new Error("Un emplacement du modèle n'a pas été rempli.");
 }

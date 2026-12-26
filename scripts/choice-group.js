@@ -60,8 +60,8 @@
               input.name = name;
               input.value = item.value;
               input.checked = String(item.value) === String(value);
-              const body = element("span", "choice-body");
-              const mark = element("span", "choice-mark");
+              const body = element("span", "choice-body lx-choix");
+              const mark = element("span", "choice-mark lx-clou");
               mark.setAttribute("aria-hidden", "true");
               const text = element("span", "choice-text");
               text.append(element("span", "choice-title", item.label));

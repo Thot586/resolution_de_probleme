@@ -1,80 +1,75 @@
 /* ==========================================================================
-   tokens.css : jetons de couleur de « Pas à pas », clair et sombre
+   tokens.css : jetons de couleur de « Pas à pas », pris au socle commun (vendor/socle), clair et sombre
    ==========================================================================
-   Seul fichier qui définit des couleurs. Les autres feuilles n'écrivent que var(--jeton), sauf
+   Seul fichier du site qui définit des couleurs. Les autres feuilles n'écrivent que var(--jeton), sauf
    les règles d'impression (valeurs fixes : le papier est toujours clair) et ::backdrop (valeur de secours).
 
-   - Clair : valeurs du CSS d'origine ; les quasi-doublons sont fusionnés seulement si leur écart de
-     couleur CIEDE2000 reste <= 2,0 (voir `python scripts/migrate.py --selftest`). Exception voulue : --field-line,
-     relevé de #bbc9df à #7589b1 pour atteindre 3:1 (WCAG 1.4.11).
-   - Sombre : suit le réglage du système (prefers-color-scheme). <html data-theme="dark|light"> force un
-     thème (futur sélecteur ; les tests émulent prefers-color-scheme) : le miroir reprend EXACTEMENT les valeurs du bloc @media.
+   - Un jeton « var(--encre) », « var(--lx-…) » vient du socle : sa valeur sombre est dans vendor/socle/luxe-nuit.css,
+     il n'a pas à être répété ici. Les valeurs écrites en dur sont propres au site : couleurs de sens (vigilance,
+     violentomètre), schémas, voiles, surfaces unies du soir.
+   - Sombre : suit le réglage du système (prefers-color-scheme). <html data-theme="dark|light"> force un thème
+     (choix du pied de page ; les tests émulent prefers-color-scheme) : le miroir reprend EXACTEMENT les valeurs
+     du bloc @media.
    - Impression : toujours claire (les blocs sombres sont limités à `screen`).
-   - Contraste renforcé demandé par le système (prefers-contrast: more) : les rails, cadres et bords de boutons de sécurité
+   - Contraste renforcé demandé par le système (prefers-contrast: more) : les rails et les cadres
      passent à 3:1 au moins sur les fonds clairs ; rien ne change par défaut (voir le bloc après les valeurs claires).
    - Schémas SVG (couleurs écrites en dur dans pages/*.html et scripts/decision-diagram.js) : paths.css remplace chaque
      couleur du dessin par un jeton --fig-* (valeur claire = couleur du dessin) ; en sombre, le schéma passe en sombre.
-     L'export en image garde les couleurs du dessin, donc claires. .on-light reste disponible pour un îlot toujours clair.
+     L'export en image garde les couleurs du dessin, donc claires.
    - Transparences : jetons à alpha intégré (#rrggbbaa), valables dans tous les navigateurs ; ni color-mix()
      ni light-dark(), qui feraient perdre la déclaration entière sur un navigateur plus ancien.
-   - Un jeton absent du bloc sombre garde sa valeur claire (constantes : --on-fill*).
 
    Modifier une valeur sombre : éditer le bloc @media, puis `python scripts/migrate.py --sync-mirror`
    (recopie dans le miroir) et `python scripts/contrast.py` (contrastes WCAG, clair et sombre).
    Nouvelle règle CSS avec une couleur en dur : `python scripts/migrate.py styles/*.css`.
-   À charger AVANT les autres feuilles (scripts/build.mjs).
+   À charger APRÈS le socle et AVANT les autres feuilles (scripts/build.mjs).
    ========================================================================== */
 
 :root,
-:root[data-theme="light"],
-.on-light {
+:root[data-theme="light"] {
   /* Surfaces */
-  --paper: #f2f5fa;  /* fond de page : un ton sous les cartes blanches, pour qu'elles s'en détachent (#f7f9fd à l'origine) */
-  --surface: #ffffff;  /* cartes, champs, boutons, boîtes de dialogue */
-  --surface-raised: #ffffff;  /* pièce posée sur un encart teinté : cartes de niveau, options, boutons (en sombre : plus claire que l'encart) */
-  --sheet: #fffefb;  /* feuille de la fiche : blanc à peine chaud, comme un papier (en sombre : une feuille plus claire que la page) */
-  --surface-soft: #f8faff;  /* survol léger, encarts, exemples, bas des dégradés (7 teintes, ΔE <= 1,3) */
-  --mint: #edf3fb;  /* teinte bleue : sélection, étiquette, notice, survol (5 teintes, ΔE <= 1,5) */
-  --header-bg: #f9fbff;  /* en-tête collant : opaque, sans flou ; il se retire quand on descend */
+  --paper: var(--lx-papier);  /* fond de page */
+  --surface: var(--feuille);  /* champs, boîtes de dialogue, surfaces unies */
+  --surface-raised: var(--feuille);  /* pièce posée sur un encart (options, médaillons) */
+  --sheet: var(--feuille);  /* feuille de la fiche */
+  --surface-soft: var(--lx-fond-encart);  /* encarts, survol léger */
+  --mint: var(--lx-creux);  /* sélection, survol */
+  --header-bg: var(--lx-papier);  /* en-tête collant : opaque */
   /* Texte */
-  --ink: #202b50;  /* texte principal */
-  --muted: #596680;  /* texte secondaire */
-  --brand: #285b9d;  /* accent : liens, étiquettes, filets de sélection (en sombre : bleu clair) */
-  --deep: #161f6e;  /* titres, mots forts, segment d'étape courante (en sombre : bleu très clair) */
-  --placeholder: #69758b;  /* texte d'aide dans les champs vides */
-  --example-ink: #4f6282;  /* texte et étiquette des exemples fictifs (2 teintes, ΔE <= 1,6) */
-  --on-fill: #ffffff;  /* texte et coches sur aplat de marque ; pastille du logo (JPEG à fond blanc) */
-  --on-fill-soft: #e2edff;  /* texte secondaire sur aplat foncé : chapeau du bandeau, petit texte de l'étape (2 teintes, ΔE <= 1,6) */
+  --ink: var(--encre);  /* texte principal */
+  --muted: var(--encre-2);  /* texte secondaire */
+  --brand: var(--lx-petrole);  /* accent : liens, filets de sélection */
+  --deep: var(--encre);  /* titres, mots forts */
+  --placeholder: var(--encre-3);  /* texte d'aide dans les champs vides */
+  --example-ink: var(--encre-2);  /* texte et étiquette des exemples fictifs */
+  --on-fill: var(--feuille);  /* texte et coches sur émail pétrole */
+  --on-fill-soft: var(--lx-encre-bande);  /* texte secondaire sur émail pétrole */
   /* Traits */
-  --line-soft: #e2eaf7;  /* séparateurs discrets, rails des segments et barres de progression (6 teintes, ΔE <= 1,5) */
-  --line: #d9e2ef;  /* trait standard des cartes (3 teintes, ΔE <= 1,7) */
-  --line-tint: #ccdbee;  /* bord des encarts teintés : « à éviter », « Dire », aide (3 teintes, ΔE <= 1,7) */
-  --field-line: #7589b1;  /* bord des champs de saisie, des cases de choix et de l'interrupteur : au moins 3:1 sur blanc et sur teinte (WCAG 1.4.11) ; le CSS d'origine était à #bbc9df (1,7:1) */
-  --line-mid: #b1c8e7;  /* bord des cartes de niveau, de la pastille « niveau », filet des exemples (3 teintes, ΔE <= 1,9) */
-  --line-strong: #9cb6d9;  /* cadres mis en avant, coches, interrupteur, segments (4 teintes, ΔE <= 2,0 ; valeur d'origine gardée) */
-  --line-ctx: #86a9d4;  /* filet de la remarque de contexte */
-  --line-warm: #d3c7b6;  /* bord du bouton « Besoin d'aide ? » */
-  /* Aplats de marque */
-  --brand-fill: #285b9d;  /* boutons principaux, pastilles, coches (texte --on-fill dessus) */
-  --brand-fill-hover: #161f6e;  /* survol du bouton principal */
-  --deep-fill: #161f6e;  /* logo, étape courante, info-bulle, message, lien d'évitement (texte --on-fill dessus) */
-  --progress-fill: #3b72b2;  /* remplissage de la barre de progression du collectif */
-  --hero-from: #161f6e;  /* bandeau d'accueil : début du dégradé */
-  --hero-to: #285b9d;  /* bandeau d'accueil : fin du dégradé */
-  --hero-glow: #3b64ae;  /* bandeau d'accueil : halo */
+  --line-soft: var(--lx-chant-clair);  /* séparateurs discrets, rails */
+  --line: var(--lx-chant);  /* trait standard */
+  --line-tint: var(--lx-chant);  /* bord des encarts */
+  --field-line: var(--lx-bord);  /* bord des champs, cases et interrupteur : au moins 3:1 (WCAG 1.4.11) */
+  --line-mid: var(--lx-laiton-vif);  /* filets de laiton */
+  --line-strong: var(--lx-bord);  /* cadres mis en avant, coches, segments */
+  --line-ctx: var(--lx-laiton-vif);  /* filet de la remarque de contexte */
+  /* Aplats */
+  --brand-fill: var(--lx-petrole-clair);  /* pastilles, coches (texte --on-fill dessus) */
+  --deep-fill: var(--lx-petrole-fonce);  /* logo, étape courante, lien d'évitement */
+  --hero-from: var(--lx-petrole-fonce);  /* bandeau d'accueil : ombre et coche des pierres */
   --on-fill-line: #ffffff55;  /* contour discret sur aplat foncé */
   --on-fill-wash: #ffffff15;  /* voile clair sur aplat foncé */
   --on-fill-edge: #ffffff99;  /* contour net sur aplat foncé */
-  /* Statuts : danger (rouge) et vigilance (ambre). Le sens est toujours porté par le texte, jamais par la couleur seule. */
-  --red: #96423c;  /* texte, pictogramme et barre de danger (2 teintes, ΔE <= 1,9) */
-  --red-line: #d5b1ac;  /* bord du bouton de danger */
-  --red-ink: #753430;  /* texte courant d'une notice de danger (3 teintes, ΔE <= 1,9) */
-  --rose: #fff0ed;  /* fond d'une notice de danger (2 teintes, ΔE <= 1,9) */
-  --rose-line: #eaccc7;  /* bord d'une notice de danger (2 teintes, ΔE <= 1,4) */
-  --amber: #fff3d9;  /* fond d'une notice de vigilance (2 teintes, ΔE <= 1,4) */
+  --logo-ground: #ffffff;  /* pastille du logo (JPEG à fond blanc), la même dans les deux thèmes */
+  /* Statuts : danger (brique) et vigilance (ambre). Le sens est toujours porté par le texte, jamais par la couleur seule. */
+  --red: var(--brique);  /* texte et filet de danger */
+  --red-line: var(--corail);  /* filet d'une notice ou d'un bouton de danger */
+  --red-ink: var(--brique);  /* texte courant d'une notice de danger */
+  --rose: var(--lx-brique-pale);  /* fond d'une notice de danger */
+  --rose-line: var(--corail);  /* bord d'une notice de danger */
+  --amber: #fff3d9;  /* fond d'une notice de vigilance */
   --amber-line: #ecd8b1;  /* bord d'une notice de vigilance */
-  --amber-ink: #684814;  /* texte d'une notice de vigilance (2 teintes, ΔE <= 1,1) */
-  --focus-ring: #a06c25;  /* anneau de focus clavier */
+  --amber-ink: #684814;  /* texte d'une notice de vigilance */
+  --focus-ring: var(--lx-petrole);  /* anneau de focus clavier, comme le socle */
   /* Violentomètre : 6 niveaux ordonnés (vert, vert-jaune, ambre, orange, rouge, rouge profond).
      Niveau 3 = --amber, --amber-ink et --m3-edge ; niveau 2 : texte = --m1-ink ; niveau 5 : texte = --red-ink. */
   --m1-bg: #e7f2e7;
@@ -91,15 +86,9 @@
   --m6-bg: #f5d9d4;
   --m6-edge: #8c2e2e;
   --m6-ink: #752323;
-  /* Voiles, ombres et halo (transparence intégrée) */
-  --scrim: #0c1648a6;  /* voile derrière les boîtes de dialogue */
-  --scrim-soft: #0c164899;  /* voile derrière le volet du glossaire */
-  --shade-soft: #161f6e12;  /* ombre douce des cartes (4 opacités, ΔE <= 1,4) */
-  --shade-hover: #161f6e20;  /* ombre d'une carte ou d'un bouton survolé */
-  --shade-menu: #161f6e2d;  /* ombre du menu déroulant mobile */
-  --shade-pop: #00000033;  /* ombre des info-bulles, boîtes de dialogue, pouce de l'interrupteur */
-  --shade-drawer: #00000022;  /* ombre du volet du glossaire */
-  --focus-glow: #285b9d26;  /* halo de focus des champs de saisie */
+  /* Voiles derrière les fenêtres (pétrole profond du socle, avec transparence) */
+  --scrim: #062e31a6;
+  --scrim-soft: #062e3199;
   /* Schémas SVG : leurs couleurs sont écrites dans le dessin (et l'export en image les garde) ; paths.css les remplace par
      ces jetons. En clair, ils valent exactement les couleurs du dessin ; en sombre, le schéma passe en sombre. */
   --fig-ground: #edf3fb;  /* fond du cadre du schéma */
@@ -116,29 +105,21 @@
   --fig-pause-line: #a56b23;  /* bord des cases « pause » */
   --fig-pause-ink: #51370f;  /* texte des cases « pause » */
   --fig-no-ink: #75490f;  /* « Non ou doute » */
-  /* Profondeur : chaque pièce posée a deux ombres, une ombre de contact nette juste dessous et une ombre d'ambiance
-     large et diffuse, plus un liseré de lumière sur son arête haute. Trois hauteurs : posé, soulevé, flottant. */
-  --shade-contact: #161f6e14;  /* ombre de contact, juste sous la pièce */
-  --shade-ambient: #161f6e1c;  /* ombre d'ambiance, large et diffuse */
-  --rim: #ffffffcc;  /* liseré de lumière sur l'arête haute d'une surface (en sombre : reflet discret) */
-  /* Composé */
-  --shadow: 0 10px 35px var(--shade-soft);  /* ombre standard du message */
-  --elev-1: 0 1px 2px var(--shade-contact), 0 6px 16px -6px var(--shade-ambient);  /* posé : cartes, volets, options, boutons */
-  --elev-2: 0 2px 4px var(--shade-contact), 0 16px 34px -10px var(--shade-hover);  /* soulevé : survol, bloc principal de l'écran */
-  --elev-3: 0 4px 10px var(--shade-contact), 0 30px 70px -18px var(--shade-pop);  /* flottant : boîtes de dialogue, info-bulles */
+  /* Profondeur : les ombres du socle. */
+  --shadow: var(--lx-sol-carte);  /* ombre du message */
+  --elev-1: var(--lx-ombre-carte);  /* posé : cartes, volets */
+  --elev-2: var(--lx-ombre-carte-survol);  /* soulevé : survol */
+  --elev-3: var(--lx-ombre-carte-grande);  /* flottant : boîtes de dialogue, info-bulles */
 }
 
-/* ---- Contraste renforcé demandé par le système (macOS « Augmenter le contraste », Windows…) : les rails et cadres
-   (--line-strong) et les bords des boutons de danger et d'aide passent à 3:1 au moins sur les fonds clairs. Rien ne change par
-   défaut. Le thème sombre atteint déjà 3:1 :
-   il garde ses valeurs (sa règle, plus spécifique, vient après). Mesuré par `python scripts/contrast.py --theme more`. */
+/* ---- Contraste renforcé demandé par le système (macOS « Augmenter le contraste », Windows…) : les rails, les cadres
+   et les bords des boutons de danger passent à 3:1 au moins sur les fonds clairs. Rien ne change par défaut. Le thème
+   sombre garde ses valeurs (sa règle, plus spécifique, vient après). Mesuré par `python scripts/contrast.py --theme more`. */
 @media (prefers-contrast: more) {
   :root,
-  :root[data-theme="light"],
-  .on-light {
-    --line-strong: #6a82a8;  /* 3,9:1 sur --surface, 3,2:1 sur --line-soft (2,1:1 et 1,7:1 par défaut) */
-    --red-line: #b86d66;  /* bord du bouton de danger : 3,9:1 sur --surface, 3,5:1 sur --rose (2,0:1 et 1,8:1 par défaut) */
-    --line-warm: #978870;  /* bord de « Besoin d'aide ? » : 3,3:1 sur --paper (1,6:1 par défaut) */
+  :root[data-theme="light"] {
+    --line-strong: var(--encre-3);
+    --red-line: var(--brique);
     --fig-box-line: #6a82a8;  /* bord des cases des schémas : 3:1 au moins sur le fond du cadre (1,5:1 par défaut) */
   }
 }
@@ -152,8 +133,7 @@
   --text-title: 1.5rem;  /* 24 px : titres de partie */
 }
 
-/* Alias réservé à la page : non redéfini dans les îlots clairs, il garde la valeur du thème courant
-   (contour de focus d'un schéma, dessiné sur le fond de la page). */
+/* Contour de focus d'un schéma, dessiné sur le fond de la page. */
 :root {
   --page-ring: var(--brand);
 }
@@ -162,8 +142,7 @@
 :root {
   color-scheme: light dark;
 }
-:root[data-theme="light"],
-.on-light {
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
@@ -171,46 +150,23 @@
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    /* Surfaces */
-    --paper: #0e1424;
-    --surface: #151c30;
-    --surface-soft: #19213a;
-    --mint: #1e2a49;
-    --header-bg: #0e1424;
-    /* Texte */
-    --ink: #e6ebf7;
-    --muted: #a9b4cc;
-    --brand: #8db4ee;
-    --deep: #c5d5f6;
-    --placeholder: #8e9ab3;
-    --example-ink: #b0bcd6;
+    /* Surfaces unies du soir : les teintes des fonds en relief du socle */
+    --surface: #1a3036;
+    --surface-raised: #213a40;
+    --sheet: #1c343a;
     /* Traits */
-    --line-soft: #263150;
-    --line: #303b5c;
-    --line-tint: #324165;
-    --field-line: #6b82ad;
-    --line-mid: #46608b;
-    --line-strong: #6a83b0;
-    --line-ctx: #5784c4;
-    --line-warm: #716550;
-    /* Aplats de marque */
-    --brand-fill: #3b76c3;
-    --brand-fill-hover: #3069b4;
-    --deep-fill: #2a3a8c;
-    --progress-fill: #5b8fd6;
-    --hero-from: #141c5c;
-    --hero-to: #22498a;
-    --hero-glow: #2f559b;
-    /* Statuts : danger (rouge) et vigilance (ambre) */
-    --red: #f68b82;
+    --line: #35535a;
+    --line-tint: #35535a;
+    /* Aplats : le pétrole clair du socle reste sous 3:1 sur la surface du soir */
+    --brand-fill: #208286;
+    /* Statuts : danger et vigilance */
+    --red: var(--corail);
     --red-line: #a05d5b;
     --red-ink: #ffd2cc;
-    --rose: #3b1c21;
     --rose-line: #7a3a40;
     --amber: #382d12;
     --amber-line: #6e5628;
     --amber-ink: #f2d997;
-    --focus-ring: #f0b95a;
     /* Violentomètre */
     --m1-bg: #15301f;
     --m1-edge: #3fae7a;
@@ -226,34 +182,24 @@
     --m6-bg: #4a1618;
     --m6-edge: #ff5a5a;
     --m6-ink: #ffc9c9;
-    /* Voiles, ombres et halo */
+    /* Voiles */
     --scrim: #02050cb3;
     --scrim-soft: #02050ca6;
-    --shade-soft: #00000047;
-    --shade-hover: #0000005c;
-    --shade-menu: #00000066;
-    --shade-pop: #00000080;
-    --shade-drawer: #0000006b;
-    --focus-glow: #8db4ee33;
-    --surface-raised: #222c48;
-    --sheet: #1b233c;
-    --fig-ground: #111829;
-    --fig-box: #1d2640;
-    --fig-box-line: #5a72a6;
-    --fig-ink: #e6ebf7;
-    --fig-muted: #a9b4cc;
-    --fig-brand: #8db4ee;
-    --fig-brand-fill: #3b76c3;
-    --fig-tint: #1e2a49;
+    /* Schémas */
+    --fig-ground: var(--lx-fond-encart);
+    --fig-box: #213a40;
+    --fig-box-line: #6d949a;
+    --fig-ink: var(--encre);
+    --fig-muted: var(--encre-2);
+    --fig-brand: var(--lx-petrole);
+    --fig-brand-fill: var(--lx-petrole-clair);
+    --fig-tint: var(--lx-creux);
     --fig-yes: #15301f;
     --fig-yes-line: #3fae7a;
     --fig-pause: #382d12;
     --fig-pause-line: #e0a936;
     --fig-pause-ink: #f2d997;
     --fig-no-ink: #f2d997;
-    --shade-contact: #00000059;
-    --shade-ambient: #00000066;
-    --rim: #ffffff12;
   }
   /* ::backdrop n'hérite des propriétés personnalisées que dans les navigateurs récents (Chrome 122, Firefox 120, Safari 17.4) : en
      dessous, le repli de base.css serait le voile clair. Ce repli-ci, plus spécifique, donne le voile sombre. */
@@ -269,46 +215,23 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    /* Surfaces */
-    --paper: #0e1424;
-    --surface: #151c30;
-    --surface-soft: #19213a;
-    --mint: #1e2a49;
-    --header-bg: #0e1424;
-    /* Texte */
-    --ink: #e6ebf7;
-    --muted: #a9b4cc;
-    --brand: #8db4ee;
-    --deep: #c5d5f6;
-    --placeholder: #8e9ab3;
-    --example-ink: #b0bcd6;
+    /* Surfaces unies du soir : les teintes des fonds en relief du socle */
+    --surface: #1a3036;
+    --surface-raised: #213a40;
+    --sheet: #1c343a;
     /* Traits */
-    --line-soft: #263150;
-    --line: #303b5c;
-    --line-tint: #324165;
-    --field-line: #6b82ad;
-    --line-mid: #46608b;
-    --line-strong: #6a83b0;
-    --line-ctx: #5784c4;
-    --line-warm: #716550;
-    /* Aplats de marque */
-    --brand-fill: #3b76c3;
-    --brand-fill-hover: #3069b4;
-    --deep-fill: #2a3a8c;
-    --progress-fill: #5b8fd6;
-    --hero-from: #141c5c;
-    --hero-to: #22498a;
-    --hero-glow: #2f559b;
-    /* Statuts : danger (rouge) et vigilance (ambre) */
-    --red: #f68b82;
+    --line: #35535a;
+    --line-tint: #35535a;
+    /* Aplats : le pétrole clair du socle reste sous 3:1 sur la surface du soir */
+    --brand-fill: #208286;
+    /* Statuts : danger et vigilance */
+    --red: var(--corail);
     --red-line: #a05d5b;
     --red-ink: #ffd2cc;
-    --rose: #3b1c21;
     --rose-line: #7a3a40;
     --amber: #382d12;
     --amber-line: #6e5628;
     --amber-ink: #f2d997;
-    --focus-ring: #f0b95a;
     /* Violentomètre */
     --m1-bg: #15301f;
     --m1-edge: #3fae7a;
@@ -324,34 +247,24 @@
     --m6-bg: #4a1618;
     --m6-edge: #ff5a5a;
     --m6-ink: #ffc9c9;
-    /* Voiles, ombres et halo */
+    /* Voiles */
     --scrim: #02050cb3;
     --scrim-soft: #02050ca6;
-    --shade-soft: #00000047;
-    --shade-hover: #0000005c;
-    --shade-menu: #00000066;
-    --shade-pop: #00000080;
-    --shade-drawer: #0000006b;
-    --focus-glow: #8db4ee33;
-    --surface-raised: #222c48;
-    --sheet: #1b233c;
-    --fig-ground: #111829;
-    --fig-box: #1d2640;
-    --fig-box-line: #5a72a6;
-    --fig-ink: #e6ebf7;
-    --fig-muted: #a9b4cc;
-    --fig-brand: #8db4ee;
-    --fig-brand-fill: #3b76c3;
-    --fig-tint: #1e2a49;
+    /* Schémas */
+    --fig-ground: var(--lx-fond-encart);
+    --fig-box: #213a40;
+    --fig-box-line: #6d949a;
+    --fig-ink: var(--encre);
+    --fig-muted: var(--encre-2);
+    --fig-brand: var(--lx-petrole);
+    --fig-brand-fill: var(--lx-petrole-clair);
+    --fig-tint: var(--lx-creux);
     --fig-yes: #15301f;
     --fig-yes-line: #3fae7a;
     --fig-pause: #382d12;
     --fig-pause-line: #e0a936;
     --fig-pause-ink: #f2d997;
     --fig-no-ink: #f2d997;
-    --shade-contact: #00000059;
-    --shade-ambient: #00000066;
-    --rim: #ffffff12;
   }
 }
 
@@ -365,7 +278,7 @@
 /* ==========================================================================
    Règles associées (elles lisent les jetons, aucune couleur en dur)
    ========================================================================== */
-/* <dialog> n'avait pas de fond explicite : il prenait « Canvas », qui suit color-scheme. */
+/* <dialog> n'a pas de fond explicite : il prendrait « Canvas », qui suit color-scheme. */
 dialog {
   background: var(--surface);
 }

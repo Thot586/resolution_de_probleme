@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -59,12 +60,14 @@ class Theme:
 
     def __init__(self, tokens: dict, name: str):
         self.name = name
-        table = dict(tokens["light"])
-        if name == "dark":
-            table.update(tokens["dark"])
-        elif name == "more":  # thème clair + surcharges prefers-contrast: more
-            table.update(tokens.get("more", {}))
-        self.table = table
+        self.table = mg.theme_table(tokens, name)  # le socle, puis le site
+
+    def stops(self, token: str):
+        """Un dégradé du socle (--lx-fond-…) rend chacune de ses teintes ; tout autre jeton se rend lui-même."""
+        value = mg.resolve(self.table.get(token, ""), self.table)
+        if "gradient(" not in value:
+            return [token]
+        return re.findall(r"#[0-9a-fA-F]{6}(?![0-9a-fA-F])", value)
 
     def rgba(self, token: str):
         # un littéral « #rrggbb » est accepté tel quel (couleurs des schémas SVG, écrites en dur)
@@ -90,7 +93,7 @@ class Theme:
 T, U = "text", "ui"
 FIG = "Schémas (jetons --fig-*, suivent le thème)"
 GRAD = ["--mint", "--surface-soft"]
-HERO = ["--hero-from", "--hero-to", "--hero-glow"]
+BANDE = "--lx-fond-bande"
 PAIRS = [
     ("Texte courant", "--ink", "--paper", T, "texte principal sur la page"),
     ("Texte courant", "--ink", "--surface", T, "texte des cartes, champs, boîtes de dialogue"),
@@ -121,12 +124,12 @@ PAIRS = [
     ("Liens et accent", "--deep", "--surface-soft", T, "titres dans les encarts"),
     ("Liens et accent", "--deep", GRAD, T, "titres des cadres (dégradé)"),
     ("Sur aplat de marque", "--on-fill", "--brand-fill", T, "bouton principal, flèches, numéros, coche"),
-    ("Sur aplat de marque", "--on-fill", "--brand-fill-hover", T, "bouton principal survolé"),
+    ("Sur aplat de marque", "--on-fill", "--lx-fond-pleine", T, "bouton principal du socle, flèches des cartes de niveau"),
+    ("Sur aplat de marque", "--on-fill", "--lx-fond-email", T, "choix coché, touche enfoncée"),
     ("Sur aplat de marque", "--on-fill", "--deep-fill", T, "logo, étape courante, info-bulle, message, lien d'évitement"),
     ("Sur aplat de marque", "--on-fill-soft", "--deep-fill", T, "petit texte de l'étape courante"),
     ("Sur aplat de marque", "--on-fill", "--on-fill-wash/--deep-fill", T, "numéro de l'étape courante (voile blanc sur aplat)"),
-    ("Sur aplat de marque", "--on-fill", HERO, T, "titre du bandeau d'accueil (dégradé)"),
-    ("Sur aplat de marque", "--on-fill-soft", HERO, T, "chapeau du bandeau d'accueil (dégradé)"),
+    ("Sur aplat de marque", "--lx-encre-bande", BANDE, T, "bandeau d'accueil, pied de page, info-bulle, message"),
     ("Danger et vigilance", "--red", "--surface", T, "bouton de danger, erreur, « Retirer »"),
     ("Danger et vigilance", "--red", "--header-bg/--paper", T, "« Besoin d'aide ? » (en-tête)"),
     ("Danger et vigilance", "--red", "--rose", T, "titre « à éviter »"),
@@ -147,10 +150,7 @@ PAIRS = [
     ("Composants (3:1)", "--brand", GRAD, U, "même bord, côté fond du cadre (dégradé)"),
     ("Composants (3:1)", "--line-strong", "--line-soft", U, "question passée / rail (information doublée par le texte)"),
     ("Composants (3:1)", "--brand", ["--amber", "--rose", "--surface"], U, "contour 2 px de « Quitter cette page » sur sa notice"),
-    ("Composants (3:1)", "--red-line", "--surface", U, "bord du bouton de danger (« Effacer mon brouillon »)"),
-    ("Composants (3:1)", "--red-line", "--rose", U, "bord du bouton de danger dans la notice rouge"),
-    ("Composants (3:1)", "--line-warm", "--header-bg/--paper", U, "bord du bouton « Besoin d'aide ? » (le libellé rouge porte le sens)"),
-    ("Composants (3:1)", "--brand-fill", "--surface", U, "choix coché, interrupteur actif"),
+    ("Composants (3:1)", "--brand-fill", "--surface", U, "trait des étapes faites, pastilles"),
     ("Composants (3:1)", "--brand-fill", "--mint", U, "pastille et coche sur teinte"),
     ("Composants (3:1)", "--on-fill", "--brand-fill", U, "coche et bouton de l'interrupteur"),
     ("Composants (3:1)", "--focus-ring", "--paper", U, "anneau de focus clavier sur la page"),
@@ -159,7 +159,6 @@ PAIRS = [
     ("Composants (3:1)", "--page-ring", "--paper", U, "contour de focus d'un schéma (îlot clair)"),
     ("Composants (3:1)", "--deep", "--line-soft", U, "segment d'étape courante / rail"),
     ("Composants (3:1)", "--brand", "--line-soft", U, "segment fait / rail ; question courante / rail"),
-    ("Composants (3:1)", "--progress-fill", "--line-soft", U, "barre de progression du collectif"),
     ("Composants (3:1)", "--red", "--rose", U, "filet de « En danger maintenant ? »"),
     ("Composants (3:1)", "--m1-edge", "--m1-bg", U, "filet du niveau 1"),
     ("Composants (3:1)", "--m2-edge", "--m2-bg", U, "filet du niveau 2"),
@@ -187,13 +186,10 @@ PAIRS = [
 ]
 
 # Paires d'interface sous 3:1 en clair depuis l'origine du CSS et laissées telles quelles : les rails des segments, dont
-# l'information est doublée par le texte. Les bords de champs, cercles de choix et interrupteurs (--field-line, #7589b1) ont
-# été relevés à 3:1 lors de la refonte : ils ne sont plus dans cette liste. Le contraste renforcé (--theme more) corrige les rails.
+# l'information est doublée par le texte. Les bords de champs, cercles de choix et interrupteurs (--field-line) sont
+# à 3:1 : ils ne sont plus dans cette liste. Le contraste renforcé (--theme more) corrige les rails.
 KNOWN_LIGHT_UI = {
     ("--line-strong", "--line-soft"),
-    ("--red-line", "--surface"),
-    ("--red-line", "--rose"),
-    ("--line-warm", "--header-bg/--paper"),
     # Bord des cases des schémas : couleur d'origine du dessin ; le fond blanc des cases et leur texte les délimitent déjà.
     ("--fig-box-line", "--fig-ground"),
 }
@@ -202,7 +198,7 @@ KNOWN_LIGHT_UI = {
 def eval_pair(theme: Theme, fg: str, bg):
     """Retourne (rapport minimal, détail) ; bg peut être une liste (dégradé : pire cas)."""
     fgc = theme.rgba(fg)
-    stops = bg if isinstance(bg, list) else [bg]
+    stops = [s for one in (bg if isinstance(bg, list) else [bg]) for s in theme.stops(one)]
     worst, which = 1e9, ""
     for s in stops:
         b = theme.opaque(s)

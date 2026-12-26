@@ -1,14 +1,12 @@
-"""Regenerate the embedded fonts (WOFF2 subsets in assets/fonts/, embedded in index.html by the build).
+"""Regenerate the embedded italic font (WOFF2 subset in assets/fonts/, embedded in index.html by the build).
 
-- Headings: Barlow Condensed Bold (assets/fonts/BarlowCondensed-Bold.subset.woff2). It used to be a separate 110 KB TTF
-  loaded with font-display: swap, which made the headings flash from a fallback font at load.
-- Body text: Atkinson Hyperlegible Next, roman and italic (variable, weights 400 to 800), designed by the Braille Institute
-  for legibility, including for low vision. The source files cover 200 to 800; the subset keeps 400 to 800, the range
-  the styles use, so the files stay small. The same text renders the same on every device (the body used to use
-  the system font, which changes from one device to another).
+Headings (Jost) and upright body text (Atkinson Hyperlegible Next) come from the shared design system, copied in
+vendor/socle/polices: this script does not touch them. The design system has no italic, so the italic of Atkinson
+Hyperlegible Next (variable, weights 400 to 800) stays here: the source file covers 200 to 800; the subset keeps the
+range the styles use.
 
-Both fonts are under the SIL Open Font License 1.1 (assets/fonts/OFL.txt for Barlow,
-assets/fonts/OFL-AtkinsonHyperlegibleNext.txt for Atkinson); a subset is a modified version and keeps the same license.
+SIL Open Font License 1.1 (assets/fonts/OFL-AtkinsonHyperlegibleNext.txt); a subset is a modified version and keeps the
+same license.
 
 Usage (needs fontTools and brotli: pip install fonttools brotli):
     python scripts/subset-font.py
@@ -27,8 +25,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 # (source, target, weight range kept for a variable font, OpenType features kept)
 JOBS = (
-    ("BarlowCondensed-Bold.ttf", "BarlowCondensed-Bold.subset.woff2", None, ["kern", "liga", "ccmp", "locl", "mark", "mkmk", "calt"]),
-    ("AtkinsonHyperlegibleNext[wght].ttf", "AtkinsonHyperlegibleNext.subset.woff2", (400, 800), ["kern", "ccmp", "locl", "mark", "mkmk", "case", "tnum", "pnum"]),
     ("AtkinsonHyperlegibleNext-Italic[wght].ttf", "AtkinsonHyperlegibleNext-Italic.subset.woff2", (400, 800), ["kern", "ccmp", "locl", "mark", "mkmk", "case", "tnum", "pnum"]),
 )
 

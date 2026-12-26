@@ -59,7 +59,7 @@
                 </g>
               </svg>
               <figcaption>${decision.inText} Ce dessin aide à préparer une décision ; il ne détermine pas si une situation est sans danger.</figcaption>
-              <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
+              <button type="button" class="btn small figure-save no-print lx-touche lx-touche--petite" data-save-figure>Enregistrer l’image</button>
             </figure>
             <details class="diagram-text-fold">
               <summary>Lire en texte</summary>

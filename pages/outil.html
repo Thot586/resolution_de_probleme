@@ -7,12 +7,12 @@
         <div class="workspace">
           <aside class="side" aria-label="Étapes du parcours">
             <details class="mobile-step-picker" id="mobile-step-picker">
-              <summary id="mobile-step-summary">Aller à une étape</summary>
+              <summary class="lx-touche lx-touche--petite" id="mobile-step-summary">Aller à une étape</summary>
               <ol class="steps" id="steps"></ol>
             </details>
           </aside>
           <div>
-            <div id="step-container" class="step-card card"></div>
+            <div id="step-container" class="step-card card lx-carte lx-carte--grande"></div>
             <p class="privacy-line" role="status" aria-atomic="true">
               <span id="privacy-status">Mes réponses restent dans ma fiche. Elles disparaissent si je ferme ou recharge cette page. Rien n’est envoyé.</span>
               <button type="button" class="text-button" id="keep-link" data-action="keep-local">Les garder dans ce navigateur</button>
@@ -30,16 +30,16 @@
                   navigateur, sans mot de passe : d’autres personnes qui utilisent cet appareil peuvent les lire.
                 </p>
                 <div class="button-row section-gap">
-                  <button class="btn small" data-action="export">
+                  <button class="btn small lx-touche lx-touche--petite" data-action="export">
                     Télécharger le brouillon</button
-                  ><button class="btn small" data-action="import">
+                  ><button class="btn small lx-touche lx-touche--petite" data-action="import">
                     Reprendre un brouillon téléchargé</button
                   ><input
                     id="import-file"
                     type="file"
                     accept=".json,application/json"
                     hidden
-                  /><button class="btn small danger" data-action="reset">
+                  /><button class="btn small danger lx-touche lx-touche--petite" data-action="reset">
                     Tout effacer
                   </button>
                 </div>
