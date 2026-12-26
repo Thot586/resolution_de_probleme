@@ -190,8 +190,6 @@ PAIRS = [
 # à 3:1 : ils ne sont plus dans cette liste. Le contraste renforcé (--theme more) corrige les rails.
 KNOWN_LIGHT_UI = {
     ("--line-strong", "--line-soft"),
-    # Bord des cases des schémas : couleur d'origine du dessin ; le fond blanc des cases et leur texte les délimitent déjà.
-    ("--fig-box-line", "--fig-ground"),
 }
 
 

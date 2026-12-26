@@ -11,18 +11,13 @@
       /* Chemin des six étapes (décoratif) : six pierres de gué qui montent vers la droite, la dernière cochée.
          Il occupe la droite du bandeau sur grand écran et disparaît quand la place manque. */
       .hero-path { position: absolute; right: clamp(12px, 3vw, 44px); bottom: clamp(6px, 1.4vw, 16px); width: min(34%, 340px); height: auto; pointer-events: none; }
-      .hero-trail { fill: none; stroke: var(--on-fill-line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: .1 8; }
-      .hero-stone .stone { fill: var(--on-fill-wash); stroke: var(--on-fill-line); stroke-width: 1.2; }
+      .hero-trail { fill: none; stroke: var(--hero-stone-line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: .1 8; }
+      .hero-stone .stone { fill: var(--on-fill-line); stroke: var(--hero-stone-line); stroke-width: 1.2; }
       .hero-stone .stone-shadow { fill: var(--hero-from); opacity: .45; }
       .hero-stone .stone-light { fill: none; stroke: var(--on-fill-line); stroke-width: 1.4; stroke-linecap: round; }
-      .hero-stone:nth-of-type(2) { opacity: .6; }
-      .hero-stone:nth-of-type(3) { opacity: .7; }
-      .hero-stone:nth-of-type(4) { opacity: .8; }
-      .hero-stone:nth-of-type(5) { opacity: .9; }
       .hero-stone.is-last .stone { fill: var(--on-fill); stroke: var(--on-fill-edge); }
       .hero-stone.is-last .stone-light { stroke: var(--on-fill-edge); }
       .hero-stone .stone-check { fill: none; stroke: var(--hero-from); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-      .hero-stone:first-of-type { opacity: .5; }
       @media (min-width: 861px) { .welcome-hero > h1, .welcome-hero > .welcome-lead { position: relative; max-width: 56%; } :is(#lx, .luxe) .welcome-hero > h1 { max-width: 56%; } }
       @media (max-width: 860px) { .hero-path { display: none; } }
       .welcome-lead { max-width: 700px; margin-top: 14px; color: var(--on-fill-soft); font-size: clamp(var(--text-read), 1.6vw, 1.25rem); line-height: 1.55; }
@@ -216,13 +211,13 @@
          au lieu d'éclairer la page. Les cases sont les groupes blancs qui ont un bord ; les chiffres blancs des pastilles
          (groupes blancs sans bord) restent blancs. */
       .teaching-figure svg [fill="#ffffff"][stroke], .teaching-figure svg [fill="#fff"][stroke] { fill: var(--fig-box); }
-      .teaching-figure svg [stroke="#b9cbe5"], .teaching-figure svg [stroke="#9cb6d9"] { stroke: var(--fig-box-line); }
-      .teaching-figure svg [fill="#202b50"] { fill: var(--fig-ink); }
-      .teaching-figure svg [fill="#596680"] { fill: var(--fig-muted); }
-      .teaching-figure svg [stroke="#285b9d"] { stroke: var(--fig-brand); }
-      .teaching-figure svg text[fill="#285b9d"] { fill: var(--fig-brand); }
-      .teaching-figure svg g[fill="#285b9d"] { fill: var(--fig-brand-fill); }
-      .teaching-figure svg [fill="#edf3fb"] { fill: var(--fig-tint); }
+      .teaching-figure svg [stroke="#6f7d79"], .teaching-figure svg [stroke="#6f7d78"] { stroke: var(--fig-box-line); }
+      .teaching-figure svg [fill="#16282b"] { fill: var(--fig-ink); }
+      .teaching-figure svg [fill="#4d5f62"] { fill: var(--fig-muted); }
+      .teaching-figure svg [stroke="#0d5a5f"] { stroke: var(--fig-brand); }
+      .teaching-figure svg text[fill="#0d5a5f"] { fill: var(--fig-brand); }
+      .teaching-figure svg g[fill="#0d5a5f"] { fill: var(--fig-brand-fill); }
+      .teaching-figure svg [fill="#f1eadb"] { fill: var(--fig-tint); }
       .teaching-figure svg [fill="#edf6ee"] { fill: var(--fig-yes); }
       .teaching-figure svg [stroke="#39705c"] { stroke: var(--fig-yes-line); }
       .teaching-figure svg [fill="#fff4dc"] { fill: var(--fig-pause); }

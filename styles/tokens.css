@@ -57,6 +57,7 @@
   --deep-fill: var(--lx-petrole-fonce);  /* logo, étape courante, lien d'évitement */
   --hero-from: var(--lx-petrole-fonce);  /* bandeau d'accueil : ombre et coche des pierres */
   --on-fill-line: #ffffff55;  /* contour discret sur aplat foncé */
+  --hero-stone-line: #ffffffb8;  /* bord des pierres du bandeau : 3:1 au moins */
   --on-fill-wash: #ffffff15;  /* voile clair sur aplat foncé */
   --on-fill-edge: #ffffff99;  /* contour net sur aplat foncé */
   --logo-ground: #ffffff;  /* pastille du logo (JPEG à fond blanc), la même dans les deux thèmes */
@@ -91,14 +92,14 @@
   --scrim-soft: #062e3199;
   /* Schémas SVG : leurs couleurs sont écrites dans le dessin (et l'export en image les garde) ; paths.css les remplace par
      ces jetons. En clair, ils valent exactement les couleurs du dessin ; en sombre, le schéma passe en sombre. */
-  --fig-ground: #edf3fb;  /* fond du cadre du schéma */
+  --fig-ground: #f1eadb;  /* fond du cadre du schéma */
   --fig-box: #ffffff;  /* cases */
-  --fig-box-line: #b9cbe5;  /* bord des cases */
-  --fig-ink: #202b50;  /* intitulés */
-  --fig-muted: #596680;  /* petites légendes */
-  --fig-brand: #285b9d;  /* flèches, contours des losanges, « Oui » */
-  --fig-brand-fill: #285b9d;  /* pastilles numérotées (chiffres blancs) */
-  --fig-tint: #edf3fb;  /* losanges */
+  --fig-box-line: #6f7d79;  /* bord des cases */
+  --fig-ink: #16282b;  /* intitulés */
+  --fig-muted: #4d5f62;  /* petites légendes */
+  --fig-brand: #0d5a5f;  /* flèches, contours des losanges, « Oui » */
+  --fig-brand-fill: #0d5a5f;  /* pastilles numérotées (chiffres blancs) */
+  --fig-tint: #f1eadb;  /* losanges */
   --fig-yes: #edf6ee;  /* cases « oui » */
   --fig-yes-line: #39705c;  /* bord des cases « oui » */
   --fig-pause: #fff4dc;  /* cases « pause » */
@@ -120,7 +121,7 @@
   :root[data-theme="light"] {
     --line-strong: var(--encre-3);
     --red-line: var(--brique);
-    --fig-box-line: #6a82a8;  /* bord des cases des schémas : 3:1 au moins sur le fond du cadre (1,5:1 par défaut) */
+    --fig-box-line: #4f625f;  /* bord des cases des schémas, plus foncé */
   }
 }
 
