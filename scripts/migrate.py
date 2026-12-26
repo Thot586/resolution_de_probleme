@@ -295,8 +295,9 @@ def scan(text: str, filename: str = "<css>"):
 
 # ====================================================================================== jetons
 def load_tokens(path: Path):
-    """Lit tokens.css -> {"light": {…}, "dark": {…}, "mirror": {…}, "more": {…}} (nom -> valeur ; more = contraste renforcé)."""
-    res = {"light": {}, "dark": {}, "mirror": {}, "more": {}}
+    """Lit tokens.css -> {"light": {…}, "dark": {…}, "mirror": {…}, "more": {…}} (nom -> valeur ; more = contraste renforcé),
+    plus "socle" : les jetons du socle commun que tokens.css reprend par var(--…)."""
+    res = {"light": {}, "dark": {}, "mirror": {}, "more": {}, "socle": load_socle(path)}
     for d in scan(path.read_text(encoding="utf-8"), str(path)):
         if not d["prop"].startswith("--"):
             continue
@@ -314,6 +315,34 @@ def load_tokens(path: Path):
     return res
 
 
+def load_socle(tokens_path: Path):
+    """Jetons de la copie du socle (vendor/socle) : clairs dans jetons.css, sombres dans luxe-nuit.css."""
+    res = {"light": {}, "dark": {}}
+    folder = tokens_path.resolve().parent.parent / "vendor" / "socle"
+    for name, theme in (("jetons.css", "light"), ("luxe-nuit.css", "dark")):
+        path = folder / name
+        if not path.is_file():
+            continue
+        for d in scan(path.read_text(encoding="utf-8"), str(path)):
+            ats = " ".join(d["atrules"])
+            wanted = not ats if theme == "light" else "prefers-color-scheme: dark" in ats
+            if d["prop"].startswith("--") and wanted:
+                res[theme][d["prop"]] = d["value"]
+    return res
+
+
+def theme_table(tokens: dict, name: str) -> dict:
+    """Table complète d'un thème (light, dark ou more) : le socle, puis le site."""
+    socle = tokens.get("socle") or {"light": {}, "dark": {}}
+    table = {**socle["light"], **tokens["light"]}
+    if name == "dark":
+        table.update(socle["dark"])
+        table.update(tokens["dark"])
+    elif name == "more":  # thème clair + surcharges prefers-contrast: more
+        table.update(tokens.get("more", {}))
+    return table
+
+
 VAR_RE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)")
 
 
@@ -327,6 +356,8 @@ def resolve(value: str, table: dict, depth: int = 0) -> str:
 def token_color(table: dict, name: str):
     """Valeur couleur normalisée d'un jeton (None si ce n'est pas une couleur simple)."""
     v = resolve(table.get(name, ""), table).strip()
+    if v.lower().startswith("rgb"):
+        return rgb_func_to_hex(v)
     return normalize_hex(v) if re.fullmatch(r"#[0-9a-fA-F]{3,8}", v) else None
 
 
@@ -363,7 +394,7 @@ MAP = {
         "#edf3fb": "--mint", "#f0f5fc": "--mint", "#eef4fc": "--mint", "#edf2fa": "--mint", "#e9f0fb": "--mint",
         # rails et remplissages de progression (ΔE <= 1,51 du jeton --line-soft)
         "#dce7f6": "--line-soft", "#dce5f2": "--line-soft", "#e8edf8": "--line-soft",
-        "#9fb9db": "--line-strong", "#3b72b2": "--progress-fill",
+        "#9fb9db": "--line-strong",
         # aplats de marque
         "#285b9d": "--brand-fill", "#161f6e": "--deep-fill",
         # statuts (le fond « En danger maintenant ? » #fff3ee est à ΔE 1,87 de --rose ; #fff3d5 à 1,36 de --amber)
@@ -388,7 +419,7 @@ MAP = {
         "#bbc9df": "--field-line",
         "#b7c9e3": "--line-mid", "#b7cbe8": "--line-mid", "#adc7e9": "--line-mid",
         "#9cb6d9": "--line-strong", "#a4b9dc": "--line-strong", "#9fb4d3": "--line-strong",
-        "#86a9d4": "--line-ctx", "#d3c7b6": "--line-warm",
+        "#86a9d4": "--line-ctx",
         "#285b9d": "--brand", "#161f6e": "--deep", "#ffffff": "--surface",
         "#d5b1ac": "--red-line", "#edcbc4": "--rose-line", "#e8ccc8": "--rose-line", "#ecd8b1": "--amber-line",
         "#9c463d": "--red", "#a06c25": "--focus-ring",
@@ -396,24 +427,17 @@ MAP = {
         "#ad612e": "--m4-edge", "#a8443d": "--m5-edge", "#8c2e2e": "--m6-edge",
         "#ffffff55": "--on-fill-line", "#ffffff99": "--on-fill-edge",
     },
-    "shadow": {
-        "#161f6e10": "--shade-soft", "#161f6e12": "--shade-soft", "#161f6e14": "--shade-soft",
-        "#161f6e18": "--shade-soft", "#161f6e1c": "--shade-hover", "#161f6e20": "--shade-hover", "#161f6e2d": "--shade-menu",
-        "#00000033": "--shade-pop", "#00000022": "--shade-drawer", "#285b9d26": "--focus-glow",
-    },
+    "shadow": {},  # les ombres sont les jetons du socle (--lx-ombre-…), à écrire directement
     "*": {},
 }
 
 # Exceptions par sélecteur : (sélecteur, propriété, valeur d'origine, jeton ou None = ne pas toucher).
 # La valeur d'origine est une couleur normalisée ou « var(--nom) ».
 OVERRIDES = [
-    # Bandeau d'accueil : dégradé dédié (le halo n'existe que là)
+    # Bandeau d'accueil : teinte dédiée
     (r"\.welcome-hero", r"background", "#161f6e", "--hero-from"),
-    (r"\.welcome-hero", r"background", "#285b9d", "--hero-to"),
-    (r"\.welcome-hero", r"background", "#3b64ae", "--hero-glow"),
-    # Bouton principal : le bord suit l'aplat ; le survol a son propre jeton (plus clair en sombre)
+    # Aplat de marque d'un bouton principal
     (r"\.btn\.primary", r"border-color", "var(--brand)", "--brand-fill"),
-    (r"\.btn\.primary:hover", r"background", "var(--deep)", "--brand-fill-hover"),
     # Segments de progression : « fait » et « question courante » gardent --brand ; « étape courante » garde --deep
     (r"\.step-bar \.is-done", r"background", "var(--brand)", None),
     (r"\.step-bar \.is-later\.is-done", r"background", "var(--brand)", None),
@@ -436,7 +460,9 @@ OVERRIDES = [
 # Écarts VOLONTAIRES de la table : le jeton n'a pas la valeur d'origine, pour une raison d'accessibilité. Exemptés de MAX_DE
 # (--selftest les liste). (rôle, couleur d'origine) -> raison.
 INTENTIONAL = {
-    ("line", "#bbc9df"): "bord des champs relevé à 3:1 (WCAG 1.4.11) : --field-line vaut #7589b1 ; le CSS d'origine était à 1,7:1",
+    ("line", "#bbc9df"): "bord des champs relevé à 3:1 (WCAG 1.4.11) : --field-line reprend --lx-bord du socle ; le CSS d'origine était à 1,7:1",
+    ("bg", "#0c164899"): "voile à la teinte pétrole du socle, et non plus bleu nuit",
+    ("bg", "#0c1648a6"): "voile à la teinte pétrole du socle, et non plus bleu nuit",
 }
 
 # Anciens jetons dont le sens se dédouble : (nom, rôle) -> nouveau nom.  Rôle « * » = tous les rôles.
@@ -450,7 +476,7 @@ LEGACY_VARS = {
 REMOVED_TOKENS = {"--white", "--ochre"}
 
 # Jetons volontairement identiques en clair et en sombre (pas de valeur dans le bloc sombre).
-CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3", "--text-min", "--text-ui", "--text-read", "--text-sub", "--text-title"}
+CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--logo-ground", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3", "--text-min", "--text-ui", "--text-read", "--text-sub", "--text-title"}
 
 # Portées d'impression : valeurs fixes (toujours claires), exemptées de la migration.
 EXEMPT_AT = re.compile(r"@media[^{]*\bprint\b")
@@ -581,7 +607,7 @@ def migrate_text(text: str, filename: str, tokens: dict, snap: float | None = No
     decls = scan(text, filename)
     masked = mask(text)
     edits, findings = [], []
-    light = tokens["light"]
+    light = theme_table(tokens, "light")
     pools = defaultdict(set)
     for role, table in MAP.items():
         pools[role].update(table.values())
@@ -823,7 +849,7 @@ def render_report(all_findings, verbose=False, extras=None):
 
 def table_rows(all_findings, tokens):
     """Lignes (couleur d'origine, jeton, rôles, usages, sélecteurs, écritures) pour --table et --csv."""
-    light = tokens["light"]
+    light = theme_table(tokens, "light")
     rows = defaultdict(lambda: {"n": 0, "where": set(), "roles": set(), "raw": set()})
 
     def put(orig, tok, role, where, raw):
@@ -904,7 +930,12 @@ def check_tokens(tokens_path: Path):
         elif t["more"][name].startswith("#") and token_color(t["more"], name) is None:
             problems.append(f"{name} : valeur prefers-contrast: more invalide ({t['more'][name]})")
     for name in sorted(light):
-        if name not in dark and name not in CONSTANT_TOKENS:
+        value = light[name].strip()
+        for ref in VAR_RE.findall(value):
+            if ref not in light and ref not in t["socle"]["light"]:
+                problems.append(f"{name} : reprend {ref}, absent de tokens.css et du socle")
+        # Une valeur prise au socle (var) a sa valeur sombre dans le socle.
+        if name not in dark and name not in CONSTANT_TOKENS and not value.startswith("var("):
             problems.append(f"{name} : sans valeur sombre (identique en sombre ? l'ajouter alors à CONSTANT_TOKENS dans migrate.py)")
     for name in sorted(light):
         v = light[name].strip()
@@ -974,7 +1005,7 @@ def sync_mirror(tokens_path: Path, write: bool = True):
 
 def selftest(tokens: dict, tokens_path: Path | None = None) -> int:
     """Contrôle la table : jetons existants, valeur claire à ΔE <= MAX_DE de chaque couleur d'origine, tokens.css cohérent."""
-    light, bad, rows = tokens["light"], 0, []
+    light, bad, rows, socle = theme_table(tokens, "light"), 0, [], 0
     entries = [(role, c, t) for role, tab in MAP.items() for c, t in tab.items()]
     entries += [("exception", orig, t) for _, _, orig, t in OVERRIDES if orig.startswith("#") and t]
     for role, c, t in entries:
@@ -982,6 +1013,9 @@ def selftest(tokens: dict, tokens_path: Path | None = None) -> int:
         if v is None:
             print(f"ERREUR  {role:9} {c} -> {t} : jeton absent de tokens.css (ou pas une couleur)")
             bad += 1
+            continue
+        if tokens["light"].get(t, "").strip().startswith("var("):
+            socle += 1  # la teinte vient du socle : elle remplace volontairement la couleur d'origine
             continue
         de = delta_e(c, v)
         if (role, c) in INTENTIONAL:
@@ -1004,7 +1038,7 @@ def selftest(tokens: dict, tokens_path: Path | None = None) -> int:
             print("ERREUR  tokens.css :", p)
             bad += 1
     worst = max(rows)[0] if rows else 0.0
-    print(f"selftest : {len(rows)} correspondances (+ {len(INTENTIONAL)} écart volontaire), ΔE2000 max = {worst:.2f} (limite {MAX_DE}), {len(light)} jetons clairs, "
+    print(f"selftest : {len(rows)} correspondances (+ {len(INTENTIONAL)} écart volontaire, {socle} reprises du socle), ΔE2000 max = {worst:.2f} (limite {MAX_DE}), {len(tokens['light'])} jetons clairs, "
           f"{len(tokens['dark'])} sombres, {len(tokens['more'])} en contraste renforcé, {bad} erreur(s)")
     return 2 if bad else 0
 
@@ -1074,7 +1108,7 @@ def main(argv=None) -> int:
         return selftest(tokens, tokens_path)
     if args.meta:
         p = Path(args.meta)
-        dark = token_color(tokens["dark"], "--paper") or "#0e1424"
+        dark = token_color(theme_table(tokens, "dark"), "--paper") or "#0f1f23"
         new, added = ensure_meta(read_file(p), dark)
         if added and not args.dry_run:
             write_file(p, new)

@@ -27,7 +27,7 @@
       .choice-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-        gap: 10px;
+        gap: 12px;
       }
       .choice {
         position: relative;
@@ -44,45 +44,11 @@
         opacity: 0;
         cursor: pointer;
       }
-      .choice-body {
-        display: flex;
-        align-items: center;
-        gap: 13px;
+      /* La réponse est une pièce .lx-choix du socle, avec son clou de laiton ; le site garde sa taille de lecture. */
+      :is(#lx, .luxe) .choice-body {
         height: 100%;
         min-height: 56px;
-        padding: 12px 16px;
-        border: 1.5px solid var(--line);
-        border-radius: 14px;
-        background: var(--surface-raised);
-        box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);  /* une option est une pièce posée : on la prend */
-        color: var(--ink);
         font-size: var(--text-read);
-        font-weight: 560;
-        line-height: 1.3;
-        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-      }
-      .choice-mark {
-        position: relative;
-        flex: none;
-        box-sizing: border-box;
-        width: 22px;
-        height: 22px;
-        border: 2px solid var(--field-line);
-        border-radius: 50%;
-        background: var(--surface);
-        transition: border-color 0.15s ease, background-color 0.15s ease;
-      }
-      .choice-mark::after {
-        content: "";
-        position: absolute;
-        left: 6px;
-        top: 2px;
-        width: 5px;
-        height: 10px;
-        border: solid var(--on-fill);
-        border-width: 0 2.5px 2.5px 0;
-        transform: rotate(45deg) scale(0);
-        transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); /* la coche apparaît avec un léger rebond */
       }
       .choice-text {
         display: block;
@@ -96,29 +62,15 @@
         font-size: var(--text-read);
         font-weight: 450;
       }
-      @media (hover: hover) {
-        .choice:hover > input:not(:checked) + .choice-body {
-          border-color: var(--brand);
-          background: var(--mint);
-        }
+      .choice > input:checked + .choice-body .choice-hint {
+        color: inherit;
       }
-      /* Choisie, l'option est enfoncée : plus d'ombre portée, une ombre intérieure en haut. */
-      .choice > input:checked + .choice-body {
-        border-color: var(--brand);
-        background: var(--mint);
-        box-shadow: inset 0 0 0 1px var(--brand), inset 0 2px 5px var(--shade-contact);
-        color: var(--deep);
-      }
-      .choice > input:checked + .choice-body .choice-mark {
-        border-color: var(--brand);
-        background: var(--brand-fill);
-      }
-      .choice > input:checked + .choice-body .choice-mark::after {
-        transform: rotate(45deg) scale(1);
-      }
-      .choice > input:focus-visible + .choice-body {
+      :is(#lx, .luxe) .choice > input:focus-visible + .choice-body {
         outline: 3px solid var(--focus-ring);
         outline-offset: -3px; /* dans la carte : un volet qui rogne ses bords (::details-content) ne coupe pas l'anneau */
+      }
+      :is(#lx, .luxe) .choice > input:checked:focus-visible + .choice-body {
+        outline-color: var(--lx-laiton-clair);
       }
       .choice-set .choice-legend {
         margin: 0 0 9px;
@@ -134,6 +86,7 @@
         border: 0;
         border-radius: 0;
         background: transparent;
+        box-shadow: none !important;
       }
       .choice-fold > summary {
         display: grid;
@@ -141,9 +94,9 @@
         align-items: center;
         gap: 2px 12px;
         padding: 12px 16px;
-        border: 1.5px solid var(--line-strong); /* un rappel discret : le contenu qui suit reste la chose principale de l'écran */
-        border-radius: 14px;
-        background: var(--surface);
+        border-radius: var(--lx-rayon-choix);
+        background: var(--lx-fond-choix);
+        box-shadow: var(--lx-ombre-choix); /* un rappel discret : le contenu qui suit reste la chose principale de l'écran */
         font-size: var(--text-read);
         font-weight: 560;
       }
@@ -176,9 +129,9 @@
         grid-row: 2;
         white-space: nowrap;
         padding: 5px 13px;
-        border: 1px solid var(--line-strong);
-        border-radius: 999px;
-        background: var(--mint);
+        border-radius: var(--lx-rayon-petit);
+        background: var(--lx-fond-ivoire);
+        box-shadow: var(--lx-ombre-onglet);
         color: var(--brand);
         font-size: var(--text-min);
         font-weight: 650;
@@ -229,42 +182,32 @@
         display: flex;
         flex-wrap: wrap;
       }
-      .is-segmented .choice-body {
+      :is(#lx, .luxe) .is-segmented .choice-body {
         min-height: 48px;
         padding: 10px 20px;
-        border-color: var(--field-line); /* sans cercle, le contour est le seul repère du choix : 3:1 */
-        border-radius: 12px;
+        border: 1px solid var(--field-line); /* sans clou, le contour est le seul repère du choix : 3:1 */
         font-size: var(--text-ui);
       }
-      .is-segmented .choice-mark {
+      :is(#lx, .luxe) .is-segmented .choice-mark {
         display: none;
       }
-      @media (prefers-reduced-motion: reduce) {
-        .choice-body,
-        .choice-mark,
-        .choice-mark::after {
-          transition: none;
-        }
-      }
       @media (forced-colors: active) {
-        .choice-body {
-          border-color: ButtonText;
+        :is(#lx, .luxe) .choice-body {
+          border: 1px solid ButtonText;
         }
         /* Le choix fait se lit à la bordure épaisse : un contour (outline) cacherait l'anneau de focus. */
-        .choice > input:checked + .choice-body {
-          border-color: Highlight;
-          border-width: 3px;
+        :is(#lx, .luxe) .choice > input:checked + .choice-body {
+          border: 3px solid Highlight;
         }
-        .choice-mark {
-          border-color: ButtonText;
+        :is(#lx, .luxe) .choice-mark {
+          border: 2px solid ButtonText;
         }
-        .choice > input:checked + .choice-body .choice-mark {
+        :is(#lx, .luxe) .choice > input:checked + .choice-body .choice-mark {
           background: Highlight;
           border-color: Highlight;
         }
-        .pill[aria-pressed="true"] {
-          border-width: 3px;
-          border-color: Highlight;
+        :is(#lx, .luxe) .pill[aria-pressed="true"] {
+          border: 3px solid Highlight;
         }
         #navigation a[aria-current="page"] {
           text-decoration: underline;
@@ -294,7 +237,8 @@
         margin: 0;
         border: 1.5px solid var(--field-line);
         border-radius: 999px;
-        background: var(--mint);
+        background: var(--lx-fond-piste);
+        box-shadow: var(--lx-ombre-piste);
         cursor: pointer;
         transition: background-color 0.2s ease, border-color 0.2s ease;
       }
@@ -306,16 +250,17 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background: var(--on-fill);
-        box-shadow: 0 1px 3px var(--shade-pop);
+        background: var(--feuille);
+        box-shadow: var(--lx-ombre-clou-choisi);
         transform: translate(0, -50%);
         transition: transform 0.2s ease;
       }
       .checkbox input[type="checkbox"]:checked {
         border-color: var(--brand);
-        background: var(--brand-fill);
+        background: var(--lx-fond-plein);
       }
       .checkbox input[type="checkbox"]:checked::after {
+        background: var(--lx-fond-clou-choisi);
         transform: translate(18px, -50%);
       }
       .checkbox input[type="checkbox"]:focus-visible {
@@ -340,7 +285,7 @@
         }
       }
 
-      /* ---- Champs de saisie : le texte s'agrandit avec ce qu'on écrit (si le navigateur sait), focus net ---- */
+      /* ---- Champs de saisie (.lx-champ) : le texte s'agrandit avec ce qu'on écrit (si le navigateur sait) ---- */
       textarea {
         field-sizing: content;
         max-height: min(70dvh, 38rem);
@@ -352,13 +297,6 @@
         caret-color: var(--brand);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
-      input[type="text"]:focus-visible,
-      input[type="date"]:focus-visible,
-      textarea:focus-visible {
-        border-color: var(--brand);
-        box-shadow: 0 0 0 3px var(--focus-glow);
-      }
-
       /* ---- Icônes : tracés SVG en ligne, couleur du texte, nets à toute taille (ni fichier, ni police, ni caractère qui change selon l'appareil) ---- */
       .icon {
         flex: none;
@@ -404,23 +342,12 @@
       }
       @media (prefers-reduced-motion: no-preference) {
         /* Retours au toucher et au survol. */
-        .btn,
-        .pill,
-        .scale-card,
-        .scale-option,
         .step-link,
-        .help-button,
-        .menu-toggle,
         #navigation a,
-        summary {
+        summary:not(.lx-touche) {
           transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.18s ease, transform 0.12s ease;
         }
         @media (hover: hover) {
-          .btn:hover:not(:disabled),
-          .pill:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: var(--elev-2);
-          }
           /* Les pastilles de niveau et de volet gardent leur fond ; le fond survolé suit l'arrondi du volet. */
           details:not(.change-level):not(.mobile-step-picker):not(.choice-fold) > summary:hover {
             border-radius: 10px;
@@ -429,11 +356,6 @@
           details[open]:not(.change-level):not(.mobile-step-picker):not(.choice-fold) > summary:hover {
             border-radius: 10px 10px 0 0;
           }
-        }
-        .btn:active:not(:disabled),
-        .pill:active:not(:disabled) {
-          transform: scale(0.985);
-          box-shadow: none;
         }
         /* Le chevron des volets pivote ; le menu se transforme en croix. */
         summary:after {
@@ -564,7 +486,7 @@
         /* La pièce qu'on vient de choisir (marquée just-chosen après le choix) : la coche ou le bouton s'enfonce et revient
            avec un léger rebond, une seule fois. */
         .choice-body.just-chosen .choice-mark {
-          animation: mark-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+          animation: mark-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .pill.just-chosen,
         .option-card.just-chosen {
@@ -579,11 +501,6 @@
           from {
             transform: scale(0.97);
           }
-        }
-        /* Cartes de niveau : à l'appui, la carte s'enfonce (le survol la soulève déjà). */
-        .scale-card:active {
-          transform: translateY(0) scale(0.985);
-          box-shadow: inset 0 1px 0 var(--rim), var(--elev-1);
         }
         /* Schémas : à l'ouverture du volet, le schéma se dévoile de haut en bas, dans le sens de la lecture ;
            celui des six étapes apparaît étape par étape. */
@@ -658,7 +575,7 @@
               box-shadow: 0 0 0 transparent;
             }
             to {
-              box-shadow: var(--elev-2);
+              box-shadow: var(--lx-sol-carte);
             }
           }
         }
@@ -704,6 +621,6 @@
       }
 
       /* ---- « Quitter cette page » : le bouton de sécurité se repère d'un coup d'œil (contour franc, sans fond de couleur) ---- */
-      .btn[data-action="quick-exit"] {
+      :is(#lx, .luxe) .btn[data-action="quick-exit"] {
         border: 2px solid var(--brand);
       }

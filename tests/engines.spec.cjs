@@ -52,7 +52,7 @@ async function exercise({ browser, name, label, width, height, url }) {
     await page.goto(`${url}#accueil`);
     await page.locator("#accueil").waitFor({ state: "visible" });
     const home = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, animation: getComputedStyle(document.querySelector("#accueil")).animationName }));
-    if (home.background !== (scheme === "dark" ? "rgb(14, 20, 36)" : "rgb(242, 245, 250)")) problems.push(`${label}: the ${scheme} theme is not applied (${home.background})`);
+    if (home.background !== (scheme === "dark" ? "rgb(15, 31, 35)" : "rgb(246, 243, 236)")) problems.push(`${label}: the ${scheme} theme is not applied (${home.background})`);
     if (home.animation !== "page-in") problems.push(`${label}: pages should fade in (${home.animation})`);
     await page.goto(`${url}#securite`);
     await page.locator("#securite").waitFor({ state: "visible" });
@@ -98,7 +98,7 @@ async function exercise({ browser, name, label, width, height, url }) {
     // faces that match; WebKit lets an unused face fall back to "unloaded", so the status alone proves nothing.
     step = "heading font";
     const font = await page.evaluate(() =>
-      document.fonts.load('700 1em "Barlow Condensed"').then(
+      document.fonts.load('600 1em "Jost Variable"').then(
         (faces) => ({ count: faces.length, statuses: faces.map((face) => face.status).join(",") }),
         (error) => ({ count: 0, statuses: `error: ${error && error.message}` }),
       ),

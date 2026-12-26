@@ -69,12 +69,12 @@ const choose = async (target, selector, value) => {
       external.push(r.url());
   });
   await page.goto(url);
-  assert.equal(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((font) => font.family === "Barlow Condensed" && font.status === "loaded"); }), true);
+  assert.equal(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((font) => font.family === "Jost Variable" && font.status === "loaded"); }), true);
   assert.match(await page.locator('link[rel="icon"]').getAttribute('href'), /^data:image\/jpeg;base64,/, "the icon is embedded");
   assert.equal(await page.locator('.footer-logo').getAttribute('href'), 'https://trimobe.org/');
   assert.equal(await page.locator('.footer-logo img').evaluate((img) => img.complete && img.naturalWidth > 0), true);
   // The theme under test is really applied: the page background is the token of that theme.
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), scheme === "dark" ? "rgb(14, 20, 36)" : "rgb(242, 245, 250)", `the ${scheme} theme is applied`);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), scheme === "dark" ? "rgb(15, 31, 35)" : "rgb(246, 243, 236)", `the ${scheme} theme is applied`);
   assert.match(await page.locator('.footer-credit').innerText(), /Dr FENOHASINA T\.J\. Felicien.*Psychiatre.*Analyste de donnée.*Développeur d'application web/);
   const visible = async (s) => {
     await page.locator(s).waitFor({ state: "visible", timeout: ms(5000) });

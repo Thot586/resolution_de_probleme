@@ -7,8 +7,8 @@
               qu’elles peuvent signifier et où demander de l’aide.
             </p>
           </div>
-          <p class="violence-urgent"><strong>En danger maintenant ?</strong> <a href="#securite">Trouver de l’aide tout de suite, sans lire la suite →</a> <span id="violence-quit" hidden><button type="button" class="text-button" data-action="quick-exit">Quitter cette page ↗</button> <small>Remplace la page par Wikipédia ; n’efface pas l’historique.</small></span></p>
-          <div class="section-gap violence-choice primary-ask">
+          <p class="violence-urgent lx-creux lx-creux--garde"><strong>En danger maintenant ?</strong> <a href="#securite">Trouver de l’aide tout de suite, sans lire la suite →</a> <span id="violence-quit" hidden><button type="button" class="text-button" data-action="quick-exit">Quitter cette page ↗</button> <small>Remplace la page par Wikipédia ; n’efface pas l’historique.</small></span></p>
+          <div class="section-gap violence-choice primary-ask lx-creux">
             <span class="label" id="violence-context-label">Avec qui se passe la situation ?</span>
             <p class="hint" id="violence-origin-note" hidden></p>
             <choice-group id="violence-context" name="violence-context" fold summary-label="Relation choisie :" placeholder="Choisir une relation" aria-labelledby="violence-context-label" aria-describedby="violence-choice-help violence-origin-note violence-context-note"></choice-group>
@@ -17,7 +17,7 @@
           <p class="hint" id="violence-context-note"></p>
           <p class="source-note" id="violence-credit" hidden></p>
           <p class="hint violence-threshold">Dès qu’un fait m’inquiète, je peux chercher conseil. <span id="violence-threshold-red">Je n’ai pas à attendre une répétition ou une « case rouge » pour demander de l’aide.</span></p>
-          <div id="violence-empty" class="card padded violence-empty" role="status">Je choisis une relation ci-dessus pour voir les situations qui lui correspondent.</div>
+          <div id="violence-empty" class="card padded violence-empty lx-carte" role="status">Je choisis une relation ci-dessus pour voir les situations qui lui correspondent.</div>
           <div class="meter-layout section-gap" id="violence-meter-layout" hidden>
             <div>
               <div
@@ -30,18 +30,18 @@
               </p>
             </div>
             <article
-              class="card meter-detail"
+              class="card meter-detail lx-carte"
               id="meter-detail"
               aria-live="polite"
             ></article>
           </div>
-          <article class="card violence-list section-gap" id="violence-list" aria-labelledby="violence-list-title" hidden></article>
+          <article class="card violence-list section-gap lx-carte" id="violence-list" aria-labelledby="violence-list-title" hidden></article>
           <a id="violence-return" href="#outil" class="text-button section-gap" hidden>← Revenir à mon problème</a>
-          <div class="notice red section-gap" id="violence-notice-list" hidden>
+          <div class="notice red section-gap lx-creux lx-creux--garde" id="violence-notice-list" hidden>
             <strong>Je n’ai pas à porter cela seul.</strong>
             <a href="#securite">Trouver du soutien en sécurité →</a>
           </div>
-          <div class="notice red section-gap" id="violence-notice-graded">
+          <div class="notice red section-gap lx-creux lx-creux--garde" id="violence-notice-graded">
             <strong
               >La violence n’est pas un problème à résoudre à deux à tout
               prix.</strong

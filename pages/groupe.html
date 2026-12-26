@@ -6,7 +6,7 @@
             <p class="hint">Ce guide ne crée pas de sondage et n’analyse pas les réponses : il m’aide à préparer les décisions avec le groupe.</p>
             <p class="hint glossary-instruction">Un terme souligné ? Je peux le toucher pour voir sa définition et un exemple.</p>
           </div>
-          <div class="notice group-principle">
+          <div class="notice group-principle lx-creux">
             <strong>Avant d’enquêter :</strong> le groupe doit pouvoir influencer une décision réelle. Je clarifie qui décide, ce qui peut changer et quand les personnes sauront ce qui a été retenu ou écarté, avec les raisons.
           </div>
           <details class="group-overview">
@@ -17,8 +17,8 @@
                   <title id="group-map-title">Comprendre, décider, essayer et revoir avec le groupe</title>
                   <desc id="group-map-desc">Trois blocs se suivent. Comprendre regroupe la préparation, l'écoute et l'analyse. Décider regroupe le retour au groupe et le choix. Essayer et revoir regroupe le test, le suivi et un retour possible à l'écoute.</desc>
                   <!-- Chaque bloc porte ses propres étapes ; les flèches montrent que la démarche peut être reprise. -->
-                  <g fill="#fff" stroke="#b9cbe5" stroke-width="2"><rect x="6" y="8" width="308" height="80" rx="15"/><rect x="6" y="122" width="308" height="80" rx="15"/><rect x="6" y="236" width="308" height="80" rx="15"/></g>
-                  <g font-family="Arial, sans-serif" fill="#202b50" text-anchor="middle">
+                  <g fill="#fff" stroke="#6f7d79" stroke-width="2"><rect x="6" y="8" width="308" height="80" rx="15"/><rect x="6" y="122" width="308" height="80" rx="15"/><rect x="6" y="236" width="308" height="80" rx="15"/></g>
+                  <g font-family="Arial, sans-serif" fill="#16282b" text-anchor="middle">
                     <text x="160" y="42" font-size="22" font-weight="700">1. Comprendre</text>
                     <text x="160" y="72" font-size="20">Préparer · écouter · analyser</text>
                     <text x="160" y="156" font-size="22" font-weight="700">2. Décider ensemble</text>
@@ -26,26 +26,26 @@
                     <text x="160" y="270" font-size="22" font-weight="700">3. Essayer et revoir</text>
                     <text x="160" y="300" font-size="20">Tester · suivre · ajuster</text>
                   </g>
-                  <g stroke="#285b9d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 92v24m-6-7 6 7 6-7"/><path d="M160 206v24m-6-7 6 7 6-7"/></g>
+                  <g stroke="#0d5a5f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M160 92v24m-6-7 6 7 6-7"/><path d="M160 206v24m-6-7 6 7 6-7"/></g>
                 </svg>
                 <figcaption>Le groupe peut revenir à l’écoute si les constats ou l’essai montrent qu’il manque une information.</figcaption>
-              <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
+              <button type="button" class="btn small figure-save no-print lx-touche lx-touche--petite" data-save-figure>Enregistrer l’image</button>
               </figure>
             </div>
           </details>
           <div class="group-layout">
-            <aside class="group-rail" aria-label="Choisir une étape du parcours collectif">
+            <aside class="group-rail lx-creux" aria-label="Choisir une étape du parcours collectif">
               <span class="label" id="group-stage-label">Aller à une étape</span>
               <choice-group id="group-stage-select" name="group-stage" fold summary-label="Étape :" aria-labelledby="group-stage-label"></choice-group>
               <p class="hint">Un <button class="glossary-button" type="button" data-term="survey">sondage</button> n’est qu’une option. Pour un petit groupe, une discussion peut suffire.</p>
               <a class="text-button" href="#soutenir">Pour aider une seule personne ↗</a>
             </aside>
-            <article class="card group-step-card" aria-labelledby="group-step-title">
-              <div class="step-topline"><span class="tag" id="group-progress-label"></span><div class="progress" id="group-progress" role="progressbar" aria-label="Position dans le parcours collectif" aria-valuemin="1" aria-valuemax="7"></div></div>
+            <article class="card group-step-card lx-carte" aria-labelledby="group-step-title">
+              <div class="step-topline"><span class="tag lx-plaque" id="group-progress-label"></span><div class="progress lx-piste" id="group-progress" role="progressbar" aria-label="Position dans le parcours collectif" aria-valuemin="1" aria-valuemax="7"></div></div>
               <h2 id="group-step-title" tabindex="-1"></h2>
               <p class="step-lead" id="group-step-intro"></p>
               <div id="group-guidance" class="group-guidance"></div>
-              <div id="group-method-box" class="group-method-box" hidden>
+              <div id="group-method-box" class="group-method-box lx-creux" hidden>
                 <span class="label" id="group-method-label">Comment écouter le groupe ?</span>
                 <choice-group id="group-method" name="group-method" variant="segmented" value="conversation" aria-labelledby="group-method-label">
                   <option value="conversation">Discussion de groupe</option>
@@ -63,13 +63,13 @@
                         <title id="group-listen-title">Choisir une manière d’écouter un groupe</title>
                         <desc id="group-listen-desc">Si aucune décision réelle ne peut être influencée, clarifier qui décide avant d'enquêter. Si une décision est ouverte, regarder d'abord les informations disponibles : les examiner et les vérifier avec les personnes peut suffire. Sinon, choisir une discussion ou des entretiens volontaires selon la liberté de parole et l'accès à la méthode proposée. Un sondage court peut compléter l'écoute si une même question concerne beaucoup de personnes. Les choix sont aussi décrits en texte après le dessin.</desc>
                         <!-- Les branches sans flèche sortante sont des issues possibles ; seule la branche qui appelle une autre question continue. -->
-                        <g fill="#edf3fb" stroke="#285b9d" stroke-width="2">
+                        <g fill="#f1eadb" stroke="#0d5a5f" stroke-width="2">
                           <rect x="6" y="8" width="308" height="80" rx="14"/>
                           <rect x="6" y="248" width="308" height="80" rx="14"/>
                           <rect x="6" y="538" width="308" height="80" rx="14"/>
                           <rect x="6" y="778" width="308" height="80" rx="14"/>
                         </g>
-                        <g fill="#ffffff" stroke="#285b9d" stroke-width="2">
+                        <g fill="#ffffff" stroke="#0d5a5f" stroke-width="2">
                           <rect x="6" y="116" width="150" height="98" rx="12"/>
                           <rect x="164" y="116" width="150" height="98" rx="12"/>
                           <rect x="6" y="356" width="150" height="148" rx="12"/>
@@ -79,7 +79,7 @@
                           <rect x="6" y="886" width="150" height="123" rx="12"/>
                           <rect x="164" y="886" width="150" height="123" rx="12"/>
                         </g>
-                        <g fill="none" stroke="#285b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <g fill="none" stroke="#0d5a5f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M160 88v12H82v12m-5-5 5 5 5-5M160 100h78v12m-5-5 5 5 5-5"/>
                           <path d="M238 214v18h-78v12m-5-5 5 5 5-5"/>
                           <path d="M160 328v12H82v12m-5-5 5 5 5-5M160 340h78v12m-5-5 5 5 5-5"/>
@@ -88,7 +88,7 @@
                           <path d="M82 744v18h78v12m-5-5 5 5 5-5M238 744v18h-78"/>
                           <path d="M160 858v12H82v12m-5-5 5 5 5-5M160 870h78v12m-5-5 5 5 5-5"/>
                         </g>
-                        <g fill="#202b50" font-family="system-ui, sans-serif" text-anchor="middle">
+                        <g fill="#16282b" font-family="system-ui, sans-serif" text-anchor="middle">
                           <g font-size="20" font-weight="700">
                             <text x="160" y="39">Une décision réelle</text> <text x="160" y="64">peut-elle être influencée ?</text>
                             <text x="160" y="279">Des informations</text> <text x="160" y="304">existent-elles déjà ?</text>
@@ -116,10 +116,10 @@
                             <text x="238" y="942">Pas de</text> <text x="238" y="967">sondage</text> <text x="238" y="992">requis</text>
                           </g>
                         </g>
-                        <text x="160" y="1047" fill="#202b50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">Puis restituer et suivre la</text> <text x="160" y="1072" fill="#202b50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">décision.</text>
+                        <text x="160" y="1047" fill="#16282b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">Puis restituer et suivre la</text> <text x="160" y="1072" fill="#16282b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20">décision.</text>
                       </svg>
                       <figcaption>Je reprends le choix si une décision devient possible ou si les informations existantes laissent des questions ouvertes. Je vérifie que la langue, l’horaire et le format permettent de participer. Un sondage ne garantit pas que les réponses reflètent tout le groupe. Si écouter le groupe risque d’exposer des personnes à des représailles, je cherche d’abord un soutien adapté. Je ne lance pas d’enquête qui les expose.</figcaption>
-                    <button type="button" class="btn small figure-save no-print" data-save-figure>Enregistrer l’image</button>
+                    <button type="button" class="btn small figure-save no-print lx-touche lx-touche--petite" data-save-figure>Enregistrer l’image</button>
                     </figure>
                     <details class="diagram-text-fold">
                       <summary>Lire en texte</summary>
@@ -140,13 +140,13 @@
                 <label class="label" for="group-note" id="group-note-label">Ma note pour cette étape</label>
                 <p class="hint" id="group-note-prompt"></p>
                 <div class="example" style="margin-bottom:12px"><small>Exemple fictif</small><p id="group-note-example"></p></div>
-                <textarea id="group-note" maxlength="1200" aria-describedby="group-note-prompt group-note-privacy"></textarea>
+                <textarea class="lx-champ" id="group-note" maxlength="1200" aria-describedby="group-note-prompt group-note-privacy"></textarea>
                 <p class="hint" id="group-note-privacy">Je note le plan, pas les réponses individuelles ni les noms des participants.</p>
               </div>
               <p class="source-note" id="group-step-source"></p>
               <div class="footer-actions">
-                <button class="btn" id="group-back" type="button">← Étape précédente</button>
-                <button class="btn primary" id="group-next" type="button">Étape suivante →</button>
+                <button class="btn lx-touche" id="group-back" type="button">← Étape précédente</button>
+                <button class="btn primary lx-touche lx-touche--pleine" id="group-next" type="button">Étape suivante →</button>
               </div>
             </article>
           </div>
@@ -155,13 +155,13 @@
             <div class="details-body">
               <div id="group-plan-content" aria-live="polite"></div>
               <div class="button-row section-gap">
-                <button class="btn small" id="group-download" type="button">Télécharger mon plan</button>
-                <button class="btn small danger" id="group-clear" type="button">Effacer mes notes</button>
+                <button class="btn small lx-touche lx-touche--petite" id="group-download" type="button">Télécharger mon plan</button>
+                <button class="btn small danger lx-touche lx-touche--petite" id="group-clear" type="button">Effacer mes notes</button>
               </div>
               <p class="hint">Les notes restent dans cette page tant qu’elle est ouverte. Le fichier téléchargé contient ce que j’ai écrit.</p>
             </div>
           </details>
-          <div class="notice amber section-gap">
+          <div class="notice amber section-gap lx-creux">
             <strong>Si le groupe subit des violences ou des représailles :</strong> je ne lance pas une confrontation collective. Je cherche une aide adaptée et sûre. <a href="#securite">Voir les repères de sécurité</a>.
           </div>
           <p class="source-note">Ce parcours s’appuie sur des méthodes publiées pour évaluer et améliorer une action, et sur des guides pour faire participer les personnes concernées. Des études sur certaines actions participatives en santé publique montrent des bénéfices, sans prouver qu’un enchaînement unique serait le meilleur pour tous les groupes. Ce parcours n’a pas été évalué en tant que tel. <a href="#ref-22">[22]</a> <a href="#ref-23">[23]</a> <a href="#ref-25">[25]</a> <a href="#ref-26">[26]</a> <a href="#ref-48">[48]</a> <a href="#ref-49">[49]</a></p>

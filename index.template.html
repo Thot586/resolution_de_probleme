@@ -8,16 +8,16 @@
       content="Un outil pédagogique pour résoudre un problème ou soutenir une personne ou un groupe : clarifier, choisir une action, l’essayer et faire le point."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1424" />
-    <meta name="theme-color" content="#161f6e" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1f23" />
+    <meta name="theme-color" content="#f6f3ec" />
     <link rel="icon" type="image/jpeg" href="__FAVICON_DATA_URI__" />
     <meta name="referrer" content="no-referrer" />
     <title>Pas à pas - Résoudre un problème</title>
     <!-- STYLES -->
 
   </head>
-  <body>
-    <a class="skip" href="#main">Aller au contenu</a>
+  <body class="luxe">
+    <a class="skip lx-touche lx-touche--petite" href="#main">Aller au contenu</a>
     <header>
       <div class="navbar">
         <a class="brand" href="#accueil" aria-label="Pas à pas, accueil"
@@ -36,7 +36,7 @@
           >Pas à pas</a
         >
         <button
-          class="menu-toggle"
+          class="menu-toggle lx-touche lx-touche--petite"
           type="button"
           aria-expanded="false"
           aria-label="Ouvrir le menu"
@@ -54,7 +54,7 @@
           ><a href="#groupe" data-page="groupe">Aider un groupe</a>
         </nav>
         <a
-          class="help-button"
+          class="help-button lx-touche lx-touche--petite"
           href="#securite"
           style="text-decoration: none; color: var(--red)"
           >Besoin d’aide ?</a
@@ -87,7 +87,7 @@
       >
       <!-- PAGES -->
     </main>
-    <footer>
+    <footer class="lx-bande lx-bande--bas lx-pied">
       <div class="footer-identity">
         <a class="footer-logo" href="https://trimobe.org/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Trimobe.org">
           <img src="__LOGO_DATA_URI__" alt="Logo de Trimobe.org" width="88" height="88" decoding="async" />
@@ -102,32 +102,32 @@
       </nav>
       <fieldset class="theme-choice">
         <legend>Thème</legend>
-        <span class="theme-options">
-          <label><input type="radio" name="theme" value="auto" checked /><span>Automatique</span></label>
-          <label><input type="radio" name="theme" value="light" /><span>Clair</span></label>
-          <label><input type="radio" name="theme" value="dark" /><span>Sombre</span></label>
+        <span class="theme-options lx-plateau">
+          <label><input type="radio" name="theme" value="auto" checked /><span class="lx-onglet">Automatique</span></label>
+          <label><input type="radio" name="theme" value="light" /><span class="lx-onglet">Clair</span></label>
+          <label><input type="radio" name="theme" value="dark" /><span class="lx-onglet">Sombre</span></label>
         </span>
       </fieldset>
       <p class="footer-credit">Développé par <strong>Dr FENOHASINA T.J. Felicien</strong> · Psychiatre · Analyste de donnée · Développeur d'application web</p>
     </footer>
     <div id="print-document" aria-hidden="true"></div>
-    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    <div id="tooltip" class="tooltip lx-bande" role="tooltip" hidden></div>
     <dialog id="term-dialog" class="term-dialog" aria-labelledby="term-title" aria-describedby="term-brief">
-      <div class="term-dialog-head"><span class="tag">Glossaire</span><button class="btn small" id="term-close" type="button">Fermer<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" /></svg></button></div>
+      <div class="term-dialog-head"><span class="tag">Glossaire</span><button class="btn small lx-touche lx-touche--petite" id="term-close" type="button">Fermer<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" /></svg></button></div>
       <h2 id="term-title"></h2>
       <p id="term-brief" class="term-brief"></p>
       <p id="term-detail"></p>
-      <div class="term-example"><strong>Exemple concret</strong><p id="term-example"></p></div>
+      <div class="term-example lx-creux"><strong>Exemple concret</strong><p id="term-example"></p></div>
       <a id="term-source" class="text-button" href="#bibliographie">Voir une source utilisée dans ce document ↗</a>
     </dialog>
-    <div class="toast" id="toast" aria-hidden="true" hidden></div>
+    <div class="toast lx-bande" id="toast" aria-hidden="true" hidden></div>
     <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
       <h2 id="dialog-title"></h2>
       <p id="dialog-description"></p>
       <div class="button-row">
-        <button class="btn primary" id="dialog-confirm">Confirmer</button
-        ><button class="btn" id="dialog-cancel">Annuler</button>
+        <button class="btn primary lx-touche lx-touche--pleine" id="dialog-confirm">Confirmer</button
+        ><button class="btn lx-touche" id="dialog-cancel">Annuler</button>
       </div>
     </dialog>
     <!-- SCRIPT -->

@@ -168,7 +168,7 @@
         document.querySelector("#group-progress-label").textContent = `${groupIndex + 1} / ${groupStages.length} · ${stage.short}`;
         const progress = document.querySelector("#group-progress");
         progress.setAttribute("aria-valuenow", String(groupIndex + 1));
-        progress.innerHTML = `<span style="width:${((groupIndex + 1) / groupStages.length) * 100}%"></span>`;
+        progress.innerHTML = `<span class="lx-plein" style="width:${((groupIndex + 1) / groupStages.length) * 100}%"></span>`;
         const title = document.querySelector("#group-step-title");
         title.textContent = stage.title;
         document.querySelector("#group-step-intro").innerHTML = linkGlossary(stage.intro);
