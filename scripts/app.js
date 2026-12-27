@@ -340,7 +340,7 @@
             const reviewNotice = state.reviewScale ? `<div class="notice amber section-gap lx-creux" role="status"><strong>J’ai changé de niveau.</strong>Mes réponses sont restées. Je les relirai pour vérifier qu’elles correspondent encore à cette situation.</div>` : "";
             const reviewContext = state.reviewContext ? '<div class="notice amber section-gap lx-creux" id="context-review" role="status"><strong>Je vérifie mon contexte.</strong>Mes réponses sont restées. Le contexte ou ses exemples ont changé ; je relis ce que j’ai écrit avant de continuer.</div>' : "";
             const safetyLink = state.scale === "personal" && state.context === "health" ? ' <a href="#securite">Voir les possibilités d’aide →</a>' : (state.scale === "personal" && state.context === "boundaries") || state.scale === "shared" || (state.scale === "organization" && state.context === "conditions") ? ` <a href="${violenceRouteForContext()}">${violenceRouteForContext() === "#violences" ? "Choisir des repères de violence" : "Voir les repères pour cette relation"} →</a>` : "";
-            body = `<details class="change-level" id="change-level"><summary class="lx-touche lx-touche--petite" id="selected-level" aria-label="Niveau : ${scales[state.scale][0]}. Changer de niveau"><span>Niveau</span><strong>${scales[state.scale][0]}</strong></summary><div class="details-body"><div class="scale-options">${scaleButtons}</div></div></details>${reviewNotice}<div class="context-pick primary-ask lx-creux"><span class="label" id="context-select-label">Quelle situation ressemble le plus à la mienne ?</span><p class="hint" id="context-hint">Plusieurs situations me concernent ? Je commence par celle qui me parle le plus. Mes réponses restent si je change ensuite, et je peux tout écrire avec mes mots.</p><choice-group id="context-select" name="context-select" value="${state.context}" aria-labelledby="context-select-label" aria-describedby="context-hint context-description context-focus">${contextOptions}</choice-group><p class="hint" id="context-description">${linkGlossary(c.description)}</p><p class="hint" id="context-focus"><strong>À vérifier ici :</strong> ${linkGlossary(c.focus)}</p>${c.caution ? `<div class="notice amber context-caution lx-creux"><strong>Point de vigilance</strong>${linkGlossary(c.caution)}${safetyLink}</div>` : ""}</div>${reviewContext}`;
+            body = `<details class="change-level" id="change-level"><summary class="lx-touche lx-touche--petite" id="selected-level" aria-label="Niveau : ${scales[state.scale][0]}. Changer de niveau"><span>Niveau</span><strong>${scales[state.scale][0]}</strong></summary><div class="details-body"><div class="scale-options">${scaleButtons}</div></div></details>${reviewNotice}<div class="context-pick primary-ask lx-creux"><span class="label" id="context-select-label">Quelle situation ressemble le plus à la mienne ?</span><p class="hint" id="context-hint">Plusieurs situations me concernent\u00a0? Je commence par celle qui me parle le plus. Mes réponses restent si je change ensuite, et je peux tout écrire avec mes mots.</p><choice-group id="context-select" name="context-select" value="${state.context}" aria-labelledby="context-select-label" aria-describedby="context-hint context-description context-focus">${contextOptions}</choice-group><p class="hint" id="context-description">${linkGlossary(c.description)}</p><p class="hint" id="context-focus"><strong>À vérifier ici :</strong> ${linkGlossary(c.focus)}</p>${c.caution ? `<div class="notice amber context-caution lx-creux"><strong>Point de vigilance</strong>${linkGlossary(c.caution)}${safetyLink}</div>` : ""}</div>${reviewContext}`;
           } else {
             const safetyHint = (safetyByScale[state.scale] || safetyByScale.personal).hint;
             body = `<div class="primary-ask lx-creux"><fieldset${safetyHint ? ' aria-describedby="safety-hint"' : ""}><legend>Est-ce que je me sens en sécurité pour réfléchir ?</legend>${safetyHint ? `<p class="hint safety-hint" id="safety-hint">${safetyHint}</p>` : ""}<div class="choice-stack">${[
@@ -431,10 +431,9 @@
         if (focus) {
           const focusTarget = focusQuestion && i === 1 ? $("#question-title") : $("#step-title");
           focusTarget.focus({ preventScroll: true });
-          const label = $("#progress-label");
-          const top = label.getBoundingClientRect().top + window.scrollY - $("header").offsetHeight - 16;
-          window.scrollTo({
-            top: Math.max(0, top),
+          // Sous la barre fixe : le navigateur suit scroll-padding (socle, barre.css).
+          $("#progress-label").scrollIntoView({
+            block: "start",
             behavior: focusQuestion || matchMedia("(prefers-reduced-motion: reduce)").matches
               ? "instant"
               : "smooth",
@@ -847,14 +846,14 @@
           ctx.font = titleFont;
           titleLines.forEach((line, i) => ctx.fillText(line, pad, pad + 24 + i * 30));
           const figureTop = pad + titleHeight;
-          ctx.fillStyle = "#f1eadb";
+          ctx.fillStyle = "#edf3fb";
           ctx.fillRect(pad - 8, figureTop - 8, box.width + 16, box.height + 16);
           ctx.drawImage(img, pad, figureTop, box.width, box.height);
           ctx.fillStyle = "#3a4b4e";
           ctx.font = captionFont;
           const captionTop = figureTop + box.height + 14;
           captionLines.forEach((line, i) => ctx.fillText(line, pad, captionTop + 16 + i * 20));
-          ctx.fillStyle = "#4d5f62";
+          ctx.fillStyle = "#4f5c78";
           ctx.font = `600 13px ${textFont}`;
           ctx.fillText("Pas à pas · trimobe.org", pad, captionTop + captionHeight + 22);
           const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -1062,6 +1061,7 @@
         if (page === "recap") renderRecap();
         if (page === "outil") renderStep();
         if (page === "groupe") renderGroup();
+        if (page === "accueil") regleLEcran();
         const title = {
           accueil: "Choisir un parcours",
           outil: stepDocumentTitle(),
@@ -1090,7 +1090,7 @@
           if (arrival) {
             const box = $("#recap-banner").getBoundingClientRect();
             if (box.bottom > innerHeight - 8) {
-              window.scrollTo({ top: Math.max(0, box.top + window.scrollY - $("header").offsetHeight - 16), behavior: "instant" });
+              $("#recap-banner").scrollIntoView({ block: "start", behavior: "instant" });
             }
           }
         }
@@ -1593,32 +1593,6 @@
         b.setAttribute("aria-haspopup", "dialog");
         b.setAttribute("aria-controls", "term-dialog");
       });
-      const siteHeader = $("header");
-      const syncHeaderHeight = () => document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
-      syncHeaderHeight();
-      if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
-      // En-tête rétractable : il se retire quand on descend (au-delà de 120 px, geste de plus de 6 px) et revient dès qu'on remonte.
-      // Il reste visible en haut de page, quand le focus est dedans et quand le menu est ouvert. L'état vit sur <html data-entete>.
-      (() => {
-        const root = document.documentElement;
-        let lastY = window.scrollY;
-        let ticking = false;
-        const mustStay = () => window.scrollY <= 120 || siteHeader.contains(document.activeElement) || $("#navigation").classList.contains("open");
-        const set = (hidden) => { root.dataset.entete = hidden ? "cachee" : "visible"; };
-        const update = () => {
-          ticking = false;
-          const y = window.scrollY;
-          if (mustStay()) set(false);
-          else if (y - lastY > 6) set(true);
-          else if (lastY - y > 6) set(false);
-          if (Math.abs(y - lastY) > 6 || mustStay()) lastY = y;
-        };
-        set(false);
-        window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-        siteHeader.addEventListener("focusin", () => set(false));
-        $(".menu-toggle").addEventListener("click", () => set(false));
-        window.addEventListener("hashchange", () => set(false));
-      })();
       // La ligne de confidentialité, les notes « garder » et la ligne « Dans ma fiche » se déduisent de l'état : plus d'appel à la main.
       effect(updatePrivacy);
       effect(updateFicheLine);

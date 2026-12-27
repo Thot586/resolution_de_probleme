@@ -1,11 +1,12 @@
 /* ==========================================================================
-   tokens.css : jetons de couleur de « Pas à pas », pris au socle commun (vendor/socle), clair et sombre
+   tokens.css : jetons de couleur de « Pas à pas », pris au socle commun (vendor/socle) et au bleu de Trimobe
+   (vendor/couleurs.css), clair et sombre
    ==========================================================================
    Seul fichier du site qui définit des couleurs. Les autres feuilles n'écrivent que var(--jeton), sauf
    les règles d'impression (valeurs fixes : le papier est toujours clair) et ::backdrop (valeur de secours).
 
-   - Un jeton « var(--encre) », « var(--lx-…) » vient du socle : sa valeur sombre est dans vendor/socle/luxe-nuit.css,
-     il n'a pas à être répété ici. Les valeurs écrites en dur sont propres au site : couleurs de sens (vigilance,
+   - Un jeton « var(--encre) », « var(--lx-…) » vient du socle, puis de vendor/couleurs.css, qui lui donne le bleu de
+     Trimobe. Ces 2 feuilles portent aussi sa valeur sombre : il n'a pas à être répété ici. Les valeurs écrites en dur sont propres au site : couleurs de sens (vigilance,
      violentomètre), schémas, voiles, surfaces unies du soir.
    - Sombre : suit le réglage du système (prefers-color-scheme). <html data-theme="dark|light"> force un thème
      (choix du pied de page ; les tests émulent prefers-color-scheme) : le miroir reprend EXACTEMENT les valeurs
@@ -42,8 +43,8 @@
   --deep: var(--encre);  /* titres, mots forts */
   --placeholder: var(--encre-3);  /* texte d'aide dans les champs vides */
   --example-ink: var(--encre-2);  /* texte et étiquette des exemples fictifs */
-  --on-fill: var(--feuille);  /* texte et coches sur émail pétrole */
-  --on-fill-soft: var(--lx-encre-bande);  /* texte secondaire sur émail pétrole */
+  --on-fill: var(--feuille);  /* texte et coches sur émail bleu */
+  --on-fill-soft: var(--lx-encre-bande);  /* texte secondaire sur émail bleu */
   /* Traits */
   --line-soft: var(--lx-chant-clair);  /* séparateurs discrets, rails */
   --line: var(--lx-chant);  /* trait standard */
@@ -87,19 +88,19 @@
   --m6-bg: #f5d9d4;
   --m6-edge: #8c2e2e;
   --m6-ink: #752323;
-  /* Voiles derrière les fenêtres (pétrole profond du socle, avec transparence) */
-  --scrim: #062e31a6;
-  --scrim-soft: #062e3199;
+  /* Voiles derrière les fenêtres (bleu nuit, avec transparence) */
+  --scrim: #0c1648a6;
+  --scrim-soft: #0c164899;
   /* Schémas SVG : leurs couleurs sont écrites dans le dessin (et l'export en image les garde) ; paths.css les remplace par
      ces jetons. En clair, ils valent exactement les couleurs du dessin ; en sombre, le schéma passe en sombre. */
-  --fig-ground: #f1eadb;  /* fond du cadre du schéma */
+  --fig-ground: #edf3fb;  /* fond du cadre du schéma */
   --fig-box: #ffffff;  /* cases */
-  --fig-box-line: #6f7d79;  /* bord des cases */
-  --fig-ink: #16282b;  /* intitulés */
-  --fig-muted: #4d5f62;  /* petites légendes */
-  --fig-brand: #0d5a5f;  /* flèches, contours des losanges, « Oui » */
-  --fig-brand-fill: #0d5a5f;  /* pastilles numérotées (chiffres blancs) */
-  --fig-tint: #f1eadb;  /* losanges */
+  --fig-box-line: #6a7b98;  /* bord des cases */
+  --fig-ink: #202b50;  /* intitulés */
+  --fig-muted: #4f5c78;  /* petites légendes */
+  --fig-brand: #285b9d;  /* flèches, contours des losanges, « Oui » */
+  --fig-brand-fill: #285b9d;  /* pastilles numérotées (chiffres blancs) */
+  --fig-tint: #edf3fb;  /* losanges */
   --fig-yes: #edf6ee;  /* cases « oui » */
   --fig-yes-line: #39705c;  /* bord des cases « oui » */
   --fig-pause: #fff4dc;  /* cases « pause » */
@@ -121,7 +122,7 @@
   :root[data-theme="light"] {
     --line-strong: var(--encre-3);
     --red-line: var(--brique);
-    --fig-box-line: #4f625f;  /* bord des cases des schémas, plus foncé */
+    --fig-box-line: #4a5a78;  /* bord des cases des schémas, plus foncé */
   }
 }
 
@@ -151,15 +152,15 @@
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    /* Surfaces unies du soir : les teintes des fonds en relief du socle */
-    --surface: #1a3036;
-    --surface-raised: #213a40;
-    --sheet: #1c343a;
+    /* Surfaces unies du soir : les teintes des fonds en relief */
+    --surface: #242b42;
+    --surface-raised: #2b354e;
+    --sheet: #262f47;
     /* Traits */
-    --line: #35535a;
-    --line-tint: #35535a;
-    /* Aplats : le pétrole clair du socle reste sous 3:1 sur la surface du soir */
-    --brand-fill: #208286;
+    --line: #3c4e6b;
+    --line-tint: #3c4e6b;
+    /* Aplats : le bleu clair de l'émail reste sous 3:1 sur la surface du soir */
+    --brand-fill: #3b76c3;
     /* Statuts : danger et vigilance */
     --red: var(--corail);
     --red-line: #a05d5b;
@@ -188,8 +189,8 @@
     --scrim-soft: #02050ca6;
     /* Schémas */
     --fig-ground: var(--lx-fond-encart);
-    --fig-box: #213a40;
-    --fig-box-line: #6d949a;
+    --fig-box: #2b354e;
+    --fig-box-line: #6b8ebd;
     --fig-ink: var(--encre);
     --fig-muted: var(--encre-2);
     --fig-brand: var(--lx-petrole);
@@ -216,15 +217,15 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    /* Surfaces unies du soir : les teintes des fonds en relief du socle */
-    --surface: #1a3036;
-    --surface-raised: #213a40;
-    --sheet: #1c343a;
+    /* Surfaces unies du soir : les teintes des fonds en relief */
+    --surface: #242b42;
+    --surface-raised: #2b354e;
+    --sheet: #262f47;
     /* Traits */
-    --line: #35535a;
-    --line-tint: #35535a;
-    /* Aplats : le pétrole clair du socle reste sous 3:1 sur la surface du soir */
-    --brand-fill: #208286;
+    --line: #3c4e6b;
+    --line-tint: #3c4e6b;
+    /* Aplats : le bleu clair de l'émail reste sous 3:1 sur la surface du soir */
+    --brand-fill: #3b76c3;
     /* Statuts : danger et vigilance */
     --red: var(--corail);
     --red-line: #a05d5b;
@@ -253,8 +254,8 @@
     --scrim-soft: #02050ca6;
     /* Schémas */
     --fig-ground: var(--lx-fond-encart);
-    --fig-box: #213a40;
-    --fig-box-line: #6d949a;
+    --fig-box: #2b354e;
+    --fig-box-line: #6b8ebd;
     --fig-ink: var(--encre);
     --fig-muted: var(--encre-2);
     --fig-brand: var(--lx-petrole);

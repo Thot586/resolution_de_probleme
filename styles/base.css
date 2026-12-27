@@ -27,7 +27,6 @@
       }
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: calc(var(--header-h, 96px) + 14px);
       }
       body {
         margin: 0;
@@ -154,18 +153,11 @@
       :is(#lx, .luxe) .figure-save.lx-touche { display: flex; margin: 14px auto 2px; }
       :is(#lx, .luxe) .section-gap.lx-touche { margin-top: 32px; }
       :is(#lx, .luxe) .add-idea.lx-touche { margin-top: 12px; }
+      /* Barre fine et opaque : elle reste en haut quand on descend (socle, barre.css et barre.js). */
       header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
         background: var(--header-bg);
         border-bottom: 1px solid var(--line-mid);
       }
-      /* Barre fine et opaque : elle se retire quand on descend et revient dès qu'on remonte (data-entete, posé par app.js). */
-      @media (prefers-reduced-motion: no-preference) {
-        header { transition: transform 0.2s ease-out; }
-      }
-      html[data-entete="cachee"] header { transform: translateY(-100%); }
       @media (prefers-contrast: more), (forced-colors: active) {
         body,
         body.luxe {
@@ -178,10 +170,14 @@
       .navbar {
         max-width: 1320px;
         margin: auto;
-        padding: 15px 32px;
+        padding: 6px 32px 3px;
         display: flex;
         align-items: center;
         gap: 24px;
+      }
+      /* Téléphone couché : la barre s'amincit pour rester en haut (un sixième de la hauteur au plus, barre.js). */
+      @media (max-height: 25rem) {
+        .navbar { padding-block: 1px 0; }
       }
       .brand {
         display: flex;
@@ -367,10 +363,6 @@
       }
       .step-content {
         margin-top: 32px;
-      }
-      #step-title,
-      #question-title {
-        scroll-margin-top: 105px;
       }
       .section-gap {
         margin-top: 32px;
@@ -928,7 +920,7 @@
       .meter-detail {
         padding: 25px;
         position: sticky;
-        top: 105px;
+        top: calc(var(--barre-haut) + 16px);
       }
       .meter-detail h3 {
         font-family: var(--font-display);
@@ -958,7 +950,6 @@
       .reference {
         padding: 20px 0;
         border-bottom: 1px solid var(--line);
-        scroll-margin-top: 110px;
         display: grid;
         grid-template-columns: 35px 1fr;
         gap: 12px;
@@ -1202,7 +1193,7 @@
       @media (max-width: 1100px) {
         .navbar {
           gap: 14px;
-          padding: 13px 22px;
+          padding-inline: 22px;
         }
         #navigation a {
           padding: 9px 9px;
@@ -1249,7 +1240,7 @@
           flex-direction: column;
           align-items: stretch;
           gap: 3px;
-          max-height: calc(100dvh - 82px);
+          max-height: calc(100dvh - var(--barre-place) - 16px);
           overflow-y: auto;
           padding: 12px;
           border: 1px solid var(--line-mid);
@@ -1277,9 +1268,6 @@
         h1 {
           font-size: 2.25rem;
         }
-        .meter-detail {
-          top: 115px;
-        }
       }
       @media (max-width: 600px) {
         #steps {
@@ -1291,9 +1279,6 @@
         }
         .step-num {
           flex-shrink: 0;
-        }
-        .navbar {
-          padding: 11px 16px;
         }
         .brandmark {
           width: 32px;
