@@ -1414,12 +1414,25 @@ const choose = async (target, selector, value) => {
   await page.locator('[data-scale="personal"]').click();
   await step(1);
   assert.equal(await page.locator("#field-situation").inputValue(), "");
+  // The header stays at the top while scrolling, on every screen; it lets go when it would take too much of the height.
+  const barPage = await context.newPage();
+  for (const [width, height, zoom, stays] of [[1366, 641, "100%", true], [390, 664, "100%", true], [844, 340, "100%", true], [390, 500, "250%", false]]) {
+    await barPage.setViewportSize({ width, height });
+    await barPage.goto(url + "#violences");
+    await barPage.addStyleTag({ content: `:root { font-size: ${zoom}; }` });
+    await barPage.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+    await barPage.waitForTimeout(200);
+    const top = await barPage.evaluate(() => document.querySelector("header").getBoundingClientRect().top);
+    assert.equal(top === 0, stays, `header at ${width}x${height}/${zoom}: top ${top}`);
+    await barPage.reload();
+  }
+  await barPage.close();
   // The step counter is never hidden under the sticky header after a screen change (phones, large text).
   const counterPage = await context.newPage();
   for (const [width, height, zoom] of [[320, 568, "100%"], [320, 640, "200%"], [390, 844, "100%"]]) {
     await counterPage.setViewportSize({ width, height });
     await counterPage.goto(url + "#outil-personal");
-    await counterPage.addStyleTag({ content: `html { font-size: ${zoom}; }` });
+    await counterPage.addStyleTag({ content: `:root { font-size: ${zoom}; }` });
     const clickNext = async () => { await counterPage.locator('[data-action="next"]').click(); };
     const clickBack = async () => { await counterPage.locator('[data-action="back"]').click(); };
     const counterVisible = async (label) => {
@@ -1445,7 +1458,7 @@ const choose = async (target, selector, value) => {
   const wrapPage = await context.newPage();
   await wrapPage.setViewportSize({ width: 320, height: 640 });
   await wrapPage.goto(url + "#outil-personal");
-  await wrapPage.addStyleTag({ content: "html { font-size: 200%; }" });
+  await wrapPage.addStyleTag({ content: ":root { font-size: 200%; }" });
   for (let i = 0; i < 3; i++) {
     await wrapPage.locator('[data-action="next"]').click();
     assert(await wrapPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Footer buttons overflow with large text on screen ${i}`);

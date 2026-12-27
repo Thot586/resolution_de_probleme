@@ -10,8 +10,8 @@
 .ec-premier {
   display: flex;
   flex-direction: column;
-  min-block-size: min(100vh, var(--ec-premier-haut));
-  min-block-size: min(100svh, var(--ec-premier-haut));
+  min-block-size: min(100vh - var(--barre-place), var(--ec-premier-haut));
+  min-block-size: min(100svh - var(--barre-place), var(--ec-premier-haut));
 }
 .ec-choix {
   flex: 1 0 auto;

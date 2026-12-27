@@ -430,6 +430,14 @@
 }
 
 :root {
+  --barre-haut: 3.5rem; 
+  --barre-place: 0px; 
+  --barre-retrait: 0px; 
+  --barre-ecart: 0.75rem; 
+  --barre-rang: 30; 
+}
+
+:root {
   font-family: var(--police-texte);
 }
 
@@ -1052,6 +1060,25 @@ h3:where(:not(.luxe *)) {
   }
 }
 
+.barre-fixe { z-index: var(--barre-rang); }
+
+@media screen {
+  :root:has(.barre-fixe) {
+    --barre-place: calc(var(--barre-haut) + var(--barre-retrait));
+    scroll-padding-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+  }
+  .barre-fixe {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--barre-retrait));
+  }
+  :root[data-barre='libre'] .barre-fixe { position: static; }
+}
+
+@media screen and (max-height: 30rem) {
+  :root:has(.barre-fixe):not([data-barre]) { scroll-padding-block-start: 0; }
+  :root:not([data-barre]) .barre-fixe { position: static; }
+}
+
 :root {
   --encre: #161f6e;
   --encre-2: #202b50;
@@ -1444,7 +1471,6 @@ dialog {
       }
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: calc(var(--header-h, 96px) + 14px);
       }
       body {
         margin: 0;
@@ -1570,18 +1596,11 @@ dialog {
       :is(#lx, .luxe) .figure-save.lx-touche { display: flex; margin: 14px auto 2px; }
       :is(#lx, .luxe) .section-gap.lx-touche { margin-top: 32px; }
       :is(#lx, .luxe) .add-idea.lx-touche { margin-top: 12px; }
+      
       header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
         background: var(--header-bg);
         border-bottom: 1px solid var(--line-mid);
       }
-      
-      @media (prefers-reduced-motion: no-preference) {
-        header { transition: transform 0.2s ease-out; }
-      }
-      html[data-entete="cachee"] header { transform: translateY(-100%); }
       @media (prefers-contrast: more), (forced-colors: active) {
         body,
         body.luxe {
@@ -1594,10 +1613,14 @@ dialog {
       .navbar {
         max-width: 1320px;
         margin: auto;
-        padding: 15px 32px;
+        padding: 6px 32px 3px;
         display: flex;
         align-items: center;
         gap: 24px;
+      }
+      
+      @media (max-height: 25rem) {
+        .navbar { padding-block: 1px 0; }
       }
       .brand {
         display: flex;
@@ -1783,10 +1806,6 @@ dialog {
       }
       .step-content {
         margin-top: 32px;
-      }
-      #step-title,
-      #question-title {
-        scroll-margin-top: 105px;
       }
       .section-gap {
         margin-top: 32px;
@@ -2344,7 +2363,7 @@ dialog {
       .meter-detail {
         padding: 25px;
         position: sticky;
-        top: 105px;
+        top: calc(var(--barre-haut) + 16px);
       }
       .meter-detail h3 {
         font-family: var(--font-display);
@@ -2374,7 +2393,6 @@ dialog {
       .reference {
         padding: 20px 0;
         border-bottom: 1px solid var(--line);
-        scroll-margin-top: 110px;
         display: grid;
         grid-template-columns: 35px 1fr;
         gap: 12px;
@@ -2617,7 +2635,7 @@ dialog {
       @media (max-width: 1100px) {
         .navbar {
           gap: 14px;
-          padding: 13px 22px;
+          padding-inline: 22px;
         }
         #navigation a {
           padding: 9px 9px;
@@ -2664,7 +2682,7 @@ dialog {
           flex-direction: column;
           align-items: stretch;
           gap: 3px;
-          max-height: calc(100dvh - 82px);
+          max-height: calc(100dvh - var(--barre-place) - 16px);
           overflow-y: auto;
           padding: 12px;
           border: 1px solid var(--line-mid);
@@ -2692,9 +2710,6 @@ dialog {
         h1 {
           font-size: 2.25rem;
         }
-        .meter-detail {
-          top: 115px;
-        }
       }
       @media (max-width: 600px) {
         #steps {
@@ -2706,9 +2721,6 @@ dialog {
         }
         .step-num {
           flex-shrink: 0;
-        }
-        .navbar {
-          padding: 11px 16px;
         }
         .brandmark {
           width: 32px;
@@ -3362,7 +3374,7 @@ dialog {
       .context-caution a, #proche a[href="#soutenir"] { display: inline-flex; align-items: center; min-height: 44px; }
 
       @media (max-width: 600px) {
-        .navbar { padding: 8px 12px; gap: 6px; }
+        .navbar { padding-inline: 12px; gap: 6px; }
         :is(#lx, .luxe) .help-button { padding-inline: 8px; }
         .step-card { padding: 18px 12px 18px; }
         #step-container .step-topline { gap: 6px; margin-bottom: 8px; }
@@ -4055,7 +4067,7 @@ dialog {
   </head>
   <body class="luxe">
     <a class="skip lx-touche lx-touche--petite" href="#main">Aller au contenu</a>
-    <header>
+    <header class="barre-fixe">
       <div class="navbar">
         <a class="brand" href="#accueil" aria-label="Pas à pas, accueil"
           ><span class="brandmark" aria-hidden="true"
@@ -6176,6 +6188,37 @@ dialog {
     </dialog>
     <script>
       "use strict";
+// Module facultatif de la barre de navigation fixe (barre.css). Il mesure la barre : elle change de hauteur avec le texte
+// agrandi, la police et la largeur. Il écrit --barre-haut, ce qui reste collé en haut de l'écran, et --barre-place, ce
+// que la barre prend en haut de la page. Trop haute pour la fenêtre, elle défile avec la page : data-barre="libre".
+
+/** La barre reste collée si elle prend un sixième de la hauteur au plus : 80 px dans une fenêtre de 480 px. */
+const PART = 6;
+
+/** Suit une barre. À appeler si la page la crée après son chargement. Rend la fonction qui arrête. */
+function suisLaBarre(barre) {
+  const racine = document.documentElement;
+  const mesure = () => {
+    const place = barre.offsetHeight;
+    // Une barre de 2 rangées peut en laisser défiler une : --barre-retrait, que barre.css met dans la position.
+    const collee = place + Math.min(0, parseFloat(getComputedStyle(barre).insetBlockStart) || 0);
+    const fixe = collee * PART <= racine.clientHeight;
+    racine.dataset.barre = fixe ? 'fixe' : 'libre';
+    racine.style.setProperty('--barre-haut', `${fixe ? collee : 0}px`);
+    racine.style.setProperty('--barre-place', `${place}px`);
+  };
+  const veille = new ResizeObserver(mesure);
+  veille.observe(barre);
+  addEventListener('resize', mesure);
+  mesure();
+  return () => {
+    veille.disconnect();
+    removeEventListener('resize', mesure);
+  };
+}
+
+document.querySelectorAll('.barre-fixe').forEach(suisLaBarre);
+
 // Module facultatif de l'essentiel sur un écran (ecran.css). Sans lui, les images cèdent leur place aux textes, et une
 // fenêtre trop basse défile. Avec lui, la page essaie ses présentations, de la plus ample à la plus serrée, et garde la
 // première qui tient dans la hauteur visible. Rien n'est réglé pour un appareil : la page est mesurée.
@@ -8986,7 +9029,7 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
             const reviewNotice = state.reviewScale ? `<div class="notice amber section-gap lx-creux" role="status"><strong>J’ai changé de niveau.</strong>Mes réponses sont restées. Je les relirai pour vérifier qu’elles correspondent encore à cette situation.</div>` : "";
             const reviewContext = state.reviewContext ? '<div class="notice amber section-gap lx-creux" id="context-review" role="status"><strong>Je vérifie mon contexte.</strong>Mes réponses sont restées. Le contexte ou ses exemples ont changé ; je relis ce que j’ai écrit avant de continuer.</div>' : "";
             const safetyLink = state.scale === "personal" && state.context === "health" ? ' <a href="#securite">Voir les possibilités d’aide →</a>' : (state.scale === "personal" && state.context === "boundaries") || state.scale === "shared" || (state.scale === "organization" && state.context === "conditions") ? ` <a href="${violenceRouteForContext()}">${violenceRouteForContext() === "#violences" ? "Choisir des repères de violence" : "Voir les repères pour cette relation"} →</a>` : "";
-            body = `<details class="change-level" id="change-level"><summary class="lx-touche lx-touche--petite" id="selected-level" aria-label="Niveau : ${scales[state.scale][0]}. Changer de niveau"><span>Niveau</span><strong>${scales[state.scale][0]}</strong></summary><div class="details-body"><div class="scale-options">${scaleButtons}</div></div></details>${reviewNotice}<div class="context-pick primary-ask lx-creux"><span class="label" id="context-select-label">Quelle situation ressemble le plus à la mienne ?</span><p class="hint" id="context-hint">Plusieurs situations me concernent ? Je commence par celle qui me parle le plus. Mes réponses restent si je change ensuite, et je peux tout écrire avec mes mots.</p><choice-group id="context-select" name="context-select" value="${state.context}" aria-labelledby="context-select-label" aria-describedby="context-hint context-description context-focus">${contextOptions}</choice-group><p class="hint" id="context-description">${linkGlossary(c.description)}</p><p class="hint" id="context-focus"><strong>À vérifier ici :</strong> ${linkGlossary(c.focus)}</p>${c.caution ? `<div class="notice amber context-caution lx-creux"><strong>Point de vigilance</strong>${linkGlossary(c.caution)}${safetyLink}</div>` : ""}</div>${reviewContext}`;
+            body = `<details class="change-level" id="change-level"><summary class="lx-touche lx-touche--petite" id="selected-level" aria-label="Niveau : ${scales[state.scale][0]}. Changer de niveau"><span>Niveau</span><strong>${scales[state.scale][0]}</strong></summary><div class="details-body"><div class="scale-options">${scaleButtons}</div></div></details>${reviewNotice}<div class="context-pick primary-ask lx-creux"><span class="label" id="context-select-label">Quelle situation ressemble le plus à la mienne ?</span><p class="hint" id="context-hint">Plusieurs situations me concernent\u00a0? Je commence par celle qui me parle le plus. Mes réponses restent si je change ensuite, et je peux tout écrire avec mes mots.</p><choice-group id="context-select" name="context-select" value="${state.context}" aria-labelledby="context-select-label" aria-describedby="context-hint context-description context-focus">${contextOptions}</choice-group><p class="hint" id="context-description">${linkGlossary(c.description)}</p><p class="hint" id="context-focus"><strong>À vérifier ici :</strong> ${linkGlossary(c.focus)}</p>${c.caution ? `<div class="notice amber context-caution lx-creux"><strong>Point de vigilance</strong>${linkGlossary(c.caution)}${safetyLink}</div>` : ""}</div>${reviewContext}`;
           } else {
             const safetyHint = (safetyByScale[state.scale] || safetyByScale.personal).hint;
             body = `<div class="primary-ask lx-creux"><fieldset${safetyHint ? ' aria-describedby="safety-hint"' : ""}><legend>Est-ce que je me sens en sécurité pour réfléchir ?</legend>${safetyHint ? `<p class="hint safety-hint" id="safety-hint">${safetyHint}</p>` : ""}<div class="choice-stack">${[
@@ -9077,10 +9120,9 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         if (focus) {
           const focusTarget = focusQuestion && i === 1 ? $("#question-title") : $("#step-title");
           focusTarget.focus({ preventScroll: true });
-          const label = $("#progress-label");
-          const top = label.getBoundingClientRect().top + window.scrollY - $("header").offsetHeight - 16;
-          window.scrollTo({
-            top: Math.max(0, top),
+          // Sous la barre fixe : le navigateur suit scroll-padding (socle, barre.css).
+          $("#progress-label").scrollIntoView({
+            block: "start",
             behavior: focusQuestion || matchMedia("(prefers-reduced-motion: reduce)").matches
               ? "instant"
               : "smooth",
@@ -9737,7 +9779,7 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
           if (arrival) {
             const box = $("#recap-banner").getBoundingClientRect();
             if (box.bottom > innerHeight - 8) {
-              window.scrollTo({ top: Math.max(0, box.top + window.scrollY - $("header").offsetHeight - 16), behavior: "instant" });
+              $("#recap-banner").scrollIntoView({ block: "start", behavior: "instant" });
             }
           }
         }
@@ -10240,32 +10282,6 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         b.setAttribute("aria-haspopup", "dialog");
         b.setAttribute("aria-controls", "term-dialog");
       });
-      const siteHeader = $("header");
-      const syncHeaderHeight = () => document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
-      syncHeaderHeight();
-      if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
-      // En-tête rétractable : il se retire quand on descend (au-delà de 120 px, geste de plus de 6 px) et revient dès qu'on remonte.
-      // Il reste visible en haut de page, quand le focus est dedans et quand le menu est ouvert. L'état vit sur <html data-entete>.
-      (() => {
-        const root = document.documentElement;
-        let lastY = window.scrollY;
-        let ticking = false;
-        const mustStay = () => window.scrollY <= 120 || siteHeader.contains(document.activeElement) || $("#navigation").classList.contains("open");
-        const set = (hidden) => { root.dataset.entete = hidden ? "cachee" : "visible"; };
-        const update = () => {
-          ticking = false;
-          const y = window.scrollY;
-          if (mustStay()) set(false);
-          else if (y - lastY > 6) set(true);
-          else if (lastY - y > 6) set(false);
-          if (Math.abs(y - lastY) > 6 || mustStay()) lastY = y;
-        };
-        set(false);
-        window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-        siteHeader.addEventListener("focusin", () => set(false));
-        $(".menu-toggle").addEventListener("click", () => set(false));
-        window.addEventListener("hashchange", () => set(false));
-      })();
       // La ligne de confidentialité, les notes « garder » et la ligne « Dans ma fiche » se déduisent de l'état : plus d'appel à la main.
       effect(updatePrivacy);
       effect(updateFicheLine);

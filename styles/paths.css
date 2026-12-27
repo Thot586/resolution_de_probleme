@@ -311,7 +311,7 @@
 
       /* ---- Téléphone : le texte est grand, les marges sont serrées. La question et le bouton principal restent ensemble à l'écran. */
       @media (max-width: 600px) {
-        .navbar { padding: 8px 12px; gap: 6px; }
+        .navbar { padding-inline: 12px; gap: 6px; }
         :is(#lx, .luxe) .help-button { padding-inline: 8px; }
         .step-card { padding: 18px 12px 18px; }
         #step-container .step-topline { gap: 6px; margin-bottom: 8px; }
