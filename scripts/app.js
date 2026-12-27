@@ -439,12 +439,7 @@
           const focusTarget = focusQuestion && i === 1 ? $("#question-title") : $("#step-title");
           focusTarget.focus({ preventScroll: true });
           // Sous la barre fixe : le navigateur suit scroll-padding (socle, barre.css).
-          $("#progress-label").scrollIntoView({
-            block: "start",
-            behavior: focusQuestion || matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "instant"
-              : "smooth",
-          });
+          $("#progress-label").scrollIntoView({ block: "start", behavior: "instant" });
         }
       }
       function changeStep(i, keepStartPart = false) {
@@ -1032,7 +1027,7 @@
         }
         const v = d.items[ui.meterIndex];
         $("#meter-detail").innerHTML =
-          `<span class="tag lx-plaque">${esc(v[0])}</span><h3>${esc(v[1])}</h3><p>${glossarize(v[2])}</p><p class="label">Un repère pour agir</p><p>${esc(v[3])}</p>${ui.meterIndex >= 2 ? '<a href="#securite" class="btn section-gap lx-touche">Voir les possibilités d’aide →</a>' : ""}<p class="source-note">Exemple pour comprendre, sans diagnostic ni score de risque. Sources : ${d.refs.replace(/\d+/g, (n) => `<a href="#ref-${n}">${n}</a>`)}.</p><button class="text-button section-gap" data-action="meter-back">← Voir les autres exemples</button>`;
+          `<span class="tag lx-plaque">${esc(v[0])}</span><h3 tabindex="-1">${esc(v[1])}</h3><p>${glossarize(v[2])}</p><p class="label">Un repère pour agir</p><p>${esc(v[3])}</p>${ui.meterIndex >= 2 ? '<a href="#securite" class="btn section-gap lx-touche">Voir les possibilités d’aide →</a>' : ""}<p class="source-note">Exemple pour comprendre, sans diagnostic ni score de risque. Sources : ${d.refs.replace(/\d+/g, (n) => `<a href="#ref-${n}">${n}</a>`)}.</p><button class="btn small lx-touche lx-touche--petite section-gap" data-action="meter-back">← Voir les autres exemples</button>`;
         $$("[data-meter]").forEach((b) =>
           b.setAttribute(
             "aria-pressed",
@@ -1268,12 +1263,14 @@
           return;
         }
         if (b.dataset.meter !== undefined) {
-          ui.meterIndex = Number(b.dataset.meter); // renderMeterDetail se rejoue seul
-          if (matchMedia("(max-width:600px)").matches)
-            $("#meter-detail").scrollIntoView({
-              block: "start",
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-            });
+          ui.meterIndex = Number(b.dataset.meter);
+          const detail = $("#meter-detail");
+          // En colonne, le titre de l'exemple rejoint le parcours du clavier.
+          if (getComputedStyle(detail).position === "static") {
+            const title = detail.querySelector("h3");
+            title?.focus({ preventScroll: true });
+            title?.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
           return;
         }
         switch (b.dataset.action) {
@@ -1391,8 +1388,8 @@
             break;
           case "meter-back": {
             const selected = $("[data-meter][aria-pressed=true]");
-            selected?.focus();
-            selected?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+            selected?.focus({ preventScroll: true });
+            selected?.scrollIntoView({ block: "nearest", behavior: "instant" });
             break;
           }
           case "quick-exit":

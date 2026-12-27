@@ -55,7 +55,10 @@ const [socleParts, tokensCss, baseCss, pathsCss, componentsCss, socleJs, scriptP
 const pageHtml = pageParts.join("");
 // Les commentaires des feuilles de style (≈ 29 Ko) restent dans les sources ; le fichier livré n'en garde que ceux qui commencent par « /*! »
 // (la mention de licence de la police). Aucune chaîne CSS du projet ne contient « /* ».
-const stripCssComments = (css) => css.replace(/\/\*(?!!)[\s\S]*?\*\//g, "").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n");
+const stripCssComments = (css) => css
+  .replace(/\/\*(?!!)[\s\S]*?\*\//g, "")
+  .replace(/^[ \t]+$/gm, "")
+  .replace(/\n{3,}/g, "\n\n");
 const allCss = stripCssComments(`${socleFontsCss}\n${socleParts.join("\n")}\n${tokensCss}\n${baseCss}\n${pathsCss}\n${componentsCss}`)
   .replace("__ATKINSON_ITALIC_WOFF2__", bodyItalicFontUri)
   .replace("__GRAIN_PNG__", grainUri);
