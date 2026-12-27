@@ -29,6 +29,9 @@
         return `En premier : les relations les plus proches de mon problème (${where}). Je peux choisir n’importe laquelle.`;
       }
 
+      // La page au-dessus de chaque page : là que mène « Retour » quand on arrive par un lien reçu.
+      const parentOf = (page) => ({ recap: "outil", proche: "soutenir" })[page] || "accueil";
+
       // ---- Adresse (hash) -> où on est. Une adresse inconnue renvoie à l'accueil.
       const PAGES = ["accueil", "outil", "soutenir", "groupe", "proche", "violences", "comprendre", "bibliographie", "securite", "recap"];
       function parseRoute(hash) {

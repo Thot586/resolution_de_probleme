@@ -38,16 +38,16 @@ const faviconUri = await dataUri("assets/trimobe-logo-64.jpeg", "image/jpeg");
 const scriptFiles = ["core", "data", "workflows", "context-catalog", "decision-diagram", "choice-group", "draft", "selectors", "group", "app"];
 // Ordre du socle : jetons, page, relief, relief de nuit ; puis le bleu de Trimobe (vendor/couleurs.css, fabriqué par
 // outils/teinte.py du socle) ; la feuille du site ensuite.
-const socleFiles = ["socle/jetons", "socle/base", "socle/luxe", "socle/luxe-nuit", "socle/barre", "couleurs"];
+const socleFiles = ["socle/jetons", "socle/base", "socle/luxe", "socle/luxe-nuit", "socle/barre", "socle/naviguer", "couleurs"];
 const [socleParts, tokensCss, baseCss, pathsCss, componentsCss, socleJs, scriptParts, pageParts] = await Promise.all([
   Promise.all(socleFiles.map((name) => read(`vendor/${name}.css`))),
   read("styles/tokens.css"),
   read("styles/base.css"),
   read("styles/paths.css"),
   read("styles/components.css"),
-  // Modules du socle : la barre fixe est mesurée, l'accueil tient sur un écran. Ici tout est un seul script classique,
-  // donc sans « export ».
-  Promise.all(["barre", "ecran"].map((name) => read(`vendor/socle/${name}.js`)))
+  // Modules du socle : la barre fixe est mesurée, « Retour » et « i » répondent, l'accueil tient sur un écran. Ici tout
+  // est un seul script classique, donc sans « export ».
+  Promise.all(["barre", "naviguer", "ecran"].map((name) => read(`vendor/socle/${name}.js`)))
     .then((modules) => modules.join("\n").replaceAll("export function", "function")),
   Promise.all(scriptFiles.map((name) => read(`scripts/${name}.js`))),
   Promise.all(pages.map((name) => read(`pages/${name}.html`))),

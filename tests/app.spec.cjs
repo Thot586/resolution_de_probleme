@@ -181,9 +181,10 @@ const choose = async (target, selector, value) => {
   };
   await visible("#accueil");
   assert.equal(
-    await page.locator("nav a[aria-current=page]").innerText(),
+    await page.locator(".barre-accueil[aria-current=page]").innerText(),
     "Accueil",
   );
+  assert(!(await page.locator(".barre-retour").isVisible()), "No « Retour » on the home page");
   assert.equal(await page.evaluate(() => localStorage.length), 0);
   const homeStepNames = ["Commencer", "Clarifier", "Imaginer", "Choisir", "Agir", "Faire le point"];
   const brief = page.locator("#accueil .welcome-explain");
@@ -1572,7 +1573,14 @@ const choose = async (target, selector, value) => {
   await step(0);
   await page.locator(".menu-toggle").click();
   await visible("#navigation");
-  assert.equal(await page.locator(".menu-toggle").innerText(), "Fermer");
+  assert.equal((await page.locator(".menu-toggle").innerText()).trim(), "Menu", "The menu carries its own « Fermer »");
+  await page.locator("#navigation .fenetre-info").click();
+  assert(await page.locator("#menu-dit").isVisible());
+  await page.locator("#navigation .fenetre-fermer").click();
+  await page.locator("#navigation").waitFor({ state: "hidden" });
+  assert(await page.locator(".menu-toggle").evaluate((node) => node === document.activeElement), "Closing the menu returns the focus to « Menu »");
+  await page.locator(".menu-toggle").click();
+  assert(!(await page.locator("#menu-dit").isVisible()), "The explanation is folded again");
   await page.locator("nav a[data-page=soutenir]").click();
   await page.locator("#navigation").waitFor({ state: "hidden" });
   assert(!(await page.locator("#navigation").isVisible()));
@@ -1642,6 +1650,18 @@ const choose = async (target, selector, value) => {
   await tp.locator("#term-dialog").waitFor({ state: "visible", timeout: ms(5000) }); // the tap may land while the page is still drawing the group view
   await tp.locator("#term-close").tap();
   await tp.locator("#term-dialog").waitFor({ state: "hidden" }); // with animations on, the dialog fades out before it is hidden
+  // Home and back stay in the bar: a shared link goes up to the parent page, the home key goes home.
+  await tp.goto("about:blank");
+  await tp.goto(url + "#recap");
+  await tp.locator(".barre-retour").tap();
+  await tp.waitForFunction(() => location.hash === "#outil");
+  await tp.locator(".barre-accueil").tap();
+  await tp.waitForFunction(() => location.hash === "#accueil");
+  await tp.locator(".barre-retour").waitFor({ state: "hidden" }); // the page reacts just after the address changes
+  await tp.goto(url + "#securite");
+  await tp.locator("#securite [data-action=reset]").tap();
+  await tp.locator("#dialog-close").tap();
+  await tp.locator("#confirm-dialog").waitFor({ state: "hidden" });
   await touch.close();
   // Storage failure remains usable, and source content has a no-JS fallback.
   const blocked = await browser.newContext();

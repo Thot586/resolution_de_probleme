@@ -20,7 +20,9 @@
     <a class="skip lx-touche lx-touche--petite" href="#main">Aller au contenu</a>
     <header class="barre-fixe">
       <div class="navbar">
-        <a class="brand" href="#accueil" aria-label="Pas à pas, accueil"
+        <a class="barre-accueil lx-touche lx-touche--petite" href="#accueil" data-page="accueil"><span>Accueil</span></a>
+        <a class="barre-retour lx-touche lx-touche--petite" href="#accueil" hidden><span>Retour</span></a>
+        <span class="brand"
           ><span class="brandmark" aria-hidden="true"
             ><svg
               viewBox="0 0 24 24"
@@ -33,7 +35,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               /></svg></span
-          >Pas à pas</a
+          >Pas à pas</span
         >
         <button
           class="menu-toggle lx-touche lx-touche--petite"
@@ -48,8 +50,13 @@
           </svg>
         </button>
         <nav id="navigation" aria-label="Navigation principale">
-          <a href="#accueil" data-page="accueil">Accueil</a
-          ><a href="#outil" data-page="outil">Mon problème</a
+          <div class="fenetre-tete menu-tete">
+            <p>Menu</p>
+            <button type="button" class="fenetre-info lx-touche lx-touche--petite" aria-expanded="false" aria-controls="menu-dit"><span>Qu’est-ce que c’est ?</span></button>
+            <button type="button" class="fenetre-fermer lx-touche lx-touche--petite">Fermer</button>
+          </div>
+          <p class="fenetre-dit" id="menu-dit" hidden>Ici, je choisis une partie du site. La maison, en haut, ramène à l’accueil.</p>
+          <a href="#outil" data-page="outil">Mon problème</a
           ><a href="#soutenir" data-page="soutenir">Aider une personne</a
           ><a href="#groupe" data-page="groupe">Aider un groupe</a>
         </nav>
@@ -113,7 +120,7 @@
     <div id="print-document" aria-hidden="true"></div>
     <div id="tooltip" class="tooltip lx-bande" role="tooltip" hidden></div>
     <dialog id="term-dialog" class="term-dialog" aria-labelledby="term-title" aria-describedby="term-brief">
-      <div class="term-dialog-head"><span class="tag">Glossaire</span><button class="btn small lx-touche lx-touche--petite" id="term-close" type="button">Fermer<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" /></svg></button></div>
+      <div class="term-dialog-head fenetre-tete"><p><span class="tag">Glossaire</span></p><button class="btn small lx-touche lx-touche--petite fenetre-fermer" id="term-close" type="button">Fermer</button></div>
       <h2 id="term-title"></h2>
       <p id="term-brief" class="term-brief"></p>
       <p id="term-detail"></p>
@@ -123,7 +130,10 @@
     <div class="toast lx-bande" id="toast" aria-hidden="true" hidden></div>
     <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-      <h2 id="dialog-title"></h2>
+      <div class="fenetre-tete">
+        <h2 id="dialog-title"></h2>
+        <button class="lx-touche lx-touche--petite fenetre-fermer" id="dialog-close" type="button">Fermer</button>
+      </div>
       <p id="dialog-description"></p>
       <div class="button-row">
         <button class="btn primary lx-touche lx-touche--pleine" id="dialog-confirm">Confirmer</button
