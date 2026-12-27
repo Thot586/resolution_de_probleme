@@ -1,10 +1,12 @@
 {
-  "version": "0.7.0",
-  "date": "2026-12-26",
+  "version": "0.9.0",
+  "date": "2026-12-27",
   "fichiers": {
     "base.css": "2e360c0bbcb7c6f742eff650793b534eff0baaf48a5c9037eb96249406dfa1d3",
     "composants.css": "1ff987d1f85bf26578686cb3f9a6ce63e2ce3a08237e32bba0d74ddff5518555",
-    "jetons.css": "0095cd72ccd3aa2cd499c685a2fd6118dfed974700bd90533d9663ee353db4dc",
+    "ecran.css": "b092799eed81487e1743d6afa6bbf0626f910e30ce37f012895c099825619981",
+    "ecran.js": "a66ee207c64e9a8ae327a5ada46bb390cfeba3965a1c13f3dc51e04c7611556b",
+    "jetons.css": "db334d060e0c377d450fa3c98eaa67d8291acba8efccbab4684c77ca35b5936d",
     "luxe-nuit.css": "995ef2d129b839a6b496400671591c5d7ff3e8c5349786155a3873ca2ce2ac69",
     "luxe.css": "8f94af5932146123977369517aa9297f645a50b3d5480611e0de906c9b348428",
     "mot.css": "4de15c0b539261e77d755de6de76067d5c79e8f6a5fee92757dfac6eda78768e",

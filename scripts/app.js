@@ -847,14 +847,14 @@
           ctx.font = titleFont;
           titleLines.forEach((line, i) => ctx.fillText(line, pad, pad + 24 + i * 30));
           const figureTop = pad + titleHeight;
-          ctx.fillStyle = "#f1eadb";
+          ctx.fillStyle = "#edf3fb";
           ctx.fillRect(pad - 8, figureTop - 8, box.width + 16, box.height + 16);
           ctx.drawImage(img, pad, figureTop, box.width, box.height);
           ctx.fillStyle = "#3a4b4e";
           ctx.font = captionFont;
           const captionTop = figureTop + box.height + 14;
           captionLines.forEach((line, i) => ctx.fillText(line, pad, captionTop + 16 + i * 20));
-          ctx.fillStyle = "#4d5f62";
+          ctx.fillStyle = "#4f5c78";
           ctx.font = `600 13px ${textFont}`;
           ctx.fillText("Pas à pas · trimobe.org", pad, captionTop + captionHeight + 22);
           const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -1062,6 +1062,7 @@
         if (page === "recap") renderRecap();
         if (page === "outil") renderStep();
         if (page === "groupe") renderGroup();
+        if (page === "accueil") regleLEcran();
         const title = {
           accueil: "Choisir un parcours",
           outil: stepDocumentTitle(),

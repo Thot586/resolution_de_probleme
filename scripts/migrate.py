@@ -316,10 +316,11 @@ def load_tokens(path: Path):
 
 
 def load_socle(tokens_path: Path):
-    """Jetons de la copie du socle (vendor/socle) : clairs dans jetons.css, sombres dans luxe-nuit.css."""
+    """Jetons du socle (vendor/socle : clairs dans jetons.css, sombres dans luxe-nuit.css), puis le bleu de Trimobe
+    (vendor/couleurs.css), qui en change les valeurs dans les 2 thèmes."""
     res = {"light": {}, "dark": {}}
-    folder = tokens_path.resolve().parent.parent / "vendor" / "socle"
-    for name, theme in (("jetons.css", "light"), ("luxe-nuit.css", "dark")):
+    folder = tokens_path.resolve().parent.parent / "vendor"
+    for name, theme in (("socle/jetons.css", "light"), ("socle/luxe-nuit.css", "dark"), ("couleurs.css", "light"), ("couleurs.css", "dark")):
         path = folder / name
         if not path.is_file():
             continue
@@ -461,8 +462,6 @@ OVERRIDES = [
 # (--selftest les liste). (rôle, couleur d'origine) -> raison.
 INTENTIONAL = {
     ("line", "#bbc9df"): "bord des champs relevé à 3:1 (WCAG 1.4.11) : --field-line reprend --lx-bord du socle ; le CSS d'origine était à 1,7:1",
-    ("bg", "#0c164899"): "voile à la teinte pétrole du socle, et non plus bleu nuit",
-    ("bg", "#0c1648a6"): "voile à la teinte pétrole du socle, et non plus bleu nuit",
 }
 
 # Anciens jetons dont le sens se dédouble : (nom, rôle) -> nouveau nom.  Rôle « * » = tous les rôles.
@@ -476,7 +475,7 @@ LEGACY_VARS = {
 REMOVED_TOKENS = {"--white", "--ochre"}
 
 # Jetons volontairement identiques en clair et en sombre (pas de valeur dans le bloc sombre).
-CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--logo-ground", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3", "--text-min", "--text-ui", "--text-read", "--text-sub", "--text-title"}
+CONSTANT_TOKENS = {"--on-fill", "--on-fill-soft", "--on-fill-line", "--on-fill-wash", "--on-fill-edge", "--hero-stone-line", "--logo-ground", "--page-ring", "--shadow", "--elev-1", "--elev-2", "--elev-3", "--text-min", "--text-ui", "--text-read", "--text-sub", "--text-title"}
 
 # Portées d'impression : valeurs fixes (toujours claires), exemptées de la migration.
 EXEMPT_AT = re.compile(r"@media[^{]*\bprint\b")
@@ -1108,7 +1107,7 @@ def main(argv=None) -> int:
         return selftest(tokens, tokens_path)
     if args.meta:
         p = Path(args.meta)
-        dark = token_color(theme_table(tokens, "dark"), "--paper") or "#0f1f23"
+        dark = token_color(theme_table(tokens, "dark"), "--paper") or "#0e1424"
         new, added = ensure_meta(read_file(p), dark)
         if added and not args.dry_run:
             write_file(p, new)

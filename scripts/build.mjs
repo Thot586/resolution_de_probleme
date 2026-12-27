@@ -36,14 +36,17 @@ const faviconUri = await dataUri("assets/trimobe-logo-64.jpeg", "image/jpeg");
 // Scripts : un seul <script> classique, dans cet ordre (chacun peut lire les noms définis avant lui).
 // tests/unit.spec.cjs charge les mêmes fichiers dans le même ordre.
 const scriptFiles = ["core", "data", "workflows", "context-catalog", "decision-diagram", "choice-group", "draft", "selectors", "group", "app"];
-// Ordre du socle : jetons, page, relief, relief de nuit ; la feuille du site ensuite.
-const socleFiles = ["jetons", "base", "luxe", "luxe-nuit"];
-const [socleParts, tokensCss, baseCss, pathsCss, componentsCss, scriptParts, pageParts] = await Promise.all([
-  Promise.all(socleFiles.map((name) => read(`vendor/socle/${name}.css`))),
+// Ordre du socle : jetons, page, relief, relief de nuit ; puis le bleu de Trimobe (vendor/couleurs.css, fabriqué par
+// outils/teinte.py du socle) ; la feuille du site ensuite.
+const socleFiles = ["socle/jetons", "socle/base", "socle/luxe", "socle/luxe-nuit", "couleurs"];
+const [socleParts, tokensCss, baseCss, pathsCss, componentsCss, ecranJs, scriptParts, pageParts] = await Promise.all([
+  Promise.all(socleFiles.map((name) => read(`vendor/${name}.css`))),
   read("styles/tokens.css"),
   read("styles/base.css"),
   read("styles/paths.css"),
   read("styles/components.css"),
+  // Module du socle : l'accueil tient sur un écran. Ici tout est un seul script classique, donc sans « export ».
+  read("vendor/socle/ecran.js").then((module) => module.replace("export function", "function")),
   Promise.all(scriptFiles.map((name) => read(`scripts/${name}.js`))),
   Promise.all(pages.map((name) => read(`pages/${name}.html`))),
 ]);
@@ -64,7 +67,7 @@ html = html.replace(
 );
 html = html.replace(
   "<!-- SCRIPT -->",
-  () => `<script>\n      "use strict";\n${scriptParts.join("\n")}    </script>`,
+  () => `<script>\n      "use strict";\n${ecranJs}\n${scriptParts.join("\n")}    </script>`,
 );
 html = html.replaceAll("__LOGO_DATA_URI__", logoUri).replaceAll("__FAVICON_DATA_URI__", faviconUri);
 // Typographie : une flèche ne reste jamais seule en début de ligne (espace insécable avant « → » et « ↗ », après « ← »).

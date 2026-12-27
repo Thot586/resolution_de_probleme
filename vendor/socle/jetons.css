@@ -411,3 +411,12 @@
   --lx-course: 3px;
   --lx-course-pleine: 4px;
 }
+
+/* L'essentiel sur un écran, ecran.css. Les écarts suivent la fenêtre, entre 2 bornes. */
+:root {
+  --ec-ecart-grille: clamp(0.5rem, 1.6svmin, 1.5rem);
+  --ec-largeur-carte: 15rem;
+  --ec-image-haute: 22rem;
+  --ec-premier-haut: 72rem; /* au-delà, sur un grand écran en hauteur, les cartes seraient démesurées */
+  --ec-image-etroite: 3.5rem;
+}
