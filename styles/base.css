@@ -172,8 +172,10 @@
         margin: auto;
         padding: 6px 32px 3px;
         display: flex;
+        /* Texte agrandi : la barre passe à la ligne, rien ne sort de l'écran. */
+        flex-wrap: wrap;
         align-items: center;
-        gap: 24px;
+        gap: 4px 24px;
       }
       /* Téléphone couché : la barre s'amincit pour rester en haut (un sixième de la hauteur au plus, barre.js). */
       @media (max-height: 25rem) {
@@ -189,6 +191,18 @@
         font-weight: var(--lx-graisse);
         font-size: 1.3rem;
         font-family: var(--font-display);
+      }
+      /* L'accueil et le retour (socle, naviguer.css), sur la touche claire de la barre. */
+      :is(#lx, .luxe) .navbar :is(.barre-accueil, .barre-retour) { margin: 0 0 6px; text-decoration: none; }
+      /* Quand la place manque (téléphone, petit ordinateur), le nom quitte la barre et passe au-dessus du titre. */
+      .home-name { display: none; }
+      @media (max-width: 30em), (min-width: 851px) and (max-width: 1099px) {
+        .navbar .brand { display: none; }
+        .home-name { display: block; margin-bottom: 2px; color: inherit; font-size: 1rem; line-height: 1.2; }
+      }
+      /* La tête du menu et son « i » ne servent que quand le menu est une fenêtre (sous 850 px). */
+      @media (min-width: 851px) {
+        #navigation > .menu-tete, #navigation > .fenetre-dit { display: none; }
       }
       .brandmark {
         display: grid;
@@ -1025,8 +1039,10 @@
       }
       .term-dialog { position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: clamp(22px, 3vw, 36px); border: 0; border-radius: var(--lx-rayon-grande) 0 0 var(--lx-rayon-grande); color: var(--ink); background: var(--lx-fond-carte); box-shadow: var(--lx-ombre-carte-grande); overflow-y: auto; }
       .term-dialog::backdrop { background: var(--scrim-soft, #0c164899); }
-      .term-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-      .term-dialog h2 { margin: 28px 0 16px; font-size: clamp(1.65rem, 3vw, 2.2rem); }
+      /* La tête (socle, naviguer.css) reste en haut quand la définition défile : le blanc du dessus est le sien. */
+      .term-dialog { padding-top: 0; }
+      .term-dialog-head { padding-block: clamp(12px, 2vw, 24px) 8px; }
+      .term-dialog h2 { margin: 16px 0; font-size: clamp(1.65rem, 3vw, 2.2rem); }
       .term-dialog p { line-height: 1.65; }
       .term-brief { padding: 14px 18px; border-left: 4px solid var(--brand); background: var(--mint); font-weight: 700; }
       .term-example { margin: 24px 0; padding: 18px; }
@@ -1035,6 +1051,9 @@
       @media (max-width: 600px) {
         .term-dialog { inset: auto 0 0; width: 100vw; height: auto; max-height: 85dvh; margin: auto 0 0; border-radius: var(--lx-rayon-grande) var(--lx-rayon-grande) 0 0; }
       }
+      /* La question a la même tête : le titre et « Fermer ». Les 2 têtes héritent du fond de leur fenêtre. */
+      #confirm-dialog { padding-top: 0; }
+      #confirm-dialog .fenetre-tete { align-items: flex-start; padding-block: 20px 8px; margin-bottom: 8px; }
       .recap-grid {
         display: grid;
         gap: 15px;
@@ -1242,7 +1261,7 @@
           gap: 3px;
           max-height: calc(100dvh - var(--barre-place) - 16px);
           overflow-y: auto;
-          padding: 12px;
+          padding: 0 12px 12px;
           border: 1px solid var(--line-mid);
           border-radius: 0 0 var(--lx-rayon-carte) var(--lx-rayon-carte);
           background: var(--surface);
@@ -1251,6 +1270,14 @@
         #navigation.open {
           display: flex;
         }
+        /* La tête du menu reste en haut quand il défile. */
+        #navigation .menu-tete {
+          --fenetre-fond: var(--surface);
+          flex: none;
+          padding-block: 8px;
+        }
+        .menu-tete p { font-family: var(--font-display); font-weight: var(--lx-graisse); color: var(--deep); }
+        #navigation .fenetre-dit { flex: none; margin: 0 0 6px; }
         #navigation a {
           display: block;
           padding: 13px 15px;

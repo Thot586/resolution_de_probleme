@@ -275,6 +275,13 @@
         if (previousFocus?.isConnected) previousFocus.focus();
       }
       $("#dialog-cancel").addEventListener("click", closeDialog);
+      $("#dialog-close").addEventListener("click", closeDialog);
+      // Un appui à côté de la question la ferme sans rien faire.
+      $("#confirm-dialog").addEventListener("click", (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+        if (e.target === e.currentTarget && outside) closeDialog();
+      });
       $("#confirm-dialog").addEventListener("cancel", (e) => {
         e.preventDefault();
         closeDialog();
@@ -418,7 +425,7 @@
           body += `<details class="section-gap"><summary>Outil utile ici : ${esc(name)}</summary><div class="details-body"><p>${linkGlossary(description)}</p><p class="source-note">Pourquoi ce repère ? <a href="${esc(source)}">Voir la source et ses limites</a>.</p></div></details>`;
         }
         $("#step-container").innerHTML =
-          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n lx-medaillon">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn lx-touche" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary lx-touche lx-touche--pleine" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
+          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n lx-medaillon">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn lx-touche" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Précédent"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary lx-touche lx-touche--pleine" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
         $("#step-container").classList.toggle("question-transition", focusQuestion && i === 1);
         // Sens du passage, seulement quand on change d'étape ou de partie : le contenu arrive de la droite en avançant,
         // de la gauche en revenant, et la barre remplit le segment atteint. Un simple rafraîchissement ne bouge pas.
@@ -1049,7 +1056,10 @@
         const page = where.page;
         const keepViolenceChoiceFocus = page === "violences" && $("#violence-context").hasFocus;
         $$(".view").forEach((el) => (el.hidden = el.id !== page));
-        $$("nav a").forEach((a) => {
+        const back = $(".barre-retour");
+        back.hidden = page === "accueil";
+        back.href = "#" + parentOf(page);
+        $$("nav a, .barre-accueil").forEach((a) => {
           if (
             a.dataset.page === page ||
             (page === "recap" && a.dataset.page === "outil")
@@ -1095,13 +1105,26 @@
           }
         }
       }
+      // Arrête l'écoute du geste « retour » du téléphone, posée tant que le menu est ouvert.
+      let stopMenuWatch = null;
       function setMenuOpen(open) {
         $("#navigation").classList.toggle("open", open);
         const button = $(".menu-toggle");
         button.setAttribute("aria-expanded", String(open));
         button.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        button.querySelector(".menu-toggle-label").textContent = open ? "Fermer" : "Menu";
+        stopMenuWatch?.();
+        stopMenuWatch = open ? quandOnFerme(closeMenu) : null;
+        if (!open) {
+          $("#navigation .fenetre-info").setAttribute("aria-expanded", "false");
+          $("#menu-dit").hidden = true;
+        }
       }
+      // Fermer le menu sans rien choisir : le curseur du clavier revient à la touche qui l'a ouvert.
+      function closeMenu() {
+        setMenuOpen(false);
+        $(".menu-toggle").focus({ preventScroll: true });
+      }
+      $("#navigation .fenetre-fermer").addEventListener("click", closeMenu);
       $(".menu-toggle").addEventListener("click", () => {
         setMenuOpen(!$("#navigation").classList.contains("open"));
       });
@@ -1110,7 +1133,7 @@
         $("#main").focus();
         $("#main").scrollIntoView({ block: "start" });
       });
-      $$("nav a").forEach((a) =>
+      $$("nav a, .barre-accueil").forEach((a) =>
         a.addEventListener("click", () => {
           if (a.hash === location.hash) route();
           setMenuOpen(false);
@@ -1123,8 +1146,11 @@
         }),
       );
       document.addEventListener("click", (event) => {
-        if (!event.target.closest(".navbar") && $("#navigation").classList.contains("open"))
-          setMenuOpen(false);
+        if (!$("#navigation").classList.contains("open") || event.target.closest("#navigation, .menu-toggle")) return;
+        setMenuOpen(false);
+        // Un appui sur le fond de la page rend le curseur à « Menu » ; un appui sur une autre commande le lui laisse.
+        const active = document.activeElement;
+        if (active === document.body || active === $("#main")) $(".menu-toggle").focus({ preventScroll: true });
       });
       window.addEventListener("hashchange", route);
       window.addEventListener("beforeprint", preparePrint);
@@ -1559,10 +1585,7 @@
         if (e.key === "Escape") {
           if (!$("#term-dialog").open) tooltipSuppressed = tooltipOwner;
           hideTooltip();
-          if ($("#navigation").classList.contains("open")) {
-            setMenuOpen(false);
-            $(".menu-toggle").focus();
-          }
+          if ($("#navigation").classList.contains("open")) closeMenu();
         }
       });
       window.addEventListener("resize", () => {

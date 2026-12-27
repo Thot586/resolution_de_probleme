@@ -174,7 +174,7 @@ test("l'erreur d'un effet rejoué ne casse pas l'écriture qui l'a déclenché",
 
 // ------------------------------------------------------------------------------------------------ dérivés purs
 const derived = () =>
-  load(["core.js", "data.js", "context-catalog.js", "selectors.js"], ["violenceGroups", "violenceData", "violenceLists", "violenceFirst", "contextCatalog", "scales", "violenceGroupsFor", "violenceOriginNote", "orderViolenceGroups", "parseRoute"]);
+  load(["core.js", "data.js", "context-catalog.js", "selectors.js"], ["violenceGroups", "violenceData", "violenceLists", "violenceFirst", "contextCatalog", "scales", "violenceGroupsFor", "violenceOriginNote", "orderViolenceGroups", "parseRoute", "parentOf"]);
 // (Array.from : les tableaux venus du contexte vm n'ont pas le même prototype que ceux du test ; deepEqual les refuserait.)
 const keysOf = (groups) => Array.from(groups, ([, items]) => Array.from(items, ([key]) => key)).flat();
 const labelsOf = (groups) => Array.from(groups, ([label]) => label);
@@ -233,6 +233,13 @@ test("la note d'origine nomme le niveau et le contexte, et se tait quand rien n'
   assert.equal(violenceOriginNote("", ""), "");
   assert.equal(violenceOriginNote("personal", "daily"), "", "ordre inchangé : pas de note");
   assert.equal(violenceOriginNote("shared", "couple"), "", "ordre inchangé : pas de note");
+});
+
+test("parentOf : la page au-dessus, où mène « Retour »", () => {
+  const { parentOf } = derived();
+  assert.equal(parentOf("recap"), "outil");
+  assert.equal(parentOf("proche"), "soutenir");
+  for (const page of ["outil", "soutenir", "groupe", "violences", "comprendre", "bibliographie", "securite"]) assert.equal(parentOf(page), "accueil", page);
 });
 
 test("parseRoute : pages, niveaux, repères de violence et références", () => {

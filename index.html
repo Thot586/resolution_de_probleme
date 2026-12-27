@@ -438,6 +438,21 @@
 }
 
 :root {
+  --qr-fond: #fff; 
+  --qr-carre: #141818; 
+  --qr-voile: rgba(20, 24, 24, 0.6); 
+  --qr-cote: 10.5rem; 
+  --qr-petit: 0.66; 
+  --qr-course: 9rem; 
+  --qr-grand: 26rem; 
+  --qr-autour: 14rem; 
+}
+
+:root {
+  --geste-cote: 1.5rem; 
+}
+
+:root {
   font-family: var(--police-texte);
 }
 
@@ -1072,11 +1087,110 @@ h3:where(:not(.luxe *)) {
     inset-block-start: calc(-1 * var(--barre-retrait));
   }
   :root[data-barre='libre'] .barre-fixe { position: static; }
+
+  .barre-fixe * {
+    scroll-margin-block-start: calc(-1 * (var(--barre-haut) + var(--barre-ecart)));
+    scroll-padding-block-start: calc(var(--barre-haut) + var(--barre-ecart));
+  }
+  
+  .barre-fixe:has(:focus-visible) { inset-block-start: 0; }
 }
 
 @media screen and (max-height: 30rem) {
   :root:has(.barre-fixe):not([data-barre]) { scroll-padding-block-start: 0; }
   :root:not([data-barre]) .barre-fixe { position: static; }
+}
+
+.barre-accueil { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20'/%3E%3C/svg%3E"); }
+.barre-retour { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4.5M11 5.5 4.5 12l6.5 6.5'/%3E%3C/svg%3E"); }
+.fenetre-info { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5M12 7.5v.01'/%3E%3C/svg%3E"); }
+.fenetre-fermer { --geste-dessin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer) {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pas-2);
+  min-inline-size: var(--hauteur-touche);
+  min-block-size: var(--hauteur-touche);
+}
+
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)[hidden] { display: none !important; }
+:is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)::before {
+  content: '';
+  flex: none;
+  inline-size: var(--geste-cote);
+  block-size: var(--geste-cote);
+  background-color: currentcolor;
+  mask: var(--geste-dessin) center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  :is(.barre-accueil, .barre-retour, .fenetre-info, .fenetre-fermer)::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+.fenetre-info > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:is(#lx, .luxe) .fenetre-info.lx-touche { padding: 0; }
+.fenetre-info[aria-expanded='true'] { background: var(--surligneur); }
+:is(#lx, .luxe) .fenetre-info.lx-touche[aria-expanded='true'] {
+  transform: translateY(var(--lx-course));
+  box-shadow: var(--lx-ombre-touche-appui);
+}
+
+@media (max-width: 59.99rem) {
+  :is(.barre-accueil, .barre-retour) > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(#lx, .luxe) :is(.barre-accueil, .barre-retour).lx-touche { padding: 0; }
+}
+
+.fenetre-tete {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pas-2) var(--pas-3);
+  padding-block: var(--pas-2);
+  background: var(--fenetre-fond, inherit);
+}
+
+.fenetre-tete > :first-child {
+  flex: 1;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.fenetre-tete > form { margin: 0; }
+
+.fenetre-dit {
+  margin: var(--pas-2) 0 var(--pas-3);
+  padding: var(--pas-3);
+  border-inline-start: var(--pas-1) solid var(--surligneur);
+}
+.fenetre-dit[hidden] { display: none; }
+
+@media print {
+  :is(.barre-retour, .fenetre-info, .fenetre-fermer) { display: none; }
 }
 
 :root {
@@ -1615,8 +1729,10 @@ dialog {
         margin: auto;
         padding: 6px 32px 3px;
         display: flex;
+        
+        flex-wrap: wrap;
         align-items: center;
-        gap: 24px;
+        gap: 4px 24px;
       }
       
       @media (max-height: 25rem) {
@@ -1632,6 +1748,18 @@ dialog {
         font-weight: var(--lx-graisse);
         font-size: 1.3rem;
         font-family: var(--font-display);
+      }
+      
+      :is(#lx, .luxe) .navbar :is(.barre-accueil, .barre-retour) { margin: 0 0 6px; text-decoration: none; }
+      
+      .home-name { display: none; }
+      @media (max-width: 30em), (min-width: 851px) and (max-width: 1099px) {
+        .navbar .brand { display: none; }
+        .home-name { display: block; margin-bottom: 2px; color: inherit; font-size: 1rem; line-height: 1.2; }
+      }
+      
+      @media (min-width: 851px) {
+        #navigation > .menu-tete, #navigation > .fenetre-dit { display: none; }
       }
       .brandmark {
         display: grid;
@@ -2468,8 +2596,10 @@ dialog {
       }
       .term-dialog { position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: clamp(22px, 3vw, 36px); border: 0; border-radius: var(--lx-rayon-grande) 0 0 var(--lx-rayon-grande); color: var(--ink); background: var(--lx-fond-carte); box-shadow: var(--lx-ombre-carte-grande); overflow-y: auto; }
       .term-dialog::backdrop { background: var(--scrim-soft, #0c164899); }
-      .term-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-      .term-dialog h2 { margin: 28px 0 16px; font-size: clamp(1.65rem, 3vw, 2.2rem); }
+      
+      .term-dialog { padding-top: 0; }
+      .term-dialog-head { padding-block: clamp(12px, 2vw, 24px) 8px; }
+      .term-dialog h2 { margin: 16px 0; font-size: clamp(1.65rem, 3vw, 2.2rem); }
       .term-dialog p { line-height: 1.65; }
       .term-brief { padding: 14px 18px; border-left: 4px solid var(--brand); background: var(--mint); font-weight: 700; }
       .term-example { margin: 24px 0; padding: 18px; }
@@ -2478,6 +2608,9 @@ dialog {
       @media (max-width: 600px) {
         .term-dialog { inset: auto 0 0; width: 100vw; height: auto; max-height: 85dvh; margin: auto 0 0; border-radius: var(--lx-rayon-grande) var(--lx-rayon-grande) 0 0; }
       }
+      
+      #confirm-dialog { padding-top: 0; }
+      #confirm-dialog .fenetre-tete { align-items: flex-start; padding-block: 20px 8px; margin-bottom: 8px; }
       .recap-grid {
         display: grid;
         gap: 15px;
@@ -2684,7 +2817,7 @@ dialog {
           gap: 3px;
           max-height: calc(100dvh - var(--barre-place) - 16px);
           overflow-y: auto;
-          padding: 12px;
+          padding: 0 12px 12px;
           border: 1px solid var(--line-mid);
           border-radius: 0 0 var(--lx-rayon-carte) var(--lx-rayon-carte);
           background: var(--surface);
@@ -2693,6 +2826,14 @@ dialog {
         #navigation.open {
           display: flex;
         }
+        
+        #navigation .menu-tete {
+          --fenetre-fond: var(--surface);
+          flex: none;
+          padding-block: 8px;
+        }
+        .menu-tete p { font-family: var(--font-display); font-weight: var(--lx-graisse); color: var(--deep); }
+        #navigation .fenetre-dit { flex: none; margin: 0 0 6px; }
         #navigation a {
           display: block;
           padding: 13px 15px;
@@ -3759,19 +3900,6 @@ dialog {
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .menu-icon path {
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(1) {
-        transform: translateY(4.5px) rotate(45deg);
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(2) {
-        opacity: 0;
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(3) {
-        transform: translateY(-4.5px) rotate(-45deg);
-      }
       @media (forced-colors: active) {
         
         .step-link.is-done .step-num::after {
@@ -3810,9 +3938,6 @@ dialog {
         
         summary:after {
           transition: transform 0.2s ease;
-        }
-        .menu-icon path {
-          transition: transform 0.22s ease, opacity 0.15s ease;
         }
         
         @supports (interpolate-size: allow-keywords) and selector(::details-content) {
@@ -4069,7 +4194,9 @@ dialog {
     <a class="skip lx-touche lx-touche--petite" href="#main">Aller au contenu</a>
     <header class="barre-fixe">
       <div class="navbar">
-        <a class="brand" href="#accueil" aria-label="Pas à pas, accueil"
+        <a class="barre-accueil lx-touche lx-touche--petite" href="#accueil" data-page="accueil"><span>Accueil</span></a>
+        <a class="barre-retour lx-touche lx-touche--petite" href="#accueil" hidden><span>Retour</span></a>
+        <span class="brand"
           ><span class="brandmark" aria-hidden="true"
             ><svg
               viewBox="0 0 24 24"
@@ -4082,7 +4209,7 @@ dialog {
                 stroke-linecap="round"
                 stroke-linejoin="round"
               /></svg></span
-          >Pas à pas</a
+          >Pas à pas</span
         >
         <button
           class="menu-toggle lx-touche lx-touche--petite"
@@ -4097,8 +4224,13 @@ dialog {
           </svg>
         </button>
         <nav id="navigation" aria-label="Navigation principale">
-          <a href="#accueil" data-page="accueil">Accueil</a
-          ><a href="#outil" data-page="outil">Mon problème</a
+          <div class="fenetre-tete menu-tete">
+            <p>Menu</p>
+            <button type="button" class="fenetre-info lx-touche lx-touche--petite" aria-expanded="false" aria-controls="menu-dit"><span>Qu’est-ce que c’est ?</span></button>
+            <button type="button" class="fenetre-fermer lx-touche lx-touche--petite">Fermer</button>
+          </div>
+          <p class="fenetre-dit" id="menu-dit" hidden>Ici, je choisis une partie du site. La maison, en haut, ramène à l’accueil.</p>
+          <a href="#outil" data-page="outil">Mon problème</a
           ><a href="#soutenir" data-page="soutenir">Aider une personne</a
           ><a href="#groupe" data-page="groupe">Aider un groupe</a>
         </nav>
@@ -4140,7 +4272,7 @@ dialog {
         <div class="welcome-hero">
           <!-- Six pierres de gué qui montent : les six étapes, pas à pas. Décoratif ; dessiné une fois au chargement. -->
           <svg class="hero-path" viewBox="0 0 360 200" aria-hidden="true" focusable="false"><path class="hero-trail" d="M10 188 C 60 176, 104 152, 156 124 S 262 70, 348 34"/><g class="hero-stone"><ellipse class="stone-shadow" cx="40" cy="173" rx="25" ry="7"/><ellipse class="stone" cx="40" cy="168" rx="24" ry="9"/><path class="stone-light" d="M25 164.5 Q40 159.5 55 164.5"/></g><g class="hero-stone"><ellipse class="stone-shadow" cx="98" cy="151" rx="25" ry="7"/><ellipse class="stone" cx="98" cy="146" rx="24" ry="9"/><path class="stone-light" d="M83 142.5 Q98 137.5 113 142.5"/></g><g class="hero-stone"><ellipse class="stone-shadow" cx="156" cy="127" rx="25" ry="7"/><ellipse class="stone" cx="156" cy="122" rx="24" ry="9"/><path class="stone-light" d="M141 118.5 Q156 113.5 171 118.5"/></g><g class="hero-stone"><ellipse class="stone-shadow" cx="212" cy="103" rx="25" ry="7"/><ellipse class="stone" cx="212" cy="98" rx="24" ry="9"/><path class="stone-light" d="M197 94.5 Q212 89.5 227 94.5"/></g><g class="hero-stone"><ellipse class="stone-shadow" cx="266" cy="79" rx="25" ry="7"/><ellipse class="stone" cx="266" cy="74" rx="24" ry="9"/><path class="stone-light" d="M251 70.5 Q266 65.5 281 70.5"/></g><g class="hero-stone is-last"><ellipse class="stone-shadow" cx="318" cy="53" rx="25" ry="7"/><ellipse class="stone" cx="318" cy="48" rx="24" ry="9"/><path class="stone-light" d="M303 44.5 Q318 39.5 333 44.5"/><path class="stone-check" d="M312 47 l4 3.5 l8 -7"/></g></svg>
-          <h1 id="welcome-title">Résoudre un problème</h1>
+          <h1 id="welcome-title"><span class="home-name">Pas à pas</span> Résoudre un problème</h1>
           <p class="welcome-lead">Je peux chercher une solution à mon problème, ou apprendre à soutenir une personne ou un groupe.</p>
         </div>
         <nav class="early-help lx-creux" aria-label="Aide et sécurité">
@@ -6169,7 +6301,7 @@ dialog {
     <div id="print-document" aria-hidden="true"></div>
     <div id="tooltip" class="tooltip lx-bande" role="tooltip" hidden></div>
     <dialog id="term-dialog" class="term-dialog" aria-labelledby="term-title" aria-describedby="term-brief">
-      <div class="term-dialog-head"><span class="tag">Glossaire</span><button class="btn small lx-touche lx-touche--petite" id="term-close" type="button">Fermer<svg class="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" /></svg></button></div>
+      <div class="term-dialog-head fenetre-tete"><p><span class="tag">Glossaire</span></p><button class="btn small lx-touche lx-touche--petite fenetre-fermer" id="term-close" type="button">Fermer</button></div>
       <h2 id="term-title"></h2>
       <p id="term-brief" class="term-brief"></p>
       <p id="term-detail"></p>
@@ -6179,7 +6311,10 @@ dialog {
     <div class="toast lx-bande" id="toast" aria-hidden="true" hidden></div>
     <div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-      <h2 id="dialog-title"></h2>
+      <div class="fenetre-tete">
+        <h2 id="dialog-title"></h2>
+        <button class="lx-touche lx-touche--petite fenetre-fermer" id="dialog-close" type="button">Fermer</button>
+      </div>
       <p id="dialog-description"></p>
       <div class="button-row">
         <button class="btn primary lx-touche lx-touche--pleine" id="dialog-confirm">Confirmer</button
@@ -6218,6 +6353,62 @@ function suisLaBarre(barre) {
 }
 
 document.querySelectorAll('.barre-fixe').forEach(suisLaBarre);
+
+// Retour et « i » (naviguer.css). À charger une fois par page : tout passe par la page entière, une barre ou une
+// fenêtre créée ensuite marche aussi.
+//
+// Retour : l'adresse du lien est la page parente. Si la personne vient d'une autre page du même site, le lien la ramène
+// à cette page, là où elle l'avait laissée, comme le retour du navigateur. Sinon il remonte à la page parente : il ne
+// fait jamais quitter le site. Le site est le dossier du lien d'accueil, ou celui que donne data-site.
+
+/** L'adresse de l'entrée d'avant, sur ce domaine. Un navigateur d'avant 2026 ne donne que la page qui a mené ici. */
+function adresseDAvant() {
+  const { navigation } = window;
+  if (!navigation?.currentEntry) return document.referrer;
+  return navigation.entries()[navigation.currentEntry.index - 1]?.url ?? '';
+}
+
+function revient(evenement, lien) {
+  if (evenement.defaultPrevented || evenement.button || evenement.ctrlKey || evenement.metaKey || evenement.shiftKey) return;
+  const accueil = document.querySelector('a.barre-accueil');
+  const site = new URL(lien.dataset.site ?? '.', lien.dataset.site ? location.href : (accueil?.href ?? lien.href)).href;
+  const vientDuSite = adresseDAvant().startsWith(site);
+  // Remonter d'un étage remplace la page : sinon le retour suivant redescendrait. Un navigateur qui ne dit pas ce qui
+  // précède suit le lien tel quel.
+  if (!vientDuSite && !window.navigation?.currentEntry) return;
+  evenement.preventDefault();
+  if (vientDuSite) history.back();
+  else location.replace(lien.href);
+}
+
+function explique(touche, ouverte) {
+  touche.setAttribute('aria-expanded', String(ouverte));
+  document.getElementById(touche.getAttribute('aria-controls')).hidden = !ouverte;
+}
+
+// Sans page (un site qui écrit ses pages à l'avance), il n'y a rien à écouter.
+globalThis.document?.addEventListener('click', (evenement) => {
+  const geste = evenement.target.closest?.('a.barre-retour, .fenetre-info');
+  if (geste?.matches('a')) revient(evenement, geste);
+  else if (geste) explique(geste, geste.getAttribute('aria-expanded') !== 'true');
+});
+
+// Une fenêtre rouverte part sans explication ouverte : `close` pour un <dialog>, `toggle` pour un popover.
+function replie(evenement) {
+  if (evenement.newState === 'open') return;
+  evenement.target.querySelectorAll?.('.fenetre-info[aria-expanded="true"]').forEach((t) => explique(t, false));
+}
+globalThis.document?.addEventListener('close', replie, true);
+globalThis.document?.addEventListener('toggle', replie, true);
+
+/** Un panneau qui n'est ni un <dialog> ni un popover : le geste « retour » d'Android et Échap le ferment, sans quitter
+    la page. À appeler à l'ouverture. Rend la fonction à appeler quand le panneau se ferme autrement. */
+function quandOnFerme(ferme) {
+  if (!globalThis.CloseWatcher) return () => {};
+  const veille = new CloseWatcher();
+  veille.onclose = ferme;
+  return () => veille.destroy();
+}
 
 // Module facultatif de l'essentiel sur un écran (ecran.css). Sans lui, les images cèdent leur place aux textes, et une
 // fenêtre trop basse défile. Avec lui, la page essaie ses présentations, de la plus ample à la plus serrée, et garde la
@@ -8431,6 +8622,9 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         return `En premier : les relations les plus proches de mon problème (${where}). Je peux choisir n’importe laquelle.`;
       }
 
+      // La page au-dessus de chaque page : là que mène « Retour » quand on arrive par un lien reçu.
+      const parentOf = (page) => ({ recap: "outil", proche: "soutenir" })[page] || "accueil";
+
       // ---- Adresse (hash) -> où on est. Une adresse inconnue renvoie à l'accueil.
       const PAGES = ["accueil", "outil", "soutenir", "groupe", "proche", "violences", "comprendre", "bibliographie", "securite", "recap"];
       function parseRoute(hash) {
@@ -8964,6 +9158,13 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         if (previousFocus?.isConnected) previousFocus.focus();
       }
       $("#dialog-cancel").addEventListener("click", closeDialog);
+      $("#dialog-close").addEventListener("click", closeDialog);
+      // Un appui à côté de la question la ferme sans rien faire.
+      $("#confirm-dialog").addEventListener("click", (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+        if (e.target === e.currentTarget && outside) closeDialog();
+      });
       $("#confirm-dialog").addEventListener("cancel", (e) => {
         e.preventDefault();
         closeDialog();
@@ -9107,7 +9308,7 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
           body += `<details class="section-gap"><summary>Outil utile ici : ${esc(name)}</summary><div class="details-body"><p>${linkGlossary(description)}</p><p class="source-note">Pourquoi ce repère ? <a href="${esc(source)}">Voir la source et ses limites</a>.</p></div></details>`;
         }
         $("#step-container").innerHTML =
-          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n lx-medaillon">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn lx-touche" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Retour"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary lx-touche lx-touche--pleine" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
+          `<div class="step-topline"><div class="step-head"><p class="step-counter" id="progress-label"><strong>Étape ${i + 1} sur ${stepNames.length}</strong> · ${stepNames[i][0]}${i === 5 ? " (après l’essai)" : ""}</p><a class="fiche-link" id="fiche-link" href="#recap"${ficheSections().length ? "" : " hidden"}>Ma fiche</a></div><ol class="steps-map" aria-label="Parcours en 6 étapes">${stepNames.map((n, k) => `<li class="step${k === i ? " is-here" : stepDone(k) ? " is-done" : ""}${k === 5 ? " is-later" : ""}" style="--fill:${stepDone(k) ? 1 : 0}"><button type="button" class="step-b" data-step="${k}"${k === i ? ' aria-current="step"' : ""}><span class="step-n lx-medaillon">${k !== i && stepDone(k) ? '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>' : k + 1}</span><span class="sr-only">${n[0]}${k !== i && stepDone(k) ? " (rempli)" : ""}</span></button></li>`).join("")}</ol></div><h2 id="step-title" tabindex="-1" aria-describedby="progress-label">${startScreen === "safety" ? "Ma sécurité" : titles[i]}</h2>${leads[i] && !(i === 1 && state.clarifyPart > 0) ? `<p class="step-lead">${linkGlossary(leads[i])}</p>` : ""}<div class="step-content">${body}</div><p class="fiche-line" id="fiche-line"${ficheLineHtml() ? "" : " hidden"}>${ficheLineHtml()}</p><div class="footer-actions"><button class="btn lx-touche" data-action="back"${i === 0 && ui.startPart === 0 ? " hidden" : ""}>← ${i === 1 && state.clarifyPart > 0 ? "Question précédente" : "Précédent"}</button>${startScreen === "safety" ? '<span class="step-meta">Je peux ajuster mon choix plus tard</span>' : ""}<button class="btn primary lx-touche lx-touche--pleine" data-action="next">${i === 5 || i === 4 ? "Voir ma fiche" : i === 1 && state.clarifyPart < 2 ? `Continuer vers la question ${state.clarifyPart + 2}` : i === 1 ? "Continuer vers les solutions" : "Continuer"} <span aria-hidden="true">→</span></button></div>`;
         $("#step-container").classList.toggle("question-transition", focusQuestion && i === 1);
         // Sens du passage, seulement quand on change d'étape ou de partie : le contenu arrive de la droite en avançant,
         // de la gauche en revenant, et la barre remplit le segment atteint. Un simple rafraîchissement ne bouge pas.
@@ -9738,7 +9939,10 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         const page = where.page;
         const keepViolenceChoiceFocus = page === "violences" && $("#violence-context").hasFocus;
         $$(".view").forEach((el) => (el.hidden = el.id !== page));
-        $$("nav a").forEach((a) => {
+        const back = $(".barre-retour");
+        back.hidden = page === "accueil";
+        back.href = "#" + parentOf(page);
+        $$("nav a, .barre-accueil").forEach((a) => {
           if (
             a.dataset.page === page ||
             (page === "recap" && a.dataset.page === "outil")
@@ -9784,13 +9988,26 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
           }
         }
       }
+      // Arrête l'écoute du geste « retour » du téléphone, posée tant que le menu est ouvert.
+      let stopMenuWatch = null;
       function setMenuOpen(open) {
         $("#navigation").classList.toggle("open", open);
         const button = $(".menu-toggle");
         button.setAttribute("aria-expanded", String(open));
         button.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-        button.querySelector(".menu-toggle-label").textContent = open ? "Fermer" : "Menu";
+        stopMenuWatch?.();
+        stopMenuWatch = open ? quandOnFerme(closeMenu) : null;
+        if (!open) {
+          $("#navigation .fenetre-info").setAttribute("aria-expanded", "false");
+          $("#menu-dit").hidden = true;
+        }
       }
+      // Fermer le menu sans rien choisir : le curseur du clavier revient à la touche qui l'a ouvert.
+      function closeMenu() {
+        setMenuOpen(false);
+        $(".menu-toggle").focus({ preventScroll: true });
+      }
+      $("#navigation .fenetre-fermer").addEventListener("click", closeMenu);
       $(".menu-toggle").addEventListener("click", () => {
         setMenuOpen(!$("#navigation").classList.contains("open"));
       });
@@ -9799,7 +10016,7 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         $("#main").focus();
         $("#main").scrollIntoView({ block: "start" });
       });
-      $$("nav a").forEach((a) =>
+      $$("nav a, .barre-accueil").forEach((a) =>
         a.addEventListener("click", () => {
           if (a.hash === location.hash) route();
           setMenuOpen(false);
@@ -9812,8 +10029,11 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         }),
       );
       document.addEventListener("click", (event) => {
-        if (!event.target.closest(".navbar") && $("#navigation").classList.contains("open"))
-          setMenuOpen(false);
+        if (!$("#navigation").classList.contains("open") || event.target.closest("#navigation, .menu-toggle")) return;
+        setMenuOpen(false);
+        // Un appui sur le fond de la page rend le curseur à « Menu » ; un appui sur une autre commande le lui laisse.
+        const active = document.activeElement;
+        if (active === document.body || active === $("#main")) $(".menu-toggle").focus({ preventScroll: true });
       });
       window.addEventListener("hashchange", route);
       window.addEventListener("beforeprint", preparePrint);
@@ -10248,10 +10468,7 @@ document.fonts?.addEventListener('loadingdone', regleLEcran);
         if (e.key === "Escape") {
           if (!$("#term-dialog").open) tooltipSuppressed = tooltipOwner;
           hideTooltip();
-          if ($("#navigation").classList.contains("open")) {
-            setMenuOpen(false);
-            $(".menu-toggle").focus();
-          }
+          if ($("#navigation").classList.contains("open")) closeMenu();
         }
       });
       window.addEventListener("resize", () => {

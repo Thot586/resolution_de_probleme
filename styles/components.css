@@ -308,19 +308,6 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .menu-icon path {
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(1) {
-        transform: translateY(4.5px) rotate(45deg);
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(2) {
-        opacity: 0;
-      }
-      .menu-toggle[aria-expanded="true"] .menu-icon path:nth-child(3) {
-        transform: translateY(-4.5px) rotate(-45deg);
-      }
       @media (forced-colors: active) {
         /* En contraste forcé, le fond du badge disparaît : on revient à une coche en texte. */
         .step-link.is-done .step-num::after {
@@ -357,12 +344,9 @@
             border-radius: 10px 10px 0 0;
           }
         }
-        /* Le chevron des volets pivote ; le menu se transforme en croix. */
+        /* Le chevron des volets pivote. */
         summary:after {
           transition: transform 0.2s ease;
-        }
-        .menu-icon path {
-          transition: transform 0.22s ease, opacity 0.15s ease;
         }
         /* Les volets s'ouvrent et se ferment en glissant : il faut ::details-content ET interpolate-size (Chrome et Edge 131+).
            Ailleurs ils s'ouvrent d'un coup, sans que le contenu soit rogné. L'aide (#securite) n'a aucun mouvement. */
