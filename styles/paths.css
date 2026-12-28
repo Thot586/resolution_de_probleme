@@ -52,8 +52,8 @@
       .home-more summary { font-weight: 650; color: var(--deep); }
       .help-lead { margin: 0 0 4px; color: var(--muted); }
       .help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
-      .support-entry { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 112px; padding: 20px 24px; color: var(--ink); text-decoration: none; }
-      .support-entry > span:first-child { display: grid; gap: 2px; }
+      .support-entry { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-width: 0; min-height: 112px; padding: 20px 24px; color: var(--ink); text-decoration: none; }
+      .support-entry > span:first-child { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; overflow-wrap: anywhere; }
       .support-entry strong { font-size: var(--text-sub); }
       .support-entry small { color: var(--muted); font-size: var(--text-read); }
       .support-entry > span:last-child { color: var(--brand); font-weight: 750; }
@@ -278,7 +278,7 @@
         .step-card { min-width: 0; }
         .welcome-hero, .scale-entry { border-radius: 20px; }
         .footer-actions .step-meta { display: none; }
-        .scale-grid, .scale-options, .help-grid { grid-template-columns: 1fr; }
+        .scale-grid, .scale-options, .help-grid { grid-template-columns: minmax(0, 1fr); }
         .scale-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 13px; align-content: start; min-height: 0; padding: 12px 60px 12px 16px; gap: 2px 13px; }
         .scale-card .scale-pict { grid-row: 1 / span 2; width: 36px; height: 36px; margin-top: 2px; }
         .scale-arrow { bottom: auto; top: 50%; margin-top: -16px; }
@@ -311,7 +311,7 @@
 
       /* ---- Téléphone : le texte est grand, les marges sont serrées. La question et le bouton principal restent ensemble à l'écran. */
       @media (max-width: 600px) {
-        .navbar { padding-inline: 12px; gap: 6px; }
+        .navbar { padding-inline: 12px; column-gap: 6px; }
         :is(#lx, .luxe) .help-button { padding-inline: 8px; }
         .step-card { padding: 18px 12px 18px; }
         #step-container .step-topline { gap: 6px; margin-bottom: 8px; }
@@ -375,7 +375,7 @@
       }
       .urgence-numeros a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-title); }
       @media (min-width: 851px) and (max-width: 1000px) {
-        .navbar { gap: 8px; padding-inline: 14px; }
+        .navbar { column-gap: 8px; padding-inline: 14px; }
         #navigation { gap: 0; }
         #navigation a { padding-inline: 6px; }
         :is(#lx, .luxe) .help-button { padding-inline: 8px; }
@@ -386,7 +386,7 @@
         :is(#lx, .luxe) .menu-toggle { gap: 6px; }
       }
       @media (max-width: 343px) {
-        .navbar { padding-inline: 6px; gap: 3px; }
+        .navbar { padding-inline: 6px; column-gap: 3px; }
         :is(#lx, .luxe) :is(.help-button, .menu-toggle) { padding-inline: 3px; }
         :is(#lx, .luxe) .menu-toggle { gap: 2px; }
       }
