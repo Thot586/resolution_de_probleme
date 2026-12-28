@@ -458,7 +458,7 @@
         persist();
         $("#mobile-step-picker").open = false;
         const alreadyHere = !$("#outil").hidden;
-        history.replaceState(null, "", "#outil");
+        history.replaceState(history.state, "", "#outil");
         if (!alreadyHere) route();
         renderStep(true);
       }
@@ -1035,7 +1035,40 @@
           ),
         );
       }
+      // Une visite correspond à une entrée d’historique, même si plusieurs ont la même adresse.
+      // Seul son identifiant va dans l’historique. La position et le lien restent en mémoire, sans texte ni réponse.
+      const visites = new Map();
+      const sessionDePage = performance.timeOrigin;
+      let numeroVisite = 0;
+      let visiteCourante;
+      function ouvrirVisite() {
+        const id = history.state?.pasAPasVisite;
+        const visite = visites.get(id);
+        if (visite) {
+          const retour = visiteCourante !== visite ? visite : null;
+          visiteCourante = visite;
+          return retour;
+        }
+        const entree = `${sessionDePage}-${++numeroVisite}`;
+        try { history.replaceState({ ...history.state, pasAPasVisite: entree }, ""); }
+        catch { return null; }
+        visiteCourante = { entree, y: 0 };
+        visites.set(entree, visiteCourante);
+        return null;
+      }
+      function memoriserVisite(lien) {
+        if (!visiteCourante || history.state?.pasAPasVisite !== visiteCourante.entree) return;
+        visiteCourante.y = window.scrollY;
+        if (lien) visiteCourante.lien = new WeakRef(lien);
+      }
+      window.addEventListener("scroll", () => memoriserVisite(), { passive: true });
+      document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const lien = e.target.closest?.('a[href^="#"]:not([target]), a[href^="#"][target="_self"]');
+        if (lien && lien.hash !== location.hash) memoriserVisite(lien);
+      }, true);
       function route() {
+        const retour = ouvrirVisite();
         hideTooltip();
         const where = parseRoute(location.hash);
         batch(() => {
@@ -1080,7 +1113,16 @@
           recap: $("#recap .page-heading h1").textContent,
         }[page];
         document.title = title + " - Pas à pas";
-        if (where.ref) {
+        if (retour) {
+          const lien = retour.lien?.deref();
+          if (lien?.isConnected && !lien.closest("[hidden]")) {
+            for (let conteneur = lien.closest("details"); conteneur; conteneur = conteneur.parentElement.closest("details")) {
+              conteneur.open = true;
+            }
+          }
+          (lien?.getClientRects().length ? lien : $("#main")).focus({ preventScroll: true });
+          window.scrollTo({ top: retour.y, behavior: "instant" });
+        } else if (where.ref) {
           const ref = document.getElementById(where.name);
           if (ref) {
             ref.tabIndex = -1;
@@ -1251,7 +1293,7 @@
         }
         if (b.dataset.scale) {
           selectScale(b.dataset.scale);
-          history.replaceState(null, "", "#outil-" + state.scale);
+          history.replaceState(history.state, "", "#outil-" + state.scale);
           persist();
           renderStep();
           $("#selected-level").focus();
@@ -1393,6 +1435,8 @@
             break;
           }
           case "quick-exit":
+            visites.clear();
+            visiteCourante = null;
             location.replace("https://www.wikipedia.org/");
             break;
         }

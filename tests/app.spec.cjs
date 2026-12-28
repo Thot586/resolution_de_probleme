@@ -44,7 +44,7 @@ const choose = async (target, selector, value) => {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] });
   // Every context follows QA_SCHEME (light by default) and QA_TIMEOUT: one factory, so no context escapes the theme under test.
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async (options = {}) => {
@@ -1662,6 +1662,59 @@ const choose = async (target, selector, value) => {
   await tp.locator("#securite [data-action=reset]").tap();
   await tp.locator("#dialog-close").tap();
   await tp.locator("#confirm-dialog").waitFor({ state: "hidden" });
+  // Chaque visite de Comprendre garde sa position et le lien qui en est parti.
+  const retour = await touch.newPage();
+  await retour.setViewportSize({ width: 360, height: 640 });
+  await retour.goto(url + "#comprendre");
+  await retour.evaluate(() => document.fonts.ready.then(() => null));
+  const sources = retour.locator('#comprendre a[href="#bibliographie"]');
+  const saisirPositionDepart = async () => {
+    await sources.evaluate((lien) => {
+      lien.scrollIntoView({ block: "center", behavior: "instant" });
+      lien.focus({ preventScroll: true });
+    });
+    const position = await retour.evaluate(() => scrollY);
+    assert(position > 0);
+    await retour.keyboard.press("Enter");
+    await retour.locator("#bibliographie").waitFor({ state: "visible" });
+    return position;
+  };
+  const position1 = await saisirPositionDepart();
+  await retour.goBack();
+  await retour.locator("#comprendre").waitFor({ state: "visible" });
+  await settle(retour);
+  assert.equal(await retour.evaluate(() => scrollY), position1, "Back restores the reading position");
+  assert(await sources.evaluate((lien) => document.activeElement === lien), "Back restores the source link");
+  await retour.goForward();
+  await retour.locator("#bibliographie").waitFor({ state: "visible" });
+  await retour.locator(".barre-retour").tap();
+  await retour.locator("#comprendre").waitFor({ state: "visible" });
+  await settle(retour);
+  assert.equal(await retour.evaluate(() => scrollY), position1, "The on-page Back button uses the same visit");
+  assert(await sources.evaluate((lien) => document.activeElement === lien));
+
+  await retour.goForward();
+  await retour.locator("#bibliographie").waitFor({ state: "visible" });
+  await retour.evaluate(() => { location.hash = "comprendre"; });
+  await retour.locator("#comprendre").waitFor({ state: "visible" });
+  const position2 = Math.round(position1 / 2);
+  await sources.evaluate((lien, y) => {
+    window.scrollTo({ top: y, behavior: "instant" });
+    lien.focus({ preventScroll: true });
+  }, position2);
+  await retour.keyboard.press("Enter");
+  await retour.locator("#bibliographie").waitFor({ state: "visible" });
+  await retour.goBack();
+  await retour.locator("#comprendre").waitFor({ state: "visible" });
+  await settle(retour);
+  assert.equal(await retour.evaluate(() => scrollY), position2, "The second visit keeps its own position");
+  await retour.goBack();
+  await retour.locator("#bibliographie").waitFor({ state: "visible" });
+  await retour.goBack();
+  await retour.locator("#comprendre").waitFor({ state: "visible" });
+  await settle(retour);
+  assert.equal(await retour.evaluate(() => scrollY), position1, "The first visit still keeps its original position");
+  await retour.close();
   await touch.close();
   // Storage failure remains usable, and source content has a no-JS fallback.
   const blocked = await browser.newContext();
