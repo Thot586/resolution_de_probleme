@@ -170,7 +170,7 @@
       .navbar {
         max-width: 1320px;
         margin: auto;
-        padding: 6px 32px 3px;
+        padding: 6px 32px 7px;
         display: flex;
         /* Texte agrandi : la barre passe à la ligne, rien ne sort de l'écran. */
         flex-wrap: wrap;
@@ -179,7 +179,7 @@
       }
       /* Téléphone couché : la barre s'amincit pour rester en haut (un sixième de la hauteur au plus, barre.js). */
       @media (max-height: 25rem) {
-        .navbar { padding-block: 1px 0; }
+        .navbar { padding-block: 1px 4px; }
       }
       .brand {
         display: flex;
