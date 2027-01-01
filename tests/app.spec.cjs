@@ -564,11 +564,11 @@ const choose = async (target, selector, value) => {
   assert.equal(await riskPage.locator("#privacy-status").textContent().then((text) => /Rien n’est envoyé/.test(text)), true);
   await riskPage.evaluate(() => { state.step = 1; state.clarifyPart = 2; state.fields.situation = "Un test."; state.fields.action = "Faire un pas."; renderStep(); });
   await riskPage.locator("#step-container details").filter({ hasText: "Je peux faire une pause" }).locator("summary").click();
-  assert.match(await riskPage.locator("#step-container [data-keep-note=pause]").innerText(), /partagé ou surveillé, mieux vaut ne rien garder ici/);
+  assert.match(await riskPage.locator("#step-container [data-keep-note=pause]").innerText(), /partagé ou surveillé, ne rien garder ici/);
   assert.equal(await riskPage.locator('#step-container [data-action="keep-local"], #step-container [data-action="export-draft"]').count(), 0, "No keep or download buttons for a person at risk");
   await riskPage.evaluate(() => { location.hash = "recap"; });
   await riskPage.locator("#recap").waitFor({ state: "visible" });
-  assert.match(await riskPage.locator("#recap-keep-text").innerText(), /partagé ou surveillé, mieux vaut ne rien garder ici/);
+  assert.match(await riskPage.locator("#recap-keep-text").innerText(), /partagé ou surveillé, ne rien garder ici/);
   assert(!(await riskPage.locator("#recap-keep").isVisible()));
   assert(!(await riskPage.locator("#recap-export").isVisible()));
   assert.equal(await riskPage.evaluate(() => localStorage.length), 0);
@@ -1245,7 +1245,7 @@ const choose = async (target, selector, value) => {
   assert.match(authorityText, /Premiers pas/);
   assert.match(authorityText, /Pratiques décrites par des organisations/, "the first steps are attributed to organisations");
   assert.match(authorityText, /Si c’est sûr pour moi, je note les faits/, "noting facts is conditioned on safety");
-  assert.match(authorityText, /partagé ou surveillé, mieux vaut ne rien y garder/, "the shared or monitored device warning is visible");
+  assert.match(authorityText, /partagé ou surveillé, je n’y garde rien/, "the shared or monitored device warning is visible");
   assert.doesNotMatch(authorityText, /Urgence possible|hostile|sans attendre/, "no grading vocabulary, no judging word, no time pressure");
   assert.equal(await authorityPage.locator("#violence-context .choice-summary-value").innerText(), "Autorité, entreprise ou groupe puissant");
   assert.equal((await authorityPage.locator("#violence-context .choice-legend").allTextContents()).includes("Droits et signalement"), true);

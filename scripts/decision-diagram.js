@@ -71,7 +71,7 @@
             </ol>
               </div>
             </details>
-            <p class="source-note">Aide à la réflexion, pas un test de sécurité ni une règle valable dans toute situation. <a href="#ref-4">[4]</a> <a href="#ref-22">[22]</a> <a href="#ref-33">[33]</a></p>
+            <p class="source-note">Ces questions aident à réfléchir. Elles ne mesurent pas le danger. Les réponses dépendent de la situation. <a href="#ref-4">[4]</a> <a href="#ref-22">[22]</a> <a href="#ref-33">[33]</a></p>
           </div>
         </details>`;
       };

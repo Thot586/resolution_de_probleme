@@ -67,7 +67,7 @@
         ].filter(([filled]) => filled).map(([, label]) => label);
       }
       const atRisk = () => state.safety === "unsure" || state.safety === "danger";
-      const RISK_NOTE = "Si cet appareil est partagé ou surveillé, mieux vaut ne rien garder ici.";
+      const RISK_NOTE = "Si cet appareil est partagé ou surveillé, ne rien garder ici.";
       function keepNoteText(kind) {
         if (ui.remember) return kind === "pause" ? "Je peux m’arrêter ici et reprendre plus tard : mon brouillon est gardé dans ce navigateur." : "Mon plan est gardé dans ce navigateur.";
         if (atRisk()) return kind === "pause" ? "Je peux m’arrêter ici. " + RISK_NOTE + " Mes réponses disparaissent quand je ferme ou recharge la page." : "Mon plan reste dans ma fiche jusqu’à la fermeture de cette page. " + RISK_NOTE;
@@ -495,7 +495,7 @@
           return;
         }
         if (state.step === 2 && !state.options.some((o) => o.text.trim())) {
-          toast("Notez au moins une piste pour pouvoir la comparer.");
+          toast("Il faut au moins une piste pour commencer la comparaison.");
           $("#ideas textarea")?.focus();
           return;
         }

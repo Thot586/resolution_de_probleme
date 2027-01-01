@@ -904,7 +904,7 @@
               "Ce que je vis, et ma peur, méritent de l’attention. Je n’ai pas à rester seul avec cela.",
               "J’en parle à une personne de confiance ou à une organisation spécialisée, par un moyen que je juge sûr. Je décide de la suite.",
               "Si c’est sûr pour moi, je note les faits et je les range en lieu sûr.",
-              "Si l’appareil que j’utilise est partagé ou surveillé, mieux vaut ne rien y garder : ni ici, ni dans mes notes.",
+              "Si cet appareil est partagé ou surveillé, je n’y garde rien. Cela vaut aussi pour mes notes.",
             ],
           },
           volets: [

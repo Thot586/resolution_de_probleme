@@ -31,7 +31,7 @@
           ideas: ["Demander un moment pour écouter le point de vue de chacun.", "Proposer deux façons de répartir la tâche, à discuter ensemble.", "Demander l’aide d’un tiers sûr si les deux personnes le souhaitent."],
           comparison: ["Chacun peut exprimer son besoin et ses limites.", "L’autre personne peut refuser ou proposer autre chose."],
           compare: "La personne peut-elle dire non librement ? Est-ce un essai juste pour les deux ?",
-          action: ["Ma proposition de premier pas", "Formulez une invitation, pas une décision prise à la place de l’autre.", "Comment saurons-nous si cela aide ?", "Définissez un signe que chacun pourra observer."],
+          action: ["Ma proposition de premier pas", "Quelle proposition laisserait à l’autre la liberté de refuser ?", "Comment saurons-nous si cela aide ?", "Définissez un signe que chacun pourra observer."],
           actionExamples: ["Proposer un échange de quinze minutes pour écouter nos contraintes.", "Nous avons nommé une répartition qui convient à chacun, ou les désaccords restants."],
           tools: [null, ["Écoute et reformulation", "Demander le point de vue de l’autre, puis reformuler et vérifier ce que l’on a compris.", "#ref-5"], ["Pistes trouvées à deux", "Inviter l’autre personne à proposer ses propres pistes avant de choisir.", "#ref-5"], ["Accord libre", "Un compromis n’est utile que si chacun peut exprimer ses limites sans peur.", "#ref-6"], ["Essai réversible", "Prévoir quand demander à chacun si l’accord fonctionne.", "#ref-4"]],
         },
